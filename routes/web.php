@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Applicant\DashboardController;
+use App\Http\Controllers\Applicant\JobApplicationController;
 use App\Http\Controllers\Applicant\ProfileController;
+use App\Http\Controllers\Applicant\SavedJobController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\JobController;
@@ -33,7 +35,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Dashboards
+// Applicant Routes
 Route::middleware(['auth', 'role:applicant'])
     ->prefix('applicant')
     ->name('applicant.')
@@ -46,6 +48,21 @@ Route::middleware(['auth', 'role:applicant'])
 
         Route::put('/profile', [ProfileController::class, 'update'])
             ->name('profile.update');
+
+        Route::post('/jobs/{job:slug}/apply', [JobApplicationController::class, 'store'])
+            ->name('jobs.apply');
+
+        Route::get('/applications', [JobApplicationController::class, 'index'])
+            ->name('applications.index');
+
+        Route::get('/saved-jobs', [SavedJobController::class, 'index'])
+            ->name('saved-jobs.index');
+
+        Route::post('/jobs/{job:slug}/save', [SavedJobController::class, 'store'])
+            ->name('jobs.save');
+
+        Route::delete('/saved-jobs/{savedJob}', [SavedJobController::class, 'destroy'])
+            ->name('saved-jobs.destroy');
     });
 
 Route::middleware(['auth', 'role:employer'])

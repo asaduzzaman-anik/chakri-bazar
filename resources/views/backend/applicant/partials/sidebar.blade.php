@@ -21,11 +21,11 @@
             Browse Jobs
         </a>
 
-        <a href="#" class="dashboard-link">
+        <a href="{{ route('applicant.applications.index') }}" class="dashboard-link">
             Applied Jobs
         </a>
 
-        <a href="#" class="dashboard-link">
+        <a href="{{ route('applicant.saved-jobs.index') }}" class="dashboard-link">
             Saved Jobs
         </a>
     </nav>

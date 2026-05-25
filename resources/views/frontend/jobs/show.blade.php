@@ -109,13 +109,49 @@
                 </div>
 
                 <div class="mt-6 space-y-3">
-                    <a href="#" class="btn-primary w-full">
-                        Apply Now
-                    </a>
+                    @if (session('success'))
+                        <div class="mb-4 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
+                            {{ session('success') }}
+                        </div>
+                    @endif
 
-                    <button class="btn-secondary w-full">
-                        Save Job
-                    </button>
+                    @if (session('error'))
+                        <div class="mb-4 rounded-xl bg-red-100 px-4 py-3 text-sm font-medium text-red-700">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
+                    @auth
+                        @if (auth()->user()->role === 'applicant')
+                            <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}">
+                                @csrf
+
+                                <button type="submit" class="btn-primary w-full">
+                                    Apply Now
+                                </button>
+                            </form>
+                        @else
+                            <button class="btn-secondary w-full" disabled>
+                                Only applicants can apply
+                            </button>
+                        @endif
+                    @else
+                        <a href="{{ route('login') }}" class="btn-primary w-full">
+                            Login to Apply
+                        </a>
+                    @endauth
+
+                    @auth
+                        @if (auth()->user()->role === 'applicant')
+                            <form method="POST" action="{{ route('applicant.jobs.save', $job->slug) }}">
+                                @csrf
+
+                                <button type="submit" class="btn-secondary w-full">
+                                    Save Job
+                                </button>
+                            </form>
+                        @endif
+                    @endauth
                 </div>
             </div>
 
