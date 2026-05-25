@@ -1,13 +1,17 @@
 <?php
 
+use App\Http\Controllers\Frontend\AuthPageController;
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\JobController;
 use Illuminate\Support\Facades\Route;
 
 // Landing Page
-Route::get('/', function () {
-    return view('frontend.home');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Job Listings
-Route::get('/jobs', function () {
-    return view('frontend.jobs.index');
-});
+// Jobs
+Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
+Route::get('/jobs/{job}', [JobController::class, 'show'])->name('jobs.show');
+
+// Authentication
+Route::get('/login', [AuthPageController::class, 'index'])->name('login');
+Route::get('/register', [AuthPageController::class, 'index'])->name('register');

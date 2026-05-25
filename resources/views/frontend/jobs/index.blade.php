@@ -14,25 +14,6 @@
 
         <main class="space-y-5 lg:col-span-3">
 
-            @php
-                $jobs = [
-                    [
-                        'title' => 'Laravel Developer',
-                        'company' => 'TechSoft BD',
-                        'location' => 'Dhaka',
-                        'type' => 'Full-time',
-                        'salary' => '৳35k - ৳60k',
-                    ],
-                    [
-                        'title' => 'Frontend Developer',
-                        'company' => 'Creative IT',
-                        'location' => 'Remote',
-                        'type' => 'Contract',
-                        'salary' => '৳25k - ৳45k',
-                    ],
-                ];
-            @endphp
-
             @foreach ($jobs as $job)
                 @include('frontend.partials.job-card')
             @endforeach

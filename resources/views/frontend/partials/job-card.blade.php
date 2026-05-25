@@ -23,6 +23,9 @@
         </div>
 
         <div class="flex gap-3 h-fit my-auto">
+            <a href="{{ route('jobs.show', $job['slug']) }}" class="btn-primary">
+                View Details
+            </a>
             <a href="#" class="btn-primary">
                 Apply
             </a>
