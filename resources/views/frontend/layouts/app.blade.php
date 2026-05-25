@@ -11,13 +11,13 @@
 
 <body class="bg-slate-50 text-slate-900">
     {{-- Navbar --}}
-    @include('layouts.partials.navbar')
+    @include('frontend.layouts.partials.navbar')
 
     {{-- Main Content --}}
     @yield('content')
 
     {{-- Footer --}}
-    @include('layouts.partials.footer')
+    @include('frontend.layouts.partials.footer')
 </body>
 
 </html>

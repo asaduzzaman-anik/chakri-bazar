@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Applicant\DashboardController;
+use App\Http\Controllers\Applicant\ProfileController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\JobController;
@@ -27,16 +29,37 @@ Route::middleware('guest')->group(function () {
         ->name('register.store');
 });
 
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
-    Route::view('/applicant/dashboard', 'applicant.dashboard')
-        ->name('applicant.dashboard');
+// Dashboards
+Route::middleware(['auth', 'role:applicant'])
+    ->prefix('applicant')
+    ->name('applicant.')
+    ->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
 
-    Route::view('/employer/dashboard', 'employer.dashboard')
-        ->name('employer.dashboard');
+        Route::get('/profile', [ProfileController::class, 'edit'])
+            ->name('profile.edit');
 
-    Route::view('/admin/dashboard', 'admin.dashboard')
-        ->name('admin.dashboard');
-});
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('profile.update');
+    });
+
+Route::middleware(['auth', 'role:employer'])
+    ->prefix('employer')
+    ->name('employer.')
+    ->group(function () {
+        Route::view('/dashboard', 'employer.dashboard')
+            ->name('dashboard');
+    });
+
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::view('/dashboard', 'admin.dashboard')
+            ->name('dashboard');
+    });

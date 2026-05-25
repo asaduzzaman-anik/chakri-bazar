@@ -1,32 +1,37 @@
-<form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-5">
-    @csrf
+@extends('frontend.layouts.app')
 
-    <div>
-        <label class="form-label">Email Address</label>
+@section('title', 'Login - ChakriBazar')
 
-        <input type="email" name="email" value="{{ old('email') }}" class="form-input" placeholder="you@example.com">
+@section('content')
 
-        @error('email')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
+    <section class="min-h-screen bg-slate-100 px-6 py-16">
+        <div class="mx-auto max-w-md">
+            <div class="card">
+                <h1 class="text-2xl font-bold text-slate-900">Login</h1>
 
-    <div>
-        <label class="form-label">Password</label>
+                <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-5">
+                    @csrf
 
-        <input type="password" name="password" class="form-input" placeholder="••••••••">
+                    <div>
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" value="{{ old('email') }}" class="form-input">
+                        @error('email')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        @error('password')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
+                    <div>
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-input">
+                        @error('password')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-    <label class="flex items-center gap-2 text-sm text-slate-600">
-        <input type="checkbox" name="remember" class="rounded border-slate-300">
-        Remember me
-    </label>
+                    <button type="submit" class="btn-primary w-full">Login</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-    <button type="submit" class="btn-primary w-full">
-        Login
-    </button>
-</form>
+@endsection

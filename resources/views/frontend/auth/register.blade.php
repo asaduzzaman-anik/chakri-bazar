@@ -1,63 +1,77 @@
-<form method="POST" action="{{ route('register.store') }}" class="mt-6 space-y-5">
-    @csrf
+@extends('frontend.layouts.app')
 
-    <div>
-        <label class="form-label">Account Type</label>
+@section('title', 'Register - ChakriBazar')
 
-        <select name="role" class="form-select">
-            <option value="applicant" @selected(old('role') === 'applicant')>
-                Applicant
-            </option>
+@section('content')
+    <section class="min-h-screen bg-slate-100 px-6 py-16">
+        <div class="mx-auto max-w-md">
+            <div class="card">
+                <h1 class="text-2xl font-bold text-slate-900">Create an account</h1>
+                <form method="POST" action="{{ route('register.store') }}" class="mt-6 space-y-5">
+                    @csrf
 
-            <option value="employer" @selected(old('role') === 'employer')>
-                Employer
-            </option>
-        </select>
+                    <div>
+                        <label class="form-label">Account Type</label>
 
-        @error('role')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
+                        <select name="role" class="form-select">
+                            <option value="applicant" @selected(old('role') === 'applicant')>
+                                Applicant
+                            </option>
 
-    <div>
-        <label class="form-label">Full Name / Company Name</label>
+                            <option value="employer" @selected(old('role') === 'employer')>
+                                Employer
+                            </option>
+                        </select>
 
-        <input type="text" name="name" value="{{ old('name') }}" class="form-input"
-            placeholder="Enter your name">
+                        @error('role')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        @error('name')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
+                    <div>
+                        <label class="form-label">Full Name / Company Name</label>
 
-    <div>
-        <label class="form-label">Email Address</label>
+                        <input type="text" name="name" value="{{ old('name') }}" class="form-input"
+                            placeholder="Enter your name">
 
-        <input type="email" name="email" value="{{ old('email') }}" class="form-input"
-            placeholder="you@example.com">
+                        @error('name')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        @error('email')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
+                    <div>
+                        <label class="form-label">Email Address</label>
 
-    <div>
-        <label class="form-label">Password</label>
+                        <input type="email" name="email" value="{{ old('email') }}" class="form-input"
+                            placeholder="you@example.com">
 
-        <input type="password" name="password" class="form-input" placeholder="Minimum 8 characters">
+                        @error('email')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-        @error('password')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
+                    <div>
+                        <label class="form-label">Password</label>
 
-    <div>
-        <label class="form-label">Confirm Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Minimum 8 characters">
 
-        <input type="password" name="password_confirmation" class="form-input" placeholder="Confirm password">
-    </div>
+                        @error('password')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-    <button type="submit" class="btn-primary w-full">
-        Create Account
-    </button>
-</form>
+                    <div>
+                        <label class="form-label">Confirm Password</label>
+
+                        <input type="password" name="password_confirmation" class="form-input"
+                            placeholder="Confirm password">
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+@endsection

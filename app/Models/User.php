@@ -36,4 +36,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function applicantProfile()
+    {
+        return $this->hasOne(ApplicantProfile::class);
+    }
 }
