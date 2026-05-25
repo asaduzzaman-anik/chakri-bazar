@@ -27,6 +27,16 @@ Route::middleware('guest')->group(function () {
         ->name('register.store');
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+    Route::view('/applicant/dashboard', 'applicant.dashboard')
+        ->name('applicant.dashboard');
+
+    Route::view('/employer/dashboard', 'employer.dashboard')
+        ->name('employer.dashboard');
+
+    Route::view('/admin/dashboard', 'admin.dashboard')
+        ->name('admin.dashboard');
+});
