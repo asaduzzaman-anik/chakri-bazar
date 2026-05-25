@@ -10,7 +10,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Jobs
 Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
-Route::get('/jobs/{job}', [JobController::class, 'show'])->name('jobs.show');
+Route::get('/jobs/{job:slug}', [JobController::class, 'show'])->name('jobs.show');
 
 // Authentication
 Route::get('/login', [AuthPageController::class, 'index'])->name('login');

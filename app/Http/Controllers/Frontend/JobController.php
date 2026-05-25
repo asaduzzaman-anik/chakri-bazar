@@ -3,35 +3,48 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\JobList;
 
 class JobController extends Controller
 {
     public function index()
     {
-        $jobs = [
-            [
-                'slug' => 'laravel-developer',
-                'title' => 'Laravel Developer',
-                'company' => 'TechSoft BD',
-                'location' => 'Dhaka',
-                'type' => 'Full-time',
-                'salary' => '৳35k - ৳60k',
-            ],
-            [
-                'slug' => 'frontend-developer',
-                'title' => 'Frontend Developer',
-                'company' => 'Creative IT',
-                'location' => 'Remote',
-                'type' => 'Contract',
-                'salary' => '৳25k - ৳45k',
-            ],
-        ];
+        $jobs = JobList::with(['company', 'category'])
+            ->where('status', 'active')
+            ->when(request('keyword'), function ($query) {
+                $query->where(function ($q) {
+                    $q->where('title', 'like', '%'.request('keyword').'%')
+                        ->orWhere('description', 'like', '%'.request('keyword').'%');
+                });
+            })
+            ->when(request('location'), function ($query) {
+                $query->where('location', 'like', '%'.request('location').'%');
+            })
+            ->when(request('job_type'), function ($query) {
+                $query->where('job_type', request('job_type'));
+            })
+            ->when(request('experience'), function ($query) {
+                $query->where('experience', request('experience'));
+            })
+            ->when(request('category'), function ($query) {
+                $query->whereHas('category', function ($q) {
+                    $q->where('slug', request('category'));
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('frontend.jobs.index', compact('jobs'));
+        $categories = Category::orderBy('name', 'asc')->get();
+
+        return view('frontend.jobs.index', compact('jobs', 'categories'));
     }
 
-    public function show($job)
+    public function show(JobList $job)
     {
-        return view('frontend.jobs.show');
+        $job->load(['company', 'category']);
+
+        return view('frontend.jobs.show', compact('job'));
     }
 }

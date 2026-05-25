@@ -12,13 +12,33 @@
             @include('frontend.partials.job-filters')
         </aside>
 
-        <main class="space-y-5 lg:col-span-3">
+        <main class="lg:col-span-3">
 
-            @foreach ($jobs as $job)
-                @include('frontend.partials.job-card')
-            @endforeach
+            <div class="mb-5 flex items-center justify-between">
+                <p class="text-sm text-slate-600">
+                    Showing <strong>{{ $jobs->total() }}</strong> jobs
+                </p>
+            </div>
 
-            @include('frontend.partials.pagination')
+            <div class="space-y-5">
+                @forelse ($jobs as $job)
+                    @include('frontend.partials.job-card', ['job' => $job])
+                @empty
+                    <div class="card text-center">
+                        <h3 class="text-lg font-bold text-slate-900">
+                            No jobs found
+                        </h3>
+
+                        <p class="mt-2 text-slate-600">
+                            Try changing your search or filters.
+                        </p>
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="mt-8">
+                {{ $jobs->links() }}
+            </div>
 
         </main>
 
