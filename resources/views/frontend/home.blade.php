@@ -4,9 +4,6 @@
 
 @section('content')
 
-    {{-- Navbar --}}
-    @include('frontend.partials.navbar')
-
     {{-- Hero --}}
     @include('frontend.partials.hero')
 
@@ -15,8 +12,5 @@
 
     {{-- Featured Jobs --}}
     @include('frontend.partials.featured-jobs')
-
-    {{-- Footer --}}
-    @include('frontend.partials.footer')
 
 @endsection

@@ -5,7 +5,7 @@
         </a>
 
         <nav class="hidden items-center gap-8 md:flex">
-            <a href="#" class="text-sm font-medium text-slate-600 hover:text-blue-600">Browse Jobs</a>
+            <a href="/jobs" class="text-sm font-medium text-slate-600 hover:text-blue-600">Browse Jobs</a>
             <a href="#" class="text-sm font-medium text-slate-600 hover:text-blue-600">Companies</a>
             <a href="#" class="text-sm font-medium text-slate-600 hover:text-blue-600">For Employers</a>
         </nav>
