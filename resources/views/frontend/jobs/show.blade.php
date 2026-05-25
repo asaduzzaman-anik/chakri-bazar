@@ -1,26 +1,31 @@
 @extends('layouts.app')
 
-@section('title', 'Laravel Developer - ChakriBazar')
+@section('title', $job->title . ' - ChakriBazar')
 
 @section('content')
 
     <section class="bg-slate-100">
         <div class="mx-auto max-w-7xl px-6 py-10">
-            <span class="badge-success">Full-time</span>
+
+            <span class="badge-success">
+                {{ ucfirst($job->job_type) }}
+            </span>
 
             <h1 class="mt-4 text-3xl font-bold text-slate-900">
-                Laravel Developer
+                {{ $job->title }}
             </h1>
 
             <p class="mt-2 text-slate-600">
-                TechSoft BD · Dhaka, Bangladesh
+                {{ $job->company->name ?? 'Company not available' }}
+                ·
+                {{ $job->location }}
             </p>
+
         </div>
     </section>
 
     <section class="mx-auto grid max-w-7xl gap-8 px-6 py-10 lg:grid-cols-3">
 
-        {{-- Main Content --}}
         <main class="space-y-6 lg:col-span-2">
 
             <div class="card">
@@ -29,40 +34,36 @@
                 </h2>
 
                 <p class="leading-7 text-slate-600">
-                    We are looking for a Laravel Developer who can build and maintain
-                    modern web applications using Laravel, Blade, MySQL, and Tailwind CSS.
+                    {{ $job->description }}
                 </p>
             </div>
 
-            <div class="card">
-                <h2 class="mb-4 text-xl font-bold text-slate-900">
-                    Responsibilities
-                </h2>
+            @if ($job->responsibilities)
+                <div class="card">
+                    <h2 class="mb-4 text-xl font-bold text-slate-900">
+                        Responsibilities
+                    </h2>
 
-                <ul class="list-disc space-y-2 pl-5 text-slate-600">
-                    <li>Develop and maintain Laravel applications.</li>
-                    <li>Build reusable Blade components and layouts.</li>
-                    <li>Work with MySQL databases and REST APIs.</li>
-                    <li>Collaborate with designers and project managers.</li>
-                </ul>
-            </div>
+                    <p class="leading-7 text-slate-600">
+                        {{ $job->responsibilities }}
+                    </p>
+                </div>
+            @endif
 
-            <div class="card">
-                <h2 class="mb-4 text-xl font-bold text-slate-900">
-                    Requirements
-                </h2>
+            @if ($job->requirements)
+                <div class="card">
+                    <h2 class="mb-4 text-xl font-bold text-slate-900">
+                        Requirements
+                    </h2>
 
-                <ul class="list-disc space-y-2 pl-5 text-slate-600">
-                    <li>Good knowledge of PHP and Laravel.</li>
-                    <li>Experience with Blade and Tailwind CSS.</li>
-                    <li>Understanding of database relationships.</li>
-                    <li>Basic Git and deployment knowledge.</li>
-                </ul>
-            </div>
+                    <p class="leading-7 text-slate-600">
+                        {{ $job->requirements }}
+                    </p>
+                </div>
+            @endif
 
         </main>
 
-        {{-- Sidebar --}}
         <aside class="space-y-6">
 
             <div class="card">
@@ -73,28 +74,48 @@
                 <div class="space-y-4 text-sm">
                     <div>
                         <p class="text-slate-500">Salary</p>
-                        <p class="font-semibold text-slate-900">৳35k - ৳60k</p>
+                        <p class="font-semibold text-slate-900">
+                            {{ $job->salary_range ?? 'Negotiable' }}
+                        </p>
                     </div>
 
                     <div>
                         <p class="text-slate-500">Location</p>
-                        <p class="font-semibold text-slate-900">Dhaka</p>
+                        <p class="font-semibold text-slate-900">
+                            {{ $job->location }}
+                        </p>
                     </div>
 
                     <div>
                         <p class="text-slate-500">Experience</p>
-                        <p class="font-semibold text-slate-900">1-3 Years</p>
+                        <p class="font-semibold text-slate-900">
+                            {{ $job->experience ?? 'Not specified' }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-500">Category</p>
+                        <p class="font-semibold text-slate-900">
+                            {{ $job->category->name ?? 'Not specified' }}
+                        </p>
                     </div>
 
                     <div>
                         <p class="text-slate-500">Deadline</p>
-                        <p class="font-semibold text-slate-900">30 June 2026</p>
+                        <p class="font-semibold text-slate-900">
+                            {{ $job->deadline ? $job->deadline->format('d M Y') : 'Not specified' }}
+                        </p>
                     </div>
                 </div>
 
                 <div class="mt-6 space-y-3">
-                    <a href="#" class="btn-primary w-full">Apply Now</a>
-                    <button class="btn-secondary w-full">Save Job</button>
+                    <a href="#" class="btn-primary w-full">
+                        Apply Now
+                    </a>
+
+                    <button class="btn-secondary w-full">
+                        Save Job
+                    </button>
                 </div>
             </div>
 
@@ -104,16 +125,19 @@
                 </h2>
 
                 <p class="font-semibold text-slate-900">
-                    TechSoft BD
+                    {{ $job->company->name ?? 'Company not available' }}
                 </p>
 
                 <p class="mt-2 text-sm text-slate-600">
-                    A software company building business automation and web applications.
+                    {{ $job->company->description ?? 'No company description available.' }}
                 </p>
 
-                <a href="#" class="mt-4 inline-block text-sm font-semibold text-blue-600">
-                    View Company Profile
-                </a>
+                @if ($job->company?->website)
+                    <a href="{{ $job->company->website }}" target="_blank"
+                        class="mt-4 inline-block text-sm font-semibold text-blue-600">
+                        Visit Website
+                    </a>
+                @endif
             </div>
 
         </aside>
