@@ -5,6 +5,7 @@ use App\Http\Controllers\Applicant\JobApplicationController;
 use App\Http\Controllers\Applicant\ProfileController;
 use App\Http\Controllers\Applicant\SavedJobController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Employer\CompanyProfileController;
 use App\Http\Controllers\Employer\DashboardController as EmployerDashboardController;
 use App\Http\Controllers\Employer\JobController as EmployerJobController;
 use App\Http\Controllers\Frontend\HomeController;
@@ -45,7 +46,10 @@ Route::middleware(['auth', 'role:applicant'])
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::get('/profile', [ProfileController::class, 'edit'])
+        Route::get('/profile', [ProfileController::class, 'show'])
+            ->name('profile.show');
+
+        Route::get('/profile/edit', [ProfileController::class, 'edit'])
             ->name('profile.edit');
 
         Route::put('/profile', [ProfileController::class, 'update'])
@@ -83,6 +87,15 @@ Route::middleware(['auth', 'role:employer'])
 
         Route::post('/jobs', [EmployerJobController::class, 'store'])
             ->name('jobs.store');
+
+        Route::get('/company-profile', [CompanyProfileController::class, 'show'])
+            ->name('company-profile.show');
+
+        Route::get('/company-profile/edit', [CompanyProfileController::class, 'edit'])
+            ->name('company-profile.edit');
+
+        Route::put('/company-profile', [CompanyProfileController::class, 'update'])
+            ->name('company-profile.update');
     });
 
 // Admin Routes

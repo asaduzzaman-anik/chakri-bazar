@@ -56,24 +56,46 @@
                     </div>
 
                     <div>
-                        <label class="form-label">Skills</label>
-                        <textarea name="skills" rows="4" class="form-input">{{ old('skills', $profile->skills) }}</textarea>
+                        <label class="form-label">
+                            Skills
+                        </label>
+
+                        <input id="skills" type="hidden" name="skills" value="{{ old('skills', $profile->skills) }}">
+
+                        <trix-editor input="skills" class="trix-editor-custom">
+                        </trix-editor>
                         @error('skills')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label class="form-label">Experience</label>
-                        <textarea name="experience" rows="4" class="form-input">{{ old('experience', $profile->experience) }}</textarea>
+                        <label class="form-label">
+                            Experience
+                        </label>
+
+                        <input id="experience" type="hidden" name="experience"
+                            value="{{ old('experience', $profile->experience) }}">
+
+                        <trix-editor input="experience" class="trix-editor-custom">
+                        </trix-editor>
+
                         @error('experience')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label class="form-label">Education</label>
-                        <textarea name="education" rows="4" class="form-input">{{ old('education', $profile->education) }}</textarea>
+                        <label class="form-label">
+                            Education
+                        </label>
+
+                        <input id="education" type="hidden" name="education"
+                            value="{{ old('education', $profile->education) }}">
+
+                        <trix-editor input="education" class="trix-editor-custom">
+                        </trix-editor>
+
                         @error('education')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror

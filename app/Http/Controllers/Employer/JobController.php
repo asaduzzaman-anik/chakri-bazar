@@ -11,9 +11,19 @@ use Illuminate\Support\Str;
 
 class JobController extends Controller
 {
+    private function getEmployerCompany()
+    {
+        return Company::where('user_id', auth()->id())->first();
+    }
+
     public function index()
     {
-        $company = Company::where('user_id', auth()->id())->firstOrFail();
+        $company = $this->getEmployerCompany();
+
+        if (! $company) {
+            return redirect()->route('employer.company-profile.edit')
+                ->with('warning', 'Please complete your company profile first.');
+        }
 
         $jobs = JobList::with('category')
             ->where('company_id', $company->id)
@@ -25,6 +35,13 @@ class JobController extends Controller
 
     public function create()
     {
+        $company = $this->getEmployerCompany();
+
+        if (! $company) {
+            return redirect()->route('employer.company-profile.edit')
+                ->with('warning', 'Please complete your company profile first.');
+        }
+
         $categories = Category::orderBy('name', 'asc')->get();
 
         return view('backend.employer.jobs.create', compact('categories'));
@@ -32,7 +49,12 @@ class JobController extends Controller
 
     public function store(JobStoreRequest $request)
     {
-        $company = Company::where('user_id', auth()->id())->firstOrFail();
+        $company = $this->getEmployerCompany();
+
+        if (! $company) {
+            return redirect()->route('employer.company-profile.edit')
+                ->with('warning', 'Please complete your company profile first.');
+        }
 
         JobList::create([
             'company_id' => $company->id,

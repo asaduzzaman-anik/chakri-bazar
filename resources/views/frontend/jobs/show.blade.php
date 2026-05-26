@@ -33,9 +33,15 @@
                     Job Description
                 </h2>
 
-                <p class="leading-7 text-slate-600">
-                    {{ $job->description }}
-                </p>
+                @if (isset($job->description) && !empty($job->description))
+                    <div class="prose prose-slate prose-p:text-slate-600 prose-p:leading-7 prose-a:text-blue-600">
+                        {!! $job->description !!}
+                    </div>
+                @else
+                    <p class="leading-7 text-slate-600">
+                        No job description available.
+                    </p>
+                @endif
             </div>
 
             @if ($job->responsibilities)
@@ -44,9 +50,15 @@
                         Responsibilities
                     </h2>
 
-                    <p class="leading-7 text-slate-600">
-                        {{ $job->responsibilities }}
-                    </p>
+                    @if (isset($job->responsibilities) && !empty($job->responsibilities))
+                        <div class="prose prose-slate prose-p:text-slate-600 prose-p:leading-7 prose-a:text-blue-600">
+                            {!! $job->responsibilities !!}
+                        </div>
+                    @else
+                        <p class="leading-7 text-slate-600">
+                            No responsibilities available.
+                        </p>
+                    @endif
                 </div>
             @endif
 
@@ -56,9 +68,15 @@
                         Requirements
                     </h2>
 
-                    <p class="leading-7 text-slate-600">
-                        {{ $job->requirements }}
-                    </p>
+                    @if (isset($job->requirements) && !empty($job->requirements))
+                        <div class="prose prose-slate prose-p:text-slate-600 prose-p:leading-7 prose-a:text-blue-600">
+                            {!! $job->requirements !!}
+                        </div>
+                    @else
+                        <p class="leading-7 text-slate-600">
+                            No requirements available.
+                        </p>
+                    @endif
                 </div>
             @endif
 
@@ -164,9 +182,15 @@
                     {{ $job->company->name ?? 'Company not available' }}
                 </p>
 
-                <p class="mt-2 text-sm text-slate-600">
-                    {{ $job->company->description ?? 'No company description available.' }}
-                </p>
+                @if (isset($job->company->description) && !empty($job->company->description))
+                    <p class="mt-2 text-sm text-slate-600">
+                        {!! $job->company->description !!}
+                    </p>
+                @else
+                    <p class="mt-2 text-sm text-slate-600">
+                        No company description available.
+                    </p>
+                @endif
 
                 @if ($job->company?->website)
                     <a href="{{ $job->company->website }}" target="_blank"

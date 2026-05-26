@@ -23,7 +23,8 @@
             Applicants
         </a>
 
-        <a href="#" class="dashboard-link">
+        <a href="{{ route('employer.company-profile.show') }}"
+            class="{{ request()->routeIs('employer.company-profile.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Company Profile
         </a>
     </nav>

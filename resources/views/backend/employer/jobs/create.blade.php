@@ -115,8 +115,14 @@
                     </div>
 
                     <div>
-                        <label class="form-label">Job Description</label>
-                        <textarea name="description" rows="5" class="form-input" placeholder="Describe the role...">{{ old('description') }}</textarea>
+                        <label class="form-label">
+                            Job Description
+                        </label>
+
+                        <input id="description" type="hidden" name="description" value="{{ old('description') }}">
+
+                        <trix-editor input="description" class="trix-editor-custom">
+                        </trix-editor>
 
                         @error('description')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -124,8 +130,15 @@
                     </div>
 
                     <div>
-                        <label class="form-label">Responsibilities</label>
-                        <textarea name="responsibilities" rows="4" class="form-input" placeholder="List responsibilities...">{{ old('responsibilities') }}</textarea>
+                        <label class="form-label">
+                            Responsibilities
+                        </label>
+
+                        <input id="responsibilities" type="hidden" name="responsibilities"
+                            value="{{ old('responsibilities') }}">
+
+                        <trix-editor input="responsibilities" class="trix-editor-custom">
+                        </trix-editor>
 
                         @error('responsibilities')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -133,8 +146,14 @@
                     </div>
 
                     <div>
-                        <label class="form-label">Requirements</label>
-                        <textarea name="requirements" rows="4" class="form-input" placeholder="List requirements...">{{ old('requirements') }}</textarea>
+                        <label class="form-label">
+                            Requirements
+                        </label>
+
+                        <input id="requirements" type="hidden" name="requirements" value="{{ old('requirements') }}">
+
+                        <trix-editor input="requirements" class="trix-editor-custom">
+                        </trix-editor>
 
                         @error('requirements')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

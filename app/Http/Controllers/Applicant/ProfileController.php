@@ -7,6 +7,13 @@ use App\Http\Requests\Applicant\ProfileUpdateRequest;
 
 class ProfileController extends Controller
 {
+    public function show()
+    {
+        $profile = auth()->user()->applicantProfile;
+
+        return view('backend.applicant.profile.show', compact('profile'));
+    }
+
     public function edit()
     {
         $profile = auth()->user()

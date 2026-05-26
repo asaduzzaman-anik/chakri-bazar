@@ -13,7 +13,8 @@
             Dashboard
         </a>
 
-        <a href="{{ route('applicant.profile.edit') }}" class="dashboard-link">
+        <a href="{{ route('applicant.profile.show') }}"
+            class="{{ request()->routeIs('applicant.profile.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             My Profile
         </a>
 
