@@ -1,0 +1,119 @@
+@extends('backend.layouts.app')
+
+@section('title', 'Manage Jobs - ChakriBazar')
+
+@section('content')
+
+    <div class="min-h-screen bg-slate-100">
+
+        @include('backend.employer.partials.sidebar')
+
+        <main class="lg:pl-72">
+            @include('backend.employer.partials.topbar')
+
+            <section class="p-6">
+
+                <div class="mb-6 flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">
+                            Manage Jobs
+                        </h1>
+
+                        <p class="mt-1 text-sm text-slate-600">
+                            View and manage all jobs posted by your company.
+                        </p>
+                    </div>
+
+                    <a href="{{ route('employer.jobs.create') }}" class="btn-primary">
+                        Post New Job
+                    </a>
+                </div>
+
+                @if (session('success'))
+                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                <div class="card">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500">
+                                    <th class="py-3">Job Title</th>
+                                    <th class="py-3">Category</th>
+                                    <th class="py-3">Type</th>
+                                    <th class="py-3">Status</th>
+                                    <th class="py-3">Deadline</th>
+                                    <th class="py-3">Applications</th>
+                                    <th class="py-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @forelse ($jobs as $job)
+                                    <tr class="border-b border-slate-100">
+                                        <td class="py-4 font-semibold text-slate-900">
+                                            {{ $job->title }}
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $job->category->name ?? 'N/A' }}
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ ucfirst($job->job_type) }}
+                                        </td>
+
+                                        <td class="py-4">
+                                            @if ($job->status === 'active')
+                                                <span class="badge-success">Active</span>
+                                            @elseif ($job->status === 'pending')
+                                                <span class="badge-warning">Pending</span>
+                                            @elseif ($job->status === 'rejected')
+                                                <span class="badge-danger">Rejected</span>
+                                            @else
+                                                <span
+                                                    class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                                                    {{ ucfirst($job->status) }}
+                                                </span>
+                                            @endif
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $job->deadline ? $job->deadline->format('d M Y') : 'N/A' }}
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $job->applications_count ?? $job->applications()->count() }}
+                                        </td>
+
+                                        <td class="py-4 text-right">
+                                            <a href="{{ route('jobs.show', $job->slug) }}" target="_blank"
+                                                class="font-semibold text-blue-600">
+                                                View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="7" class="py-8 text-center text-slate-500">
+                                            No jobs posted yet.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        {{ $jobs->links() }}
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+@endsection

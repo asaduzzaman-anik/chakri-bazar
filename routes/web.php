@@ -5,6 +5,8 @@ use App\Http\Controllers\Applicant\JobApplicationController;
 use App\Http\Controllers\Applicant\ProfileController;
 use App\Http\Controllers\Applicant\SavedJobController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Employer\DashboardController as EmployerDashboardController;
+use App\Http\Controllers\Employer\JobController as EmployerJobController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\JobController;
 use Illuminate\Support\Facades\Route;
@@ -65,14 +67,25 @@ Route::middleware(['auth', 'role:applicant'])
             ->name('saved-jobs.destroy');
     });
 
+// Employer Routes
 Route::middleware(['auth', 'role:employer'])
     ->prefix('employer')
     ->name('employer.')
     ->group(function () {
-        Route::view('/dashboard', 'employer.dashboard')
+        Route::get('/dashboard', [EmployerDashboardController::class, 'index'])
             ->name('dashboard');
+
+        Route::get('/jobs', [EmployerJobController::class, 'index'])
+            ->name('jobs.index');
+
+        Route::get('/jobs/create', [EmployerJobController::class, 'create'])
+            ->name('jobs.create');
+
+        Route::post('/jobs', [EmployerJobController::class, 'store'])
+            ->name('jobs.store');
     });
 
+// Admin Routes
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
