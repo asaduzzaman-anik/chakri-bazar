@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Employer\JobStoreRequest;
 use App\Models\Category;
 use App\Models\Company;
+use App\Models\JobApplication;
 use App\Models\JobList;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class JobController extends Controller
@@ -75,5 +77,70 @@ class JobController extends Controller
         return redirect()
             ->route('employer.jobs.index')
             ->with('success', 'Job posted successfully and sent for admin review.');
+    }
+
+    public function destroy(JobList $job)
+    {
+        $company = $this->getEmployerCompany();
+
+        abort_if(! $company, 403);
+
+        abort_if($job->company_id !== $company->id, 403);
+
+        $job->delete();
+
+        return redirect()
+            ->route('employer.jobs.index')
+            ->with('success', 'Job deleted successfully.');
+    }
+
+    public function applicants()
+    {
+        $company = $this->getEmployerCompany();
+
+        if (! $company) {
+            return redirect()
+                ->route('employer.company-profile.edit')
+                ->with('warning', 'Please create your company profile first.');
+        }
+
+        $applications = JobApplication::with(['jobList', 'user.applicantProfile'])
+            ->whereHas('jobList', function ($query) use ($company) {
+                $query->where('company_id', $company->id);
+            })
+            ->latest()
+            ->paginate(10);
+
+        return view('backend.employer.applicants.index', compact('applications'));
+    }
+
+    public function updateApplicationStatus(
+        Request $request,
+        JobApplication $application
+    ) {
+        $company = $this->getEmployerCompany();
+
+        abort_if(! $company, 403);
+
+        $ownsApplication =
+            JobList::where('company_id', $company->id)
+                ->where('id', $application->job_list_id)
+                ->exists();
+
+        abort_if(! $ownsApplication, 403);
+
+        $request->validate([
+            'status' => [
+                'required',
+                'in:applied,shortlisted,rejected,hired',
+            ],
+        ]);
+
+        $application->update(['status' => $request->status]);
+
+        return back()->with(
+            'success',
+            'Application status updated.'
+        );
     }
 }

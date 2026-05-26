@@ -24,9 +24,9 @@
                         </p>
                     </div>
 
-                    <a href="{{ route('employer.jobs.create') }}" class="btn-primary">
+                    {{-- <a href="{{ route('employer.jobs.create') }}" class="btn-primary">
                         Post New Job
-                    </a>
+                    </a> --}}
                 </div>
 
                 @if (session('success'))
@@ -46,7 +46,7 @@
                                     <th class="py-3">Status</th>
                                     <th class="py-3">Deadline</th>
                                     <th class="py-3">Applications</th>
-                                    <th class="py-3 text-right">Action</th>
+                                    <th class="py-3">Action</th>
                                 </tr>
                             </thead>
 
@@ -88,11 +88,25 @@
                                             {{ $job->applications_count ?? $job->applications()->count() }}
                                         </td>
 
-                                        <td class="py-4 text-right">
-                                            <a href="{{ route('jobs.show', $job->slug) }}" target="_blank"
-                                                class="font-semibold text-blue-600">
-                                                View
-                                            </a>
+                                        <td class="py-4">
+                                            <div class="flex justify-start gap-3">
+
+                                                <a href="{{ route('jobs.show', $job->slug) }}" target="_blank"
+                                                    class="font-semibold text-blue-600">
+                                                    View
+                                                </a>
+
+                                                <form method="POST" action="{{ route('employer.jobs.destroy', $job) }}"
+                                                    onsubmit="return confirm('Are you sure you want to delete this job?');">
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button type="submit" class="font-semibold text-red-600">
+                                                        Delete
+                                                    </button>
+                                                </form>
+
+                                            </div>
                                         </td>
                                     </tr>
                                 @empty

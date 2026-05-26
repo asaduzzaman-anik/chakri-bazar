@@ -1,0 +1,111 @@
+@extends('backend.layouts.app')
+
+@section('title', 'Admin Dashboard - ChakriBazar')
+
+@section('content')
+
+    <div class="min-h-screen bg-slate-100">
+
+        @include('backend.admin.partials.sidebar')
+
+        <main class="lg:pl-72">
+            @include('backend.admin.partials.topbar')
+
+            <section class="p-6">
+
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-slate-900">
+                        Admin Dashboard
+                    </h1>
+
+                    <p class="mt-1 text-sm text-slate-600">
+                        Monitor users, employers, jobs, and platform activity.
+                    </p>
+                </div>
+
+                <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+                    @include('backend.admin.partials.stat-card', [
+                        'label' => 'Total Users',
+                        'value' => $totalUsers,
+                    ])
+
+                    @include('backend.admin.partials.stat-card', [
+                        'label' => 'Companies',
+                        'value' => $totalCompanies,
+                    ])
+
+                    @include('backend.admin.partials.stat-card', [
+                        'label' => 'Total Jobs',
+                        'value' => $totalJobs,
+                    ])
+
+                    @include('backend.admin.partials.stat-card', [
+                        'label' => 'Pending Jobs',
+                        'value' => $pendingJobs,
+                    ])
+
+                    @include('backend.admin.partials.stat-card', [
+                        'label' => 'Applications',
+                        'value' => $totalApplications,
+                    ])
+                </div>
+
+                <div class="card mt-6">
+                    <div class="mb-5 flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-slate-900">
+                            Recent Pending Jobs
+                        </h2>
+
+                        <a href="{{ route('admin.jobs.moderation.index') }}" class="text-sm font-semibold text-blue-600">
+                            View All
+                        </a>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500">
+                                    <th class="py-3">Job</th>
+                                    <th class="py-3">Company</th>
+                                    <th class="py-3">Category</th>
+                                    <th class="py-3">Submitted</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @forelse ($recentPendingJobs as $job)
+                                    <tr class="border-b border-slate-100">
+                                        <td class="py-4 font-semibold text-slate-900">
+                                            {{ $job->title }}
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $job->company->name ?? 'N/A' }}
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $job->category->name ?? 'N/A' }}
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $job->created_at->format('d M Y') }}
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="py-6 text-center text-slate-500">
+                                            No pending jobs.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+@endsection

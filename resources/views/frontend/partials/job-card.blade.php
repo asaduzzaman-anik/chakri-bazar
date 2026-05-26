@@ -38,11 +38,11 @@
             </div>
 
             <p class="mt-4 line-clamp-2 text-sm leading-6 text-slate-600">
-                {{ $job->description }}
+                {!! $job->description !!}
             </p>
         </div>
 
-        <div class="flex gap-3 md:flex-col">
+        <div class="flex shrink-0 gap-3 md:flex-col">
             <a href="{{ route('jobs.show', $job->slug) }}" class="btn-primary">
                 View Details
             </a>

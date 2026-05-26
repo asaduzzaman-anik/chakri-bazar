@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\JobModerationController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Applicant\DashboardController;
 use App\Http\Controllers\Applicant\JobApplicationController;
 use App\Http\Controllers\Applicant\ProfileController;
@@ -88,6 +91,9 @@ Route::middleware(['auth', 'role:employer'])
         Route::post('/jobs', [EmployerJobController::class, 'store'])
             ->name('jobs.store');
 
+        Route::delete('/jobs/{job}', [EmployerJobController::class, 'destroy'])
+            ->name('jobs.destroy');
+
         Route::get('/company-profile', [CompanyProfileController::class, 'show'])
             ->name('company-profile.show');
 
@@ -96,6 +102,13 @@ Route::middleware(['auth', 'role:employer'])
 
         Route::put('/company-profile', [CompanyProfileController::class, 'update'])
             ->name('company-profile.update');
+
+        Route::get('/applicants', [EmployerJobController::class, 'applicants'])
+            ->name('applicants.index');
+        Route::patch(
+            '/applications/{application}/status',
+            [EmployerJobController::class, 'updateApplicationStatus']
+        )->name('applications.status');
     });
 
 // Admin Routes
@@ -103,6 +116,24 @@ Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::view('/dashboard', 'admin.dashboard')
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users.index');
+
+        Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])
+            ->name('users.role');
+
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])
+            ->name('users.destroy');
+
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
+
+        Route::get('/jobs/moderation', [JobModerationController::class, 'index'])
+            ->name('jobs.moderation.index');
+
+        Route::patch('/jobs/{job}/approve', [JobModerationController::class, 'approve'])
+            ->name('jobs.approve');
+
+        Route::patch('/jobs/{job}/reject', [JobModerationController::class, 'reject'])
+            ->name('jobs.reject');
     });

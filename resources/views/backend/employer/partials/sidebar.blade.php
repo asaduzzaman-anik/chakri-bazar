@@ -11,15 +11,17 @@
         </a>
 
         <a href="{{ route('employer.jobs.index') }}"
-            class="{{ request()->routeIs('employer.jobs.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
+            class="{{ request()->routeIs('employer.jobs.index') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Manage Jobs
         </a>
 
-        <a href="{{ route('employer.jobs.create') }}" class="dashboard-link">
+        <a href="{{ route('employer.jobs.create') }}"
+            class="{{ request()->routeIs('employer.jobs.create') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Post Job
         </a>
 
-        <a href="#" class="dashboard-link">
+        <a href="{{ route('employer.applicants.index') }}"
+            class="{{ request()->routeIs('employer.applicants.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Applicants
         </a>
 

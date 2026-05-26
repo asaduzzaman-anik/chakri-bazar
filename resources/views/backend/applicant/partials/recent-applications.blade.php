@@ -32,8 +32,16 @@
                         </td>
 
                         <td class="py-4">
-                            <span class="badge-warning">
-                                {{ ucfirst($application->status) }}
+                            @if ($application->status === 'shortlisted')
+                                <span class="badge-success">
+                                @elseif ($application->status === 'rejected')
+                                    <span class="badge-danger">
+                                    @elseif ($application->status === 'hired')
+                                        <span class="badge-success">
+                                        @else
+                                            <span class="badge-warning">
+                            @endif
+                            {{ ucfirst($application->status) }}
                             </span>
                         </td>
 

@@ -1,0 +1,127 @@
+@extends('backend.layouts.app')
+
+@section('title', 'User Management - ChakriBazar')
+
+@section('content')
+
+    <div class="min-h-screen bg-slate-100">
+
+        @include('backend.admin.partials.sidebar')
+
+        <main class="lg:pl-72">
+            @include('backend.admin.partials.topbar')
+
+            <section class="p-6">
+
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-slate-900">
+                        User Management
+                    </h1>
+
+                    <p class="mt-1 text-sm text-slate-600">
+                        Manage applicants, employers, and admin users.
+                    </p>
+                </div>
+
+                @if (session('success'))
+                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="mb-5 rounded-xl bg-red-100 px-4 py-3 text-sm font-medium text-red-700">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                <div class="card">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500">
+                                    <th class="py-3">User</th>
+                                    <th class="py-3">Email</th>
+                                    <th class="py-3">Role</th>
+                                    <th class="py-3">Joined</th>
+                                    <th class="py-3 text-right">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @forelse ($users as $user)
+                                    <tr class="border-b border-slate-100">
+                                        <td class="py-4 font-semibold text-slate-900">
+                                            {{ $user->name }}
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $user->email }}
+                                        </td>
+
+                                        <td class="py-4">
+                                            <form method="POST" action="{{ route('admin.users.role', $user) }}">
+                                                @csrf
+                                                @method('PATCH')
+
+                                                <select name="role" onchange="this.form.submit()"
+                                                    class="form-select min-w-[150px]" @disabled($user->id === auth()->id())>
+                                                    <option value="applicant" @selected($user->role === 'applicant')>
+                                                        Applicant
+                                                    </option>
+
+                                                    <option value="employer" @selected($user->role === 'employer')>
+                                                        Employer
+                                                    </option>
+
+                                                    <option value="admin" @selected($user->role === 'admin')>
+                                                        Admin
+                                                    </option>
+                                                </select>
+                                            </form>
+                                        </td>
+
+                                        <td class="py-4 text-slate-600">
+                                            {{ $user->created_at->format('d M Y') }}
+                                        </td>
+
+                                        <td class="py-4 text-right">
+                                            @if ($user->id !== auth()->id())
+                                                <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
+                                                    onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button type="submit" class="font-semibold text-red-600">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <span class="text-xs text-slate-400">
+                                                    Current user
+                                                </span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="5" class="py-8 text-center text-slate-500">
+                                            No users found.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        {{ $users->links() }}
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+@endsection
