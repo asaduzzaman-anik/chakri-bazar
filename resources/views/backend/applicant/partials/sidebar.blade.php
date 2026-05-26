@@ -5,11 +5,8 @@
     </a>
 
     <nav class="mt-8 space-y-2">
-        <a href="{{ route('applicant.dashboard') }}" class="dashboard-link-active">
-            Dashboard
-        </a>
-
-        <a href="{{ route('applicant.dashboard') }}" class="dashboard-link-active">
+        <a href="{{ route('applicant.dashboard') }}"
+            class="{{ request()->routeIs('applicant.dashboard') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Dashboard
         </a>
 
@@ -18,15 +15,18 @@
             My Profile
         </a>
 
-        <a href="{{ route('jobs.index') }}" class="dashboard-link">
+        <a href="{{ route('jobs.index') }}"
+            class="{{ request()->routeIs('jobs.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Browse Jobs
         </a>
 
-        <a href="{{ route('applicant.applications.index') }}" class="dashboard-link">
+        <a href="{{ route('applicant.applications.index') }}"
+            class="{{ request()->routeIs('applicant.applications.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Applied Jobs
         </a>
 
-        <a href="{{ route('applicant.saved-jobs.index') }}" class="dashboard-link">
+        <a href="{{ route('applicant.saved-jobs.index') }}"
+            class="{{ request()->routeIs('applicant.saved-jobs.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Saved Jobs
         </a>
     </nav>

@@ -119,10 +119,7 @@
                             Job Description
                         </label>
 
-                        <input id="description" type="hidden" name="description" value="{{ old('description') }}">
-
-                        <trix-editor input="description" class="trix-editor-custom">
-                        </trix-editor>
+                        <textarea name="description" class="rich-text-editor">{{ old('description') }}</textarea>
 
                         @error('description')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -134,11 +131,7 @@
                             Responsibilities
                         </label>
 
-                        <input id="responsibilities" type="hidden" name="responsibilities"
-                            value="{{ old('responsibilities') }}">
-
-                        <trix-editor input="responsibilities" class="trix-editor-custom">
-                        </trix-editor>
+                        <textarea name="responsibilities" class="rich-text-editor">{{ old('responsibilities') }}</textarea>
 
                         @error('responsibilities')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -150,10 +143,7 @@
                             Requirements
                         </label>
 
-                        <input id="requirements" type="hidden" name="requirements" value="{{ old('requirements') }}">
-
-                        <trix-editor input="requirements" class="trix-editor-custom">
-                        </trix-editor>
+                        <textarea name="requirements" class="rich-text-editor">{{ old('requirements') }}</textarea>
 
                         @error('requirements')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

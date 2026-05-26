@@ -12,11 +12,11 @@
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700;
+        @apply inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 cursor-pointer;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100;
+        @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 cursor-pointer;
     }
 
     .btn-danger {
@@ -62,27 +62,24 @@
     .dashboard-link-active {
         @apply flex rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700;
     }
-    .trix-editor-custom {
-        @apply mt-2
-        block
-        min-h-[180px]
-        w-full
-        rounded-xl
-        border
-        border-slate-300
-        bg-white
-        px-4
-        py-3
-        text-sm
-        text-slate-800
-        shadow-sm;
+
+    .rich-text-editor {
+        @apply w-full rounded-xl border border-slate-300;
     }
 
-    trix-toolbar {
-        @apply mb-2;
+    .tox-tinymce {
+        border-radius: 0.75rem !important;
+        border-color: rgb(203 213 225) !important;
+        overflow: hidden !important;
     }
 
-    trix-editor:focus {
-        @apply border-blue-500 ring-2 ring-blue-100 outline-none;
+    .tox .tox-toolbar,
+    .tox .tox-toolbar__primary {
+        background: #f8fafc !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+
+    .tox .tox-edit-area__iframe {
+        background: white !important;
     }
 }

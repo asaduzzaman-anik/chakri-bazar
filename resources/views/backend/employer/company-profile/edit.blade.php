@@ -81,11 +81,7 @@
                             Company Description
                         </label>
 
-                        <input id="company_description" type="hidden" name="description"
-                            value="{{ old('description', $company->description) }}">
-
-                        <trix-editor input="company_description" class="trix-editor-custom">
-                        </trix-editor>
+                        <textarea name="description" class="rich-text-editor">{{ old('description', $company->description) }}</textarea>
 
                         @error('description')
                             <p class="mt-1 text-sm text-red-600">

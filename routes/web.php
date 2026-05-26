@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\JobModerationController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Applicant\DashboardController;
 use App\Http\Controllers\Applicant\JobApplicationController;
@@ -90,6 +91,11 @@ Route::middleware(['auth', 'role:employer'])
 
         Route::post('/jobs', [EmployerJobController::class, 'store'])
             ->name('jobs.store');
+        Route::get('/jobs/{job}/edit', [EmployerJobController::class, 'edit'])
+            ->name('jobs.edit');
+
+        Route::put('/jobs/{job}', [EmployerJobController::class, 'update'])
+            ->name('jobs.update');
 
         Route::delete('/jobs/{job}', [EmployerJobController::class, 'destroy'])
             ->name('jobs.destroy');
@@ -136,4 +142,7 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::patch('/jobs/{job}/reject', [JobModerationController::class, 'reject'])
             ->name('jobs.reject');
+
+        Route::get('/reports', [ReportController::class, 'index'])
+            ->name('reports.index');
     });

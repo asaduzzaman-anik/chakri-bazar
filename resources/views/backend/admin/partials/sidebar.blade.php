@@ -20,7 +20,8 @@
             Users
         </a>
 
-        <a href="#" class="dashboard-link">
+        <a href="{{ route('admin.reports.index') }}"
+            class="{{ request()->routeIs('admin.reports.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Reports
         </a>
     </nav>

@@ -60,10 +60,8 @@
                             Skills
                         </label>
 
-                        <input id="skills" type="hidden" name="skills" value="{{ old('skills', $profile->skills) }}">
+                        <textarea name="skills" class="rich-text-editor">{{ old('skills', $profile->skills) }}</textarea>
 
-                        <trix-editor input="skills" class="trix-editor-custom">
-                        </trix-editor>
                         @error('skills')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -74,11 +72,7 @@
                             Experience
                         </label>
 
-                        <input id="experience" type="hidden" name="experience"
-                            value="{{ old('experience', $profile->experience) }}">
-
-                        <trix-editor input="experience" class="trix-editor-custom">
-                        </trix-editor>
+                        <textarea name="experience" class="rich-text-editor">{{ old('experience', $profile->experience) }}</textarea>
 
                         @error('experience')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -90,11 +84,7 @@
                             Education
                         </label>
 
-                        <input id="education" type="hidden" name="education"
-                            value="{{ old('education', $profile->education) }}">
-
-                        <trix-editor input="education" class="trix-editor-custom">
-                        </trix-editor>
+                        <textarea name="education" class="rich-text-editor">{{ old('education', $profile->education) }}</textarea>
 
                         @error('education')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

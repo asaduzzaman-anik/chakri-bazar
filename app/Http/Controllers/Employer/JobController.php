@@ -79,6 +79,44 @@ class JobController extends Controller
             ->with('success', 'Job posted successfully and sent for admin review.');
     }
 
+    public function edit(JobList $job)
+    {
+        $company = $this->getEmployerCompany();
+
+        abort_if(! $company, 403);
+        abort_if($job->company_id !== $company->id, 403);
+
+        $categories = Category::orderBy('name')->get();
+
+        return view('backend.employer.jobs.edit', compact('job', 'categories'));
+    }
+
+    public function update(JobStoreRequest $request, JobList $job)
+    {
+        $company = $this->getEmployerCompany();
+
+        abort_if(! $company, 403);
+        abort_if($job->company_id !== $company->id, 403);
+
+        $job->update([
+            'category_id' => $request->category_id,
+            'title' => $request->title,
+            'description' => $request->description,
+            'responsibilities' => $request->responsibilities,
+            'requirements' => $request->requirements,
+            'location' => $request->location,
+            'job_type' => $request->job_type,
+            'salary_range' => $request->salary_range,
+            'experience' => $request->experience,
+            'deadline' => $request->deadline,
+            'status' => 'pending',
+        ]);
+
+        return redirect()
+            ->route('employer.jobs.index')
+            ->with('success', 'Job updated successfully and sent for admin review.');
+    }
+
     public function destroy(JobList $job)
     {
         $company = $this->getEmployerCompany();

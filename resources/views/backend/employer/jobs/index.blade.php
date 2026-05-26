@@ -96,12 +96,18 @@
                                                     View
                                                 </a>
 
+                                                <a href="{{ route('employer.jobs.edit', $job) }}"
+                                                    class="font-semibold text-emerald-600">
+                                                    Edit
+                                                </a>
+
                                                 <form method="POST" action="{{ route('employer.jobs.destroy', $job) }}"
                                                     onsubmit="return confirm('Are you sure you want to delete this job?');">
                                                     @csrf
                                                     @method('DELETE')
 
-                                                    <button type="submit" class="font-semibold text-red-600">
+                                                    <button type="submit"
+                                                        class="font-semibold text-red-600 cursor-pointer">
                                                         Delete
                                                     </button>
                                                 </form>
