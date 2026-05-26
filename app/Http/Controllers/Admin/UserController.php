@@ -10,8 +10,19 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = User::latest()
-            ->paginate(10);
+        $users = User::query()
+            ->when(request('search'), function ($query) {
+                $query->where(function ($q) {
+                    $q->where('name', 'like', '%'.request('search').'%')
+                        ->orWhere('email', 'like', '%'.request('search').'%');
+                });
+            })
+            ->when(request('role'), function ($query) {
+                $query->where('role', request('role'));
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return view('backend.admin.users.index', compact('users'));
     }

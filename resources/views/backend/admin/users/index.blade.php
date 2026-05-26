@@ -23,6 +23,30 @@
                     </p>
                 </div>
 
+                <form method="GET" action="{{ route('admin.users.index') }}" class="card mb-6">
+                    <div class="grid gap-4 md:grid-cols-4">
+                        <input type="text" name="search" value="{{ request('search') }}"
+                            class="form-input md:col-span-2" placeholder="Search by name or email">
+
+                        <select name="role" class="form-select">
+                            <option value="">All Roles</option>
+                            <option value="applicant" @selected(request('role') === 'applicant')>Applicant</option>
+                            <option value="employer" @selected(request('role') === 'employer')>Employer</option>
+                            <option value="admin" @selected(request('role') === 'admin')>Admin</option>
+                        </select>
+
+                        <div class="flex gap-3">
+                            <button type="submit" class="btn-primary w-full">
+                                Filter
+                            </button>
+
+                            <a href="{{ route('admin.users.index') }}" class="btn-secondary w-full">
+                                Reset
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
                 @if (session('success'))
                     <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
                         {{ session('success') }}
@@ -36,6 +60,11 @@
                 @endif
 
                 <div class="card">
+                    <div class="mb-5 flex items-center justify-between">
+                        <p class="text-sm text-slate-600">
+                            Showing <strong>{{ $users->total() }}</strong> users
+                        </p>
+                    </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
                             <thead>
