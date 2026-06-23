@@ -12,15 +12,15 @@
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 cursor-pointer;
+        @apply inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-200;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 cursor-pointer;
+        @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-200;
     }
 
     .btn-danger {
-        @apply inline-flex items-center justify-center rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700;
+        @apply inline-flex items-center justify-center rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-200;
     }
 
     .form-label {
@@ -28,11 +28,11 @@
     }
 
     .form-input {
-        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
     }
 
     .form-select {
-        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
     }
 
     .card {
@@ -44,15 +44,15 @@
     }
 
     .badge-success {
-        @apply rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700;
+        @apply inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700;
     }
 
     .badge-warning {
-        @apply rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700;
+        @apply inline-flex rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700;
     }
 
     .badge-danger {
-        @apply rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700;
+        @apply inline-flex rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700;
     }
 
     .dashboard-link {
@@ -64,22 +64,28 @@
     }
 
     .rich-text-editor {
-        @apply w-full rounded-xl border border-slate-300;
+        @apply w-full rounded-xl border border-slate-300 bg-white text-sm text-slate-800 shadow-sm;
     }
+}
 
-    .tox-tinymce {
-        border-radius: 0.75rem !important;
-        border-color: rgb(203 213 225) !important;
-        overflow: hidden !important;
-    }
+/* TinyMCE styling */
+.tox-tinymce {
+    border-radius: 0.75rem !important;
+    border-color: rgb(203 213 225) !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.05) !important;
+}
 
-    .tox .tox-toolbar,
-    .tox .tox-toolbar__primary {
-        background: #f8fafc !important;
-        border-bottom: 1px solid #e2e8f0 !important;
-    }
+.tox .tox-toolbar,
+.tox .tox-toolbar__primary,
+.tox .tox-toolbar-overlord {
+    background: #f8fafc !important;
+}
 
-    .tox .tox-edit-area__iframe {
-        background: white !important;
-    }
+.tox .tox-edit-area__iframe {
+    background: #ffffff !important;
+}
+
+.tox .tox-statusbar {
+    border-top: 1px solid #e2e8f0 !important;
 }

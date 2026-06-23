@@ -103,8 +103,8 @@
 
                         <div>
                             <label class="form-label">Deadline</label>
-                            <input type="date" name="deadline"
-                                value="{{ old('deadline', $job->deadline->format('d-m-Y')) }}" class="form-input">
+                            <input type="date" name="deadline" value="{{ old('deadline', $job->deadline) }}"
+                                class="form-input">
 
                             @error('deadline')
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
