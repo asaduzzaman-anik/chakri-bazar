@@ -1,5 +1,6 @@
 import './delete-modal';
 import './category-modal';
+import './user-role-modal';
 
 import tinymce from 'tinymce/tinymce';
 

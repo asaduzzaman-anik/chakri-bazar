@@ -89,25 +89,13 @@
                                         </td>
 
                                         <td class="px-4 py-4">
-                                            <form method="POST" action="{{ route('admin.users.role', $user) }}">
-                                                @csrf
-                                                @method('PATCH')
-
-                                                <select name="role" onchange="this.form.submit()"
-                                                    class="form-select !w-36" @disabled($user->id === auth()->id())>
-                                                    <option value="applicant" @selected($user->role === 'applicant')>
-                                                        Applicant
-                                                    </option>
-
-                                                    <option value="employer" @selected($user->role === 'employer')>
-                                                        Employer
-                                                    </option>
-
-                                                    <option value="admin" @selected($user->role === 'admin')>
-                                                        Admin
-                                                    </option>
-                                                </select>
-                                            </form>
+                                            @if ($user->role === 'admin')
+                                                <span class="badge-danger">{{ ucfirst($user->role) }}</span>
+                                            @elseif ($user->role === 'employer')
+                                                <span class="badge-warning">{{ ucfirst($user->role) }}</span>
+                                            @else
+                                                <span class="badge-success">{{ ucfirst($user->role) }}</span>
+                                            @endif
                                         </td>
 
                                         <td class="px-4 py-4 text-slate-600">
@@ -116,17 +104,27 @@
 
                                         <td class="px-4 py-4 text-right">
                                             @if ($user->id !== auth()->id())
-                                                <form method="POST" action="{{ route('admin.users.destroy', $user) }}">
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <button type="button" class="font-semibold text-red-600"
-                                                        data-delete-trigger
-                                                        data-delete-title="Delete User"
-                                                        data-delete-message="Are you sure you want to delete {{ $user->name }}? This action cannot be undone.">
-                                                        Delete
+                                                <div class="flex items-center justify-end gap-3">
+                                                    <button type="button" class="font-semibold text-blue-600"
+                                                        data-user-role-trigger
+                                                        data-update-url="{{ route('admin.users.role', $user) }}"
+                                                        data-user-name="{{ $user->name }}"
+                                                        data-user-role="{{ $user->role }}">
+                                                        Change Role
                                                     </button>
-                                                </form>
+
+                                                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}">
+                                                        @csrf
+                                                        @method('DELETE')
+
+                                                        <button type="button" class="font-semibold text-red-600"
+                                                            data-delete-trigger
+                                                            data-delete-title="Delete User"
+                                                            data-delete-message="Are you sure you want to delete {{ $user->name }}? This action cannot be undone.">
+                                                            Delete
+                                                        </button>
+                                                    </form>
+                                                </div>
                                             @else
                                                 <span class="text-xs text-slate-400">
                                                     Current user
@@ -154,5 +152,7 @@
         </main>
 
     </div>
+
+    @include('backend.admin.users.partials.role-modal')
 
 @endsection
