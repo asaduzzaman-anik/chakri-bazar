@@ -15,6 +15,11 @@
             Users
         </a>
 
+        <a href="{{ route('admin.categories.index') }}"
+            class="{{ request()->routeIs('admin.categories.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
+            Categories
+        </a>
+
         <a href="{{ route('admin.reports.index') }}"
             class="{{ request()->routeIs('admin.reports.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Reports
