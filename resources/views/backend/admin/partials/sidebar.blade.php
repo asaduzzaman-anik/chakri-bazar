@@ -10,11 +10,6 @@
             Dashboard
         </a>
 
-        <a href="{{ route('admin.jobs.moderation.index') }}"
-            class="{{ request()->routeIs('admin.jobs.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
-            Job Moderation
-        </a>
-
         <a href="{{ route('admin.users.index') }}"
             class="{{ request()->routeIs('admin.users.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Users

@@ -55,8 +55,8 @@
                     ])
 
                     @include('backend.admin.partials.stat-card', [
-                        'label' => 'Pending Jobs',
-                        'value' => $stats['pending_jobs'],
+                        'label' => 'Closed Jobs',
+                        'value' => $stats['closed_jobs'],
                     ])
 
                     @include('backend.admin.partials.stat-card', [

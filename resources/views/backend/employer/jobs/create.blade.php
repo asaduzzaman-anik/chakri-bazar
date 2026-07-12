@@ -19,7 +19,7 @@
                     </h1>
 
                     <p class="mt-1 text-sm text-slate-600">
-                        Create a new job post for applicants. It will be reviewed by admin before going live.
+                        Create a new job post for applicants. It will be published immediately after submission.
                     </p>
                 </div>
 

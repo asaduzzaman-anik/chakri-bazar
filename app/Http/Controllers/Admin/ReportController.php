@@ -20,7 +20,7 @@ class ReportController extends Controller
             'total_companies' => Company::count(),
             'total_jobs' => JobList::count(),
             'active_jobs' => JobList::where('status', 'active')->count(),
-            'pending_jobs' => JobList::where('status', 'pending')->count(),
+            'closed_jobs' => JobList::where('status', 'closed')->count(),
             'total_applications' => JobApplication::count(),
         ];
 

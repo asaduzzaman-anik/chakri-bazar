@@ -8,8 +8,8 @@
             </h2>
         </div>
 
-        <a href="{{ route('admin.jobs.moderation.index') }}" class="btn-primary">
-            Review Jobs
+        <a href="{{ route('admin.reports.index') }}" class="btn-primary">
+            View Reports
         </a>
     </div>
 </header>

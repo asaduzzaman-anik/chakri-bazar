@@ -36,7 +36,7 @@ return new class extends Migration
                 'active',
                 'rejected',
                 'closed',
-            ])->default('pending');
+            ])->default('active');
 
             $table->timestamps();
         });

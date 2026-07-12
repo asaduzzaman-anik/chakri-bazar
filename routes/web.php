@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\JobModerationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Applicant\DashboardController;
@@ -133,15 +132,6 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
-
-        Route::get('/jobs/moderation', [JobModerationController::class, 'index'])
-            ->name('jobs.moderation.index');
-
-        Route::patch('/jobs/{job}/approve', [JobModerationController::class, 'approve'])
-            ->name('jobs.approve');
-
-        Route::patch('/jobs/{job}/reject', [JobModerationController::class, 'reject'])
-            ->name('jobs.reject');
 
         Route::get('/reports', [ReportController::class, 'index'])
             ->name('reports.index');

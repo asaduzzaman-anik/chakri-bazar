@@ -71,12 +71,12 @@ class JobController extends Controller
             'salary_range' => $request->salary_range,
             'experience' => $request->experience,
             'deadline' => $request->deadline,
-            'status' => 'pending',
+            'status' => 'active',
         ]);
 
         return redirect()
             ->route('employer.jobs.index')
-            ->with('success', 'Job posted successfully and sent for admin review.');
+            ->with('success', 'Job posted successfully and is now live.');
     }
 
     public function edit(JobList $job)
@@ -98,7 +98,7 @@ class JobController extends Controller
         abort_if(! $company, 403);
         abort_if($job->company_id !== $company->id, 403);
 
-        $job->update([
+        $data = [
             'category_id' => $request->category_id,
             'title' => $request->title,
             'description' => $request->description,
@@ -109,12 +109,17 @@ class JobController extends Controller
             'salary_range' => $request->salary_range,
             'experience' => $request->experience,
             'deadline' => $request->deadline,
-            'status' => 'pending',
-        ]);
+        ];
+
+        if (in_array($job->status, ['pending', 'rejected'], true)) {
+            $data['status'] = 'active';
+        }
+
+        $job->update($data);
 
         return redirect()
             ->route('employer.jobs.index')
-            ->with('success', 'Job updated successfully and sent for admin review.');
+            ->with('success', 'Job updated successfully.');
     }
 
     public function destroy(JobList $job)

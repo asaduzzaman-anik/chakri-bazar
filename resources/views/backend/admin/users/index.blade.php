@@ -66,35 +66,35 @@
                         </p>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm">
+                        <table class="w-full table-fixed text-left text-sm">
                             <thead>
                                 <tr class="border-b border-slate-200 text-slate-500">
-                                    <th class="py-3">User</th>
-                                    <th class="py-3">Email</th>
-                                    <th class="py-3">Role</th>
-                                    <th class="py-3">Joined</th>
-                                    <th class="py-3 text-right">Actions</th>
+                                    <th class="w-[22%] px-4 py-3">User</th>
+                                    <th class="w-[30%] px-4 py-3">Email</th>
+                                    <th class="w-[18%] px-4 py-3">Role</th>
+                                    <th class="w-[15%] px-4 py-3">Joined</th>
+                                    <th class="w-[15%] px-4 py-3 text-right">Actions</th>
                                 </tr>
                             </thead>
 
                             <tbody>
                                 @forelse ($users as $user)
                                     <tr class="border-b border-slate-100">
-                                        <td class="py-4 font-semibold text-slate-900">
+                                        <td class="px-4 py-4 font-semibold text-slate-900">
                                             {{ $user->name }}
                                         </td>
 
-                                        <td class="py-4 text-slate-600">
+                                        <td class="truncate px-4 py-4 text-slate-600">
                                             {{ $user->email }}
                                         </td>
 
-                                        <td class="py-4">
+                                        <td class="px-4 py-4">
                                             <form method="POST" action="{{ route('admin.users.role', $user) }}">
                                                 @csrf
                                                 @method('PATCH')
 
                                                 <select name="role" onchange="this.form.submit()"
-                                                    class="form-select min-w-[150px]" @disabled($user->id === auth()->id())>
+                                                    class="form-select !w-36" @disabled($user->id === auth()->id())>
                                                     <option value="applicant" @selected($user->role === 'applicant')>
                                                         Applicant
                                                     </option>
@@ -110,11 +110,11 @@
                                             </form>
                                         </td>
 
-                                        <td class="py-4 text-slate-600">
+                                        <td class="px-4 py-4 text-slate-600">
                                             {{ $user->created_at->format('d M Y') }}
                                         </td>
 
-                                        <td class="py-4 text-right">
+                                        <td class="px-4 py-4 text-right">
                                             @if ($user->id !== auth()->id())
                                                 <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
                                                     onsubmit="return confirm('Are you sure you want to delete this user?');">

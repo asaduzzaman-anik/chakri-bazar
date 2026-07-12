@@ -107,7 +107,7 @@
                                                     @method('DELETE')
 
                                                     <button type="submit"
-                                                        class="font-semibold text-red-600 cursor-pointer">
+                                                        class="font-semibold text-red-600">
                                                         Delete
                                                     </button>
                                                 </form>

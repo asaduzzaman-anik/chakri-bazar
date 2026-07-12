@@ -15,11 +15,10 @@ class DashboardController extends Controller
         $totalUsers = User::count();
         $totalCompanies = Company::count();
         $totalJobs = JobList::count();
-        $pendingJobs = JobList::where('status', 'pending')->count();
+        $activeJobs = JobList::where('status', 'active')->count();
         $totalApplications = JobApplication::count();
 
-        $recentPendingJobs = JobList::with(['company', 'category'])
-            ->where('status', 'pending')
+        $recentJobs = JobList::with(['company', 'category'])
             ->latest()
             ->limit(5)
             ->get();
@@ -28,9 +27,9 @@ class DashboardController extends Controller
             'totalUsers',
             'totalCompanies',
             'totalJobs',
-            'pendingJobs',
+            'activeJobs',
             'totalApplications',
-            'recentPendingJobs'
+            'recentJobs'
         ));
     }
 }

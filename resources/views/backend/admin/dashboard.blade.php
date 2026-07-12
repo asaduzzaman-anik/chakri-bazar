@@ -40,8 +40,8 @@
                     ])
 
                     @include('backend.admin.partials.stat-card', [
-                        'label' => 'Pending Jobs',
-                        'value' => $pendingJobs,
+                        'label' => 'Active Jobs',
+                        'value' => $activeJobs,
                     ])
 
                     @include('backend.admin.partials.stat-card', [
@@ -53,11 +53,11 @@
                 <div class="card mt-6">
                     <div class="mb-5 flex items-center justify-between">
                         <h2 class="text-lg font-bold text-slate-900">
-                            Recent Pending Jobs
+                            Recent Jobs
                         </h2>
 
-                        <a href="{{ route('admin.jobs.moderation.index') }}" class="text-sm font-semibold text-blue-600">
-                            View All
+                        <a href="{{ route('admin.reports.index') }}" class="text-sm font-semibold text-blue-600">
+                            View Reports
                         </a>
                     </div>
 
@@ -68,12 +68,13 @@
                                     <th class="py-3">Job</th>
                                     <th class="py-3">Company</th>
                                     <th class="py-3">Category</th>
-                                    <th class="py-3">Submitted</th>
+                                    <th class="py-3">Status</th>
+                                    <th class="py-3">Posted</th>
                                 </tr>
                             </thead>
 
                             <tbody>
-                                @forelse ($recentPendingJobs as $job)
+                                @forelse ($recentJobs as $job)
                                     <tr class="border-b border-slate-100">
                                         <td class="py-4 font-semibold text-slate-900">
                                             {{ $job->title }}
@@ -87,14 +88,26 @@
                                             {{ $job->category->name ?? 'N/A' }}
                                         </td>
 
+                                        <td class="py-4">
+                                            @if ($job->status === 'active')
+                                                <span class="badge-success">Active</span>
+                                            @elseif ($job->status === 'closed')
+                                                <span class="badge-warning">Closed</span>
+                                            @elseif ($job->status === 'rejected')
+                                                <span class="badge-danger">Rejected</span>
+                                            @else
+                                                <span class="badge-warning">{{ ucfirst($job->status) }}</span>
+                                            @endif
+                                        </td>
+
                                         <td class="py-4 text-slate-600">
                                             {{ $job->created_at->format('d M Y') }}
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="py-6 text-center text-slate-500">
-                                            No pending jobs.
+                                        <td colspan="5" class="py-6 text-center text-slate-500">
+                                            No jobs posted yet.
                                         </td>
                                     </tr>
                                 @endforelse

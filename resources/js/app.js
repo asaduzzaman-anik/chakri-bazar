@@ -10,7 +10,7 @@ import 'tinymce/plugins/table';
 import 'tinymce/plugins/code';
 
 import 'tinymce/skins/ui/oxide/skin.css';
-import 'tinymce/skins/content/default/content.css';
+import tinymceContentCss from '../css/tinymce-content.css?url';
 
 document.addEventListener('DOMContentLoaded', () => {
     tinymce.init({
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         license_key: 'gpl',
         skin: false,
-        content_css: false,
+        content_css: tinymceContentCss,
 
         plugins: 'lists link table code',
 
