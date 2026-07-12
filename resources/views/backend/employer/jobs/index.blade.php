@@ -101,13 +101,14 @@
                                                     Edit
                                                 </a>
 
-                                                <form method="POST" action="{{ route('employer.jobs.destroy', $job) }}"
-                                                    onsubmit="return confirm('Are you sure you want to delete this job?');">
+                                                <form method="POST" action="{{ route('employer.jobs.destroy', $job) }}">
                                                     @csrf
                                                     @method('DELETE')
 
-                                                    <button type="submit"
-                                                        class="font-semibold text-red-600">
+                                                    <button type="button" class="font-semibold text-red-600"
+                                                        data-delete-trigger
+                                                        data-delete-title="Delete Job Post"
+                                                        data-delete-message="Are you sure you want to delete {{ $job->title }}? This action cannot be undone.">
                                                         Delete
                                                     </button>
                                                 </form>

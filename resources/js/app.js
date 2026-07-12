@@ -1,3 +1,5 @@
+import './delete-modal';
+
 import tinymce from 'tinymce/tinymce';
 
 import 'tinymce/icons/default/icons';

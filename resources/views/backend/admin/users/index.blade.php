@@ -116,12 +116,14 @@
 
                                         <td class="px-4 py-4 text-right">
                                             @if ($user->id !== auth()->id())
-                                                <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
-                                                    onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                                <form method="POST" action="{{ route('admin.users.destroy', $user) }}">
                                                     @csrf
                                                     @method('DELETE')
 
-                                                    <button type="submit" class="font-semibold text-red-600">
+                                                    <button type="button" class="font-semibold text-red-600"
+                                                        data-delete-trigger
+                                                        data-delete-title="Delete User"
+                                                        data-delete-message="Are you sure you want to delete {{ $user->name }}? This action cannot be undone.">
                                                         Delete
                                                     </button>
                                                 </form>

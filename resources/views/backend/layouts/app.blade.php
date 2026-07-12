@@ -22,6 +22,8 @@
 
     </div>
 
+    @include('backend.partials.delete-modal')
+
 </body>
 
 </html>

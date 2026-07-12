@@ -104,12 +104,14 @@
                                                 </a>
 
                                                 <form method="POST"
-                                                    action="{{ route('admin.categories.destroy', $category) }}"
-                                                    onsubmit="return confirm('Are you sure you want to delete this category?');">
+                                                    action="{{ route('admin.categories.destroy', $category) }}">
                                                     @csrf
                                                     @method('DELETE')
 
-                                                    <button type="submit" class="font-semibold text-red-600">
+                                                    <button type="button" class="font-semibold text-red-600"
+                                                        data-delete-trigger
+                                                        data-delete-title="Delete Category"
+                                                        data-delete-message="Are you sure you want to delete {{ $category->name }}? This action cannot be undone.">
                                                         Delete
                                                     </button>
                                                 </form>
