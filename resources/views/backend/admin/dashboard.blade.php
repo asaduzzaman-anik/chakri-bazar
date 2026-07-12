@@ -24,30 +24,35 @@
                 </div>
 
                 <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Total Users',
-                        'value' => $totalUsers,
-                    ])
+                    <x-stat-card label="Total Users" :value="$totalUsers" icon-bg="bg-blue-100">
+                        <x-slot:icon>
+                            <x-icons.users class="text-blue-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Companies',
-                        'value' => $totalCompanies,
-                    ])
+                    <x-stat-card label="Companies" :value="$totalCompanies" icon-bg="bg-indigo-100">
+                        <x-slot:icon>
+                            <x-icons.building class="text-indigo-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Total Jobs',
-                        'value' => $totalJobs,
-                    ])
+                    <x-stat-card label="Total Jobs" :value="$totalJobs" icon-bg="bg-sky-100">
+                        <x-slot:icon>
+                            <x-icons.jobs class="text-sky-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Active Jobs',
-                        'value' => $activeJobs,
-                    ])
+                    <x-stat-card label="Active Jobs" :value="$activeJobs" icon-bg="bg-green-100">
+                        <x-slot:icon>
+                            <x-icons.active class="text-green-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Applications',
-                        'value' => $totalApplications,
-                    ])
+                    <x-stat-card label="Applications" :value="$totalApplications" icon-bg="bg-teal-100">
+                        <x-slot:icon>
+                            <x-icons.applications class="text-teal-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
                 </div>
 
                 <div class="card mt-6">

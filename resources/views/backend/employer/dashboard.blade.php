@@ -29,20 +29,23 @@
                 @endif
 
                 <div class="grid gap-5 md:grid-cols-3">
-                    @include('backend.employer.partials.stat-card', [
-                        'label' => 'Total Jobs',
-                        'value' => $totalJobs,
-                    ])
+                    <x-stat-card label="Total Jobs" :value="$totalJobs" icon-bg="bg-sky-100">
+                        <x-slot:icon>
+                            <x-icons.jobs class="text-sky-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.employer.partials.stat-card', [
-                        'label' => 'Active Jobs',
-                        'value' => $activeJobs,
-                    ])
+                    <x-stat-card label="Active Jobs" :value="$activeJobs" icon-bg="bg-green-100">
+                        <x-slot:icon>
+                            <x-icons.active class="text-green-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.employer.partials.stat-card', [
-                        'label' => 'Total Applicants',
-                        'value' => $totalApplicants,
-                    ])
+                    <x-stat-card label="Total Applicants" :value="$totalApplicants" icon-bg="bg-emerald-100">
+                        <x-slot:icon>
+                            <x-icons.users class="text-emerald-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
                 </div>
 
                 <div class="card mt-6">

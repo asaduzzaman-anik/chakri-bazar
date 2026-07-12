@@ -24,45 +24,53 @@
                 </div>
 
                 <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Total Users',
-                        'value' => $stats['total_users'],
-                    ])
+                    <x-stat-card label="Total Users" :value="$stats['total_users']" icon-bg="bg-blue-100">
+                        <x-slot:icon>
+                            <x-icons.users class="text-blue-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Applicants',
-                        'value' => $stats['total_applicants'],
-                    ])
+                    <x-stat-card label="Applicants" :value="$stats['total_applicants']" icon-bg="bg-emerald-100">
+                        <x-slot:icon>
+                            <x-icons.user class="text-emerald-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Employers',
-                        'value' => $stats['total_employers'],
-                    ])
+                    <x-stat-card label="Employers" :value="$stats['total_employers']" icon-bg="bg-violet-100">
+                        <x-slot:icon>
+                            <x-icons.briefcase class="text-violet-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Companies',
-                        'value' => $stats['total_companies'],
-                    ])
+                    <x-stat-card label="Companies" :value="$stats['total_companies']" icon-bg="bg-indigo-100">
+                        <x-slot:icon>
+                            <x-icons.building class="text-indigo-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Total Jobs',
-                        'value' => $stats['total_jobs'],
-                    ])
+                    <x-stat-card label="Total Jobs" :value="$stats['total_jobs']" icon-bg="bg-sky-100">
+                        <x-slot:icon>
+                            <x-icons.jobs class="text-sky-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Active Jobs',
-                        'value' => $stats['active_jobs'],
-                    ])
+                    <x-stat-card label="Active Jobs" :value="$stats['active_jobs']" icon-bg="bg-green-100">
+                        <x-slot:icon>
+                            <x-icons.active class="text-green-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Closed Jobs',
-                        'value' => $stats['closed_jobs'],
-                    ])
+                    <x-stat-card label="Closed Jobs" :value="$stats['closed_jobs']" icon-bg="bg-amber-100">
+                        <x-slot:icon>
+                            <x-icons.closed class="text-amber-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
 
-                    @include('backend.admin.partials.stat-card', [
-                        'label' => 'Applications',
-                        'value' => $stats['total_applications'],
-                    ])
+                    <x-stat-card label="Applications" :value="$stats['total_applications']" icon-bg="bg-teal-100">
+                        <x-slot:icon>
+                            <x-icons.applications class="text-teal-600" />
+                        </x-slot:icon>
+                    </x-stat-card>
                 </div>
 
                 <div class="mt-6 grid gap-6 xl:grid-cols-2">
