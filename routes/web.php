@@ -137,5 +137,5 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/reports', [ReportController::class, 'index'])
             ->name('reports.index');
 
-        Route::resource('categories', CategoryController::class)->except(['show']);
+        Route::resource('categories', CategoryController::class)->except(['show', 'create', 'edit']);
     });

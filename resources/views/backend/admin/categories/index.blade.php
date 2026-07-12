@@ -24,9 +24,9 @@
                         </p>
                     </div>
 
-                    <a href="{{ route('admin.categories.create') }}" class="btn-primary">
+                    <button type="button" class="btn-primary" data-category-modal-open>
                         Add Category
-                    </a>
+                    </button>
                 </div>
 
                 <form method="GET" action="{{ route('admin.categories.index') }}" class="card mb-6">
@@ -98,10 +98,14 @@
 
                                         <td class="px-4 py-4 text-right">
                                             <div class="flex items-center justify-end gap-3">
-                                                <a href="{{ route('admin.categories.edit', $category) }}"
-                                                    class="font-semibold text-blue-600">
+                                                <button type="button" class="font-semibold text-blue-600"
+                                                    data-category-edit-trigger
+                                                    data-update-url="{{ route('admin.categories.update', $category) }}"
+                                                    data-category-id="{{ $category->id }}"
+                                                    data-category-name="{{ $category->name }}"
+                                                    data-category-slug="{{ $category->slug }}">
                                                     Edit
-                                                </a>
+                                                </button>
 
                                                 <form method="POST"
                                                     action="{{ route('admin.categories.destroy', $category) }}">
@@ -138,5 +142,8 @@
         </main>
 
     </div>
+
+    @include('backend.admin.categories.partials.create-modal')
+    @include('backend.admin.categories.partials.edit-modal')
 
 @endsection

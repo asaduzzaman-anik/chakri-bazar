@@ -1,4 +1,5 @@
 import './delete-modal';
+import './category-modal';
 
 import tinymce from 'tinymce/tinymce';
 

@@ -24,11 +24,6 @@ class CategoryController extends Controller
         return view('backend.admin.categories.index', compact('categories'));
     }
 
-    public function create()
-    {
-        return view('backend.admin.categories.create');
-    }
-
     public function store(StoreCategoryRequest $request)
     {
         Category::create([
@@ -39,11 +34,6 @@ class CategoryController extends Controller
         return redirect()
             ->route('admin.categories.index')
             ->with('success', 'Category created successfully.');
-    }
-
-    public function edit(Category $category)
-    {
-        return view('backend.admin.categories.edit', compact('category'));
     }
 
     public function update(UpdateCategoryRequest $request, Category $category)

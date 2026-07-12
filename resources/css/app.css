@@ -77,19 +77,23 @@
         @apply w-full rounded-xl border border-slate-300 bg-white text-sm text-slate-800 shadow-sm;
     }
 
-    #delete-modal .delete-modal-backdrop {
+    #delete-modal .delete-modal-backdrop,
+    .app-modal .app-modal-backdrop {
         @apply opacity-0 transition-opacity duration-300 ease-out;
     }
 
-    #delete-modal .delete-modal-panel {
+    #delete-modal .delete-modal-panel,
+    .app-modal .app-modal-panel {
         @apply translate-y-2 scale-95 opacity-0 transition-all duration-300 ease-out;
     }
 
-    #delete-modal.is-open .delete-modal-backdrop {
+    #delete-modal.is-open .delete-modal-backdrop,
+    .app-modal.is-open .app-modal-backdrop {
         @apply opacity-100;
     }
 
-    #delete-modal.is-open .delete-modal-panel {
+    #delete-modal.is-open .delete-modal-panel,
+    .app-modal.is-open .app-modal-panel {
         @apply translate-y-0 scale-100 opacity-100;
         transition-delay: 75ms;
     }
