@@ -100,13 +100,9 @@ Most portfolio apps stop at CRUD. ChakriBazar goes further:
 
 ## Screenshots
 
-> Add screenshots here after capturing your UI (recommended for employers):
-
 | Landing | Job board | Employer dashboard |
 |---------|-----------|--------------------|
-| `docs/screenshots/landing.png` | `docs/screenshots/jobs.png` | `docs/screenshots/employer.png` |
-
-Suggested captures: homepage hero, filtered job list, job detail, applicant profile, employer applicants pipeline, admin reports.
+| <img width="1920" height="1032" alt="Screenshot 2026-07-14 051557" src="https://github.com/user-attachments/assets/21f89641-3574-4159-bcb4-18b2280ce2b7" /> | <img width="1920" height="1032" alt="Screenshot 2026-07-14 051628" src="https://github.com/user-attachments/assets/91ead40d-bf52-4ae4-abe1-9ddca6d5fd61" /> | <img width="1920" height="1032" alt="Screenshot 2026-07-14 051702" src="https://github.com/user-attachments/assets/2fb582fe-4bd2-4891-807d-c2542f1f7aed" /> |
 
 ---
 
