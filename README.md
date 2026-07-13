@@ -1,58 +1,274 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ChakriBazar
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+### A full-stack job board connecting talent and employers across Bangladesh
 
-## About Laravel
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Pest](https://img.shields.io/badge/Pest-4-18B6B0?style=flat-square)](https://pestphp.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**ChakriBazar** is a role-based career platform where job seekers discover opportunities, employers hire with a clear applicant pipeline, and admins keep the marketplace healthy — all built with modern Laravel practices.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+> *Chakri* (চাকরি) means *job* in Bengali — this project is purpose-built around the Bangladesh job market, with BDT salaries, local cities, and real hiring workflows.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Why this project?
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Most portfolio apps stop at CRUD. ChakriBazar goes further:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Capability | What it demonstrates |
+|------------|----------------------|
+| **Three distinct portals** | Applicants, employers, and admins — each with role-gated routes and tailored dashboards |
+| **Hiring pipeline** | Employers move candidates through Applied → Shortlisted → Rejected → Hired |
+| **Production-minded auth** | Custom session auth + middleware roles (not a generic starter kit alone) |
+| **Real uploads** | Resume files and company logos with storage linking |
+| **Search & discovery** | Filterable public job board with SEO-friendly slugs |
+| **Modern frontend craft** | Blade + Tailwind v4 + Vite 8 + TinyMCE for rich job posts |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Features
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### For job seekers
+- Browse and filter jobs by keyword, location, type, experience, and category
+- Build a profile with skills, education, experience, and resume upload
+- Apply in one step using the saved resume (duplicate applications blocked)
+- Track application history and save jobs for later
 
-```bash
-composer require laravel/boost --dev
+### For employers
+- Create and manage a company profile with logo branding
+- Post, edit, and close job listings with rich-text descriptions
+- Review applicants and update hiring status in a clear pipeline
+- Dashboard overview of listings, active jobs, and applicant volume
 
-php artisan boost:install
+### For administrators
+- Platform-wide stats: users, companies, jobs, and applications
+- User management with role filtering and role updates
+- Dynamic job category CRUD
+- Reports: jobs by status, users by role, top companies and jobs
+
+### Public experience
+- Marketing landing page tailored for Bangladesh careers
+- Job listing and detail pages with slug-based URLs
+- Role-aware registration (applicant or employer)
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|-------|------------|
+| Backend | Laravel 13, PHP 8.3 |
+| Database | Eloquent ORM · SQLite (default) / MySQL-ready |
+| Frontend | Blade templates, Tailwind CSS v4, Vite 8 |
+| Editor | TinyMCE 8 (job descriptions) |
+| Auth | Custom session-based authentication + role middleware |
+| Validation | Form Request classes |
+| Testing | Pest 4 |
+| Code quality | Laravel Pint, Commitlint + Husky |
+| Dev tooling | Concurrently (serve + queue + Vite), Laravel Boost |
+
+---
+
+## Architecture at a glance
+
+```text
+┌─────────────┐     ┌──────────────┐     ┌────────────┐
+│  Applicant  │     │   Employer   │     │   Admin    │
+│  Dashboard  │     │  Dashboard   │     │ Dashboard  │
+└──────┬──────┘     └──────┬───────┘     └─────┬──────┘
+       │                   │                   │
+       └─────────────┬─────┴───────────────────┘
+                     │  RoleMiddleware
+                     ▼
+              ┌─────────────┐
+              │   Laravel   │
+              │ Controllers │
+              │   + Models  │
+              └──────┬──────┘
+                     │
+         JobList · Application · Company
+         Category · Profile · SavedJob
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**Domain models:** `User`, `Company`, `Category`, `JobList`, `JobApplication`, `ApplicantProfile`, `SavedJob`
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Screenshots
 
-## Code of Conduct
+> Add screenshots here after capturing your UI (recommended for employers):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Landing | Job board | Employer dashboard |
+|---------|-----------|--------------------|
+| `docs/screenshots/landing.png` | `docs/screenshots/jobs.png` | `docs/screenshots/employer.png` |
 
-## Security Vulnerabilities
+Suggested captures: homepage hero, filtered job list, job detail, applicant profile, employer applicants pipeline, admin reports.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
+
+## Getting started
+
+### Requirements
+
+- PHP 8.3+
+- Composer
+- Node.js 18+ & npm
+- SQLite (default) or MySQL / MariaDB
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/asaduzzaman-anik/chakri-bazar.git
+cd chakri-bazar
+
+# Install PHP dependencies & prepare the app
+composer install
+cp .env.example .env
+php artisan key:generate
+
+# Database (SQLite is ready out of the box)
+# For MySQL, update DB_* in .env then:
+php artisan migrate --seed
+
+# Storage link for resumes & company logos
+php artisan storage:link
+
+# Frontend assets
+npm install
+npm run build
+```
+
+Or use the project setup script:
+
+```bash
+composer setup
+php artisan db:seed
+php artisan storage:link
+```
+
+### Run locally
+
+```bash
+# Recommended: app server + queue worker + Vite in one command
+composer dev
+```
+
+Then visit **http://127.0.0.1:8000**
+
+Alternatively:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+### Tests
+
+```bash
+composer test
+# or
+php artisan test
+```
+
+### Commit convention
+
+Commit messages are validated automatically with **Commitlint** and **Husky** on every `git commit` (via the `commit-msg` hook). Husky is enabled by `npm install` through the `prepare` script.
+
+Use [Conventional Commits](https://www.conventionalcommits.org/):
+
+```text
+type: short summary
+```
+
+Allowed types: `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `chore`, `build`, `ci`, `perf`, `revert`
+
+Rules:
+- Type must be lowercase
+- Subject required (no empty messages)
+- No trailing period on the subject
+- Header max length: 100 characters
+
+Examples:
+
+```text
+feat: add employer applicant pipeline status updates
+fix: prevent duplicate job applications
+docs: add commit convention section to README
+chore: configure commitlint and husky
+```
+
+Invalid messages (e.g. `Added some stuff.`) are rejected before the commit is created.
+
+---
+
+## Demo credentials
+
+After seeding:
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@chakribazar.com` | `password123` |
+
+Register additional **applicant** or **employer** accounts from `/register`.
+
+Seed data includes sample categories, companies (e.g. Dhaka / Chattogram / Remote), and job posts with BDT salary ranges.
+
+---
+
+## Project structure
+
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── Admin/          # Users, categories, reports
+│   │   ├── Applicant/      # Profile, applications, saved jobs
+│   │   ├── Employer/       # Company profile, job CRUD, pipeline
+│   │   ├── Frontend/       # Public home & job board
+│   │   └── Auth/           # Login, register, logout
+│   ├── Middleware/         # RoleMiddleware
+│   └── Requests/           # Form validation
+├── Models/                 # Domain Eloquent models
+resources/
+├── views/
+│   ├── frontend/           # Public site
+│   ├── backend/            # Role dashboards
+│   └── components/         # Reusable UI (stat cards, icons, modals)
+database/
+├── migrations/
+└── seeders/                # Admin, categories, demo companies & jobs
+```
+
+---
+
+## Roadmap
+
+Ideas for the next iteration:
+
+- [ ] Email notifications on new applications and status changes
+- [ ] Dynamic featured jobs on the homepage (fully DB-driven)
+- [ ] Deeper feature-test coverage for auth, jobs, and hiring flows
+- [ ] Application messaging between employers and candidates
+- [ ] Optional job promotions / subscription plans
+
+---
+
+## Author
+
+**Asaduzzaman Anik**
+
+- GitHub: [@asaduzzaman-anik](https://github.com/asaduzzaman-anik)
+- Repository: [chakri-bazar](https://github.com/asaduzzaman-anik/chakri-bazar)
+
+Built as a portfolio project to showcase Laravel architecture, multi-role authorization, thoughtful UI, and end-to-end product thinking — not just “another todo app.”
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced under the [MIT license](https://opensource.org/licenses/MIT).
