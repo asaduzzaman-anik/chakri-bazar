@@ -26,11 +26,33 @@
                                 </p>
                             </div>
 
-                            <button
-                                type="button"
-                                class="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100">
-                                Save
-                            </button>
+                            @auth
+                                @if (auth()->user()->role === 'applicant')
+                                    <form method="POST" action="{{ route('applicant.jobs.save', $job->slug) }}">
+                                        @csrf
+
+                                        <button
+                                            type="submit"
+                                            class="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100">
+                                            Save
+                                        </button>
+                                    </form>
+                                @else
+                                    <button
+                                        type="button"
+                                        data-login-required-trigger
+                                        class="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100">
+                                        Save
+                                    </button>
+                                @endif
+                            @else
+                                <button
+                                    type="button"
+                                    data-login-required-trigger
+                                    class="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100">
+                                    Save
+                                </button>
+                            @endauth
                         </div>
 
                         <div class="mb-4 flex flex-wrap gap-2 text-sm text-slate-600">

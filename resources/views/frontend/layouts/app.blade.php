@@ -18,6 +18,8 @@
 
     {{-- Footer --}}
     @include('frontend.layouts.partials.footer')
+
+    @include('frontend.partials.login-required-modal')
 </body>
 
 </html>

@@ -47,9 +47,25 @@
                 View Details
             </a>
 
-            <button class="btn-secondary">
-                Save
-            </button>
+            @auth
+                @if (auth()->user()->role === 'applicant')
+                    <form method="POST" action="{{ route('applicant.jobs.save', $job->slug) }}">
+                        @csrf
+
+                        <button type="submit" class="btn-secondary">
+                            Save
+                        </button>
+                    </form>
+                @else
+                    <button type="button" class="btn-secondary" data-login-required-trigger>
+                        Save
+                    </button>
+                @endif
+            @else
+                <button type="button" class="btn-secondary" data-login-required-trigger>
+                    Save
+                </button>
+            @endauth
         </div>
 
     </div>
