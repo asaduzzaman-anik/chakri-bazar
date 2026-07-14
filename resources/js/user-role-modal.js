@@ -44,7 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         window.setTimeout(() => {
-            roleSelect?.focus();
+            const focusTarget =
+                document.getElementById('user-role-select-trigger') ?? roleSelect;
+            focusTarget?.focus();
         }, transitionDuration);
     };
 

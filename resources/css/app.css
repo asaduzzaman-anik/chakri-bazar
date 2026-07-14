@@ -42,7 +42,67 @@
     }
 
     .form-select {
-        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+        @apply w-full appearance-none rounded-xl border border-slate-300 bg-white bg-[length:1rem] bg-[right_0.9rem_center] bg-no-repeat py-2.5 pr-10 pl-4 text-sm text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    }
+
+    .form-select-wrapper {
+        @apply relative;
+    }
+
+    .form-select-wrapper.w-fit .form-select-trigger {
+        @apply w-auto min-w-[9rem] whitespace-nowrap;
+    }
+
+    .form-select-native {
+        @apply pointer-events-none absolute inset-0 h-full w-full opacity-0;
+    }
+
+    .form-select-trigger {
+        @apply flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-left text-sm text-slate-800 shadow-sm outline-none transition hover:border-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+    }
+
+    .form-select-trigger::after {
+        content: '';
+        @apply h-4 w-4 shrink-0 bg-center bg-no-repeat opacity-70 transition-transform;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+        background-size: 1rem;
+    }
+
+    .form-select-trigger[aria-expanded='true'] {
+        @apply border-blue-500 ring-2 ring-blue-100;
+    }
+
+    .form-select-trigger[aria-expanded='true']::after {
+        transform: rotate(180deg);
+    }
+
+    .form-select-trigger:disabled {
+        @apply cursor-not-allowed bg-slate-50 text-slate-400;
+    }
+
+    .form-select-menu {
+        @apply absolute z-50 mt-1.5 max-h-60 w-full overflow-auto rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg;
+    }
+
+    .form-select-option {
+        @apply cursor-pointer px-4 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50;
+    }
+
+    .form-select-option.is-selected {
+        @apply bg-blue-50 font-medium text-blue-700;
+    }
+
+    .form-select-option.is-highlighted {
+        @apply bg-slate-50;
+    }
+
+    .form-select-option.is-selected.is-highlighted {
+        @apply bg-blue-50;
+    }
+
+    .form-select-option.is-disabled {
+        @apply cursor-not-allowed text-slate-400 hover:bg-transparent;
     }
 
     .card {
