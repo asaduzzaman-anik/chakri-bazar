@@ -6,62 +6,58 @@
                 <p class="mt-2 text-slate-600">Latest jobs from top employers.</p>
             </div>
 
-            <a href="#" class="btn-secondary">View All</a>
+            <a href="{{ route('jobs.index') }}" class="btn-secondary">View All</a>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-3">
-            @foreach ([
-        [
-            'title' => 'Laravel Developer',
-            'company' => 'TechSoft BD',
-            'location' => 'Dhaka',
-            'type' => 'Full-time',
-            'salary' => '৳35k - ৳60k',
-        ],
-        [
-            'title' => 'Frontend Developer',
-            'company' => 'Creative IT',
-            'location' => 'Remote',
-            'type' => 'Contract',
-            'salary' => '৳25k - ৳45k',
-        ],
-        [
-            'title' => 'Digital Marketing Executive',
-            'company' => 'MarketPro',
-            'location' => 'Chattogram',
-            'type' => 'Full-time',
-            'salary' => '৳20k - ৳35k',
-        ],
-    ] as $job)
-                <div class="card">
-                    <div class="mb-4 flex items-start justify-between">
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">{{ $job['title'] }}</h3>
-                            <p class="mt-1 text-sm text-slate-500">{{ $job['company'] }}</p>
+        @if ($featuredJobs->isEmpty())
+            <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-12 text-center">
+                <p class="text-slate-600">No active jobs available right now. Check back soon.</p>
+                <a href="{{ route('jobs.index') }}" class="btn-primary mt-4 inline-flex">Browse Jobs</a>
+            </div>
+        @else
+            <div class="grid gap-6 lg:grid-cols-3">
+                @foreach ($featuredJobs as $job)
+                    <div class="card">
+                        <div class="mb-4 flex items-start justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">{{ $job->title }}</h3>
+                                <p class="mt-1 text-sm text-slate-500">
+                                    {{ $job->company->name ?? 'Company not available' }}
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100">
+                                Save
+                            </button>
                         </div>
 
-                        <button
-                            class="rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100">
-                            Save
-                        </button>
-                    </div>
+                        <div class="mb-4 flex flex-wrap gap-2 text-sm text-slate-600">
+                            <span>{{ $job->location }}</span>
+                            <span>•</span>
+                            <span>{{ ucfirst($job->job_type) }}</span>
 
-                    <div class="mb-4 flex flex-wrap gap-2 text-sm text-slate-600">
-                        <span>{{ $job['location'] }}</span>
-                        <span>•</span>
-                        <span>{{ $job['type'] }}</span>
-                        <span>•</span>
-                        <span>{{ $job['salary'] }}</span>
-                    </div>
+                            @if ($job->salary_range)
+                                <span>•</span>
+                                <span>{{ $job->salary_range }}</span>
+                            @endif
+                        </div>
 
-                    <div class="mb-5 flex gap-2">
-                        <span class="badge-success">Laravel</span>
-                        <span class="badge-warning">PHP</span>
-                    </div>
+                        <div class="mb-5 flex flex-wrap gap-2">
+                            <span class="badge-success">{{ ucfirst($job->job_type) }}</span>
 
-                    <a href="#" class="btn-primary w-full">Apply Now</a>
-                </div>
-            @endforeach
-        </div>
+                            @if ($job->category)
+                                <span class="badge-warning">{{ $job->category->name }}</span>
+                            @endif
+                        </div>
+
+                        <a href="{{ route('jobs.show', $job->slug) }}" class="btn-primary w-full">
+                            Apply Now
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        @endif
     </div>
 </section>
