@@ -3,11 +3,28 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\JobList;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('frontend.home');
+        $popularCategories = Category::query()
+            ->withCount(['jobLists as active_jobs_count' => function ($query) {
+                $query->where('status', 'active');
+            }])
+            ->orderByDesc('active_jobs_count')
+            ->orderBy('name')
+            ->take(8)
+            ->get();
+
+        $featuredJobs = JobList::with(['company', 'category'])
+            ->where('status', 'active')
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return view('frontend.home', compact('popularCategories', 'featuredJobs'));
     }
 }
