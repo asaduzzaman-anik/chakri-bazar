@@ -71,6 +71,9 @@ Route::middleware(['auth', 'role:applicant'])
         Route::post('/jobs/{job:slug}/save', [SavedJobController::class, 'store'])
             ->name('jobs.save');
 
+        Route::delete('/jobs/{job:slug}/save', [SavedJobController::class, 'destroyByJob'])
+            ->name('jobs.unsave');
+
         Route::delete('/saved-jobs/{savedJob}', [SavedJobController::class, 'destroy'])
             ->name('saved-jobs.destroy');
     });

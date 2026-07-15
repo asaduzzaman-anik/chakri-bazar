@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\JobList;
+use App\Models\SavedJob;
 
 class HomeController extends Controller
 {
@@ -25,6 +26,11 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
-        return view('frontend.home', compact('popularCategories', 'featuredJobs'));
+        $savedJobIds = SavedJob::idsForApplicant(
+            auth()->user()?->role === 'applicant' ? auth()->id() : null,
+            $featuredJobs->pluck('id')
+        );
+
+        return view('frontend.home', compact('popularCategories', 'featuredJobs', 'savedJobIds'));
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\JobList;
+use App\Models\SavedJob;
 
 class JobController extends Controller
 {
@@ -38,7 +39,12 @@ class JobController extends Controller
 
         $categories = Category::orderBy('name', 'asc')->get();
 
-        return view('frontend.jobs.index', compact('jobs', 'categories'));
+        $savedJobIds = SavedJob::idsForApplicant(
+            auth()->user()?->role === 'applicant' ? auth()->id() : null,
+            $jobs->getCollection()->pluck('id')
+        );
+
+        return view('frontend.jobs.index', compact('jobs', 'categories', 'savedJobIds'));
     }
 
     public function show(JobList $job)

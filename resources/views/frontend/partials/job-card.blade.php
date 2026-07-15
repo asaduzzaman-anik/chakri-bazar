@@ -42,27 +42,41 @@
             </p>
         </div>
 
-        <div class="flex shrink-0 gap-3 md:flex-col">
-            <a href="{{ route('jobs.show', $job->slug) }}" class="btn-primary">
+        <div class="flex w-full shrink-0 gap-3 md:w-auto md:flex-col">
+            <a href="{{ route('jobs.show', $job->slug) }}" class="btn-primary flex-1 md:w-full">
                 View Details
             </a>
 
             @auth
                 @if (auth()->user()->role === 'applicant')
-                    <form method="POST" action="{{ route('applicant.jobs.save', $job->slug) }}">
-                        @csrf
+                    @php
+                        $isSaved = ($savedJobIds ?? collect())->contains($job->id);
+                    @endphp
 
-                        <button type="submit" class="btn-secondary">
-                            Save
+                    <form
+                        method="POST"
+                        action="{{ $isSaved ? route('applicant.jobs.unsave', $job->slug) : route('applicant.jobs.save', $job->slug) }}"
+                        class="flex-1 md:w-full"
+                        data-save-job
+                        data-save-url="{{ route('applicant.jobs.save', $job->slug) }}"
+                        data-unsave-url="{{ route('applicant.jobs.unsave', $job->slug) }}"
+                        data-saved="{{ $isSaved ? '1' : '0' }}">
+                        @csrf
+                        @if ($isSaved)
+                            @method('DELETE')
+                        @endif
+
+                        <button type="submit" class="btn-secondary w-full disabled:cursor-wait disabled:opacity-70">
+                            {{ $isSaved ? 'Unsave' : 'Save' }}
                         </button>
                     </form>
                 @else
-                    <button type="button" class="btn-secondary" data-login-required-trigger>
+                    <button type="button" class="btn-secondary flex-1 md:w-full" data-login-required-trigger>
                         Save
                     </button>
                 @endif
             @else
-                <button type="button" class="btn-secondary" data-login-required-trigger>
+                <button type="button" class="btn-secondary flex-1 md:w-full" data-login-required-trigger>
                     Save
                 </button>
             @endauth

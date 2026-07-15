@@ -28,13 +28,26 @@
 
                             @auth
                                 @if (auth()->user()->role === 'applicant')
-                                    <form method="POST" action="{{ route('applicant.jobs.save', $job->slug) }}">
+                                    @php
+                                        $isSaved = ($savedJobIds ?? collect())->contains($job->id);
+                                    @endphp
+
+                                    <form
+                                        method="POST"
+                                        action="{{ $isSaved ? route('applicant.jobs.unsave', $job->slug) : route('applicant.jobs.save', $job->slug) }}"
+                                        data-save-job
+                                        data-save-url="{{ route('applicant.jobs.save', $job->slug) }}"
+                                        data-unsave-url="{{ route('applicant.jobs.unsave', $job->slug) }}"
+                                        data-saved="{{ $isSaved ? '1' : '0' }}">
                                         @csrf
+                                        @if ($isSaved)
+                                            @method('DELETE')
+                                        @endif
 
                                         <button
                                             type="submit"
-                                            class="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100">
-                                            Save
+                                            class="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-500 hover:bg-slate-100 disabled:cursor-wait disabled:opacity-70">
+                                            {{ $isSaved ? 'Unsave' : 'Save' }}
                                         </button>
                                     </form>
                                 @else

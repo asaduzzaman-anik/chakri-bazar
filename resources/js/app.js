@@ -2,6 +2,8 @@ import './delete-modal';
 import './category-modal';
 import './user-role-modal';
 import './login-required-modal';
+import './flash-toast';
+import './save-job';
 import './form-select';
 
 import tinymce from 'tinymce/tinymce';
