@@ -149,6 +149,8 @@ class JobController extends Controller
                 ->with('warning', 'Please create your company profile first.');
         }
 
+        $this->authorize('viewAny', JobApplication::class);
+
         $applications = JobApplication::with(['jobList', 'user.applicantProfile'])
             ->whereHas('jobList', function ($query) use ($company) {
                 $query->where('company_id', $company->id);
@@ -163,16 +165,7 @@ class JobController extends Controller
         Request $request,
         JobApplication $application
     ) {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-
-        $ownsApplication =
-            JobList::where('company_id', $company->id)
-                ->where('id', $application->job_list_id)
-                ->exists();
-
-        abort_if(! $ownsApplication, 403);
+        $this->authorize('update', $application);
 
         $request->validate([
             'status' => [

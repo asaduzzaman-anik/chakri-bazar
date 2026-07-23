@@ -12,7 +12,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** `P1-T06`
+**Next task:** `P1-T07`
 
 ---
 
@@ -48,7 +48,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Cross-company edit/delete → 403
   - Difficulty: M
 
-- [ ] **P1-T06** — `JobApplicationPolicy`
+- [x] **P1-T06** — `JobApplicationPolicy`
   - Files: `app/Policies/JobApplicationPolicy.php`, related controllers
   - Depends: P1-T03, P1-T05
   - AC: Cross-company status update → 403
@@ -280,3 +280,4 @@ None.
 - [x] **P1-T03** — User relations + fillable consistency (2026-07-24)
 - [x] **P1-T04** — Role / JobStatus / ApplicationStatus enums (2026-07-24)
 - [x] **P1-T05** — JobListPolicy + employer ownership (2026-07-24)
+- [x] **P1-T06** — JobApplicationPolicy (2026-07-24)

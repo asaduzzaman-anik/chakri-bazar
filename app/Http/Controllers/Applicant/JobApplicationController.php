@@ -11,6 +11,8 @@ class JobApplicationController extends Controller
 {
     public function index()
     {
+        $this->authorize('viewAny', JobApplication::class);
+
         $applications = JobApplication::with('jobList.company')
             ->where('user_id', auth()->id())
             ->latest()
@@ -21,6 +23,8 @@ class JobApplicationController extends Controller
 
     public function store(JobList $job)
     {
+        $this->authorize('create', JobApplication::class);
+
         $alreadyApplied = JobApplication::where('user_id', auth()->id())
             ->where('job_list_id', $job->id)
             ->exists();
