@@ -12,7 +12,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** `P1-T05`
+**Next task:** `P1-T06`
 
 ---
 
@@ -42,7 +42,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Enums match DB values; usable in validation
   - Difficulty: M
 
-- [ ] **P1-T05** — `JobListPolicy` + employer ownership via authorize
+- [x] **P1-T05** — `JobListPolicy` + employer ownership via authorize
   - Files: `app/Policies/JobListPolicy.php`, `Employer/JobController.php`
   - Depends: P1-T03
   - AC: Cross-company edit/delete → 403
@@ -279,3 +279,4 @@ None.
 - [x] **P1-T02** — Job list / application indexes (2026-07-24)
 - [x] **P1-T03** — User relations + fillable consistency (2026-07-24)
 - [x] **P1-T04** — Role / JobStatus / ApplicationStatus enums (2026-07-24)
+- [x] **P1-T05** — JobListPolicy + employer ownership (2026-07-24)

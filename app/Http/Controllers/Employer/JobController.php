@@ -30,6 +30,8 @@ class JobController extends Controller
                 ->with('warning', 'Please complete your company profile first.');
         }
 
+        $this->authorize('viewAny', JobList::class);
+
         $jobs = JobList::with('category')
             ->where('company_id', $company->id)
             ->latest()
@@ -47,6 +49,8 @@ class JobController extends Controller
                 ->with('warning', 'Please complete your company profile first.');
         }
 
+        $this->authorize('create', JobList::class);
+
         $categories = Category::orderBy('name', 'asc')->get();
 
         return view('backend.employer.jobs.create', compact('categories'));
@@ -60,6 +64,8 @@ class JobController extends Controller
             return redirect()->route('employer.company-profile.edit')
                 ->with('warning', 'Please complete your company profile first.');
         }
+
+        $this->authorize('create', JobList::class);
 
         JobList::create([
             'company_id' => $company->id,
@@ -84,10 +90,7 @@ class JobController extends Controller
 
     public function edit(JobList $job)
     {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-        abort_if($job->company_id !== $company->id, 403);
+        $this->authorize('update', $job);
 
         $categories = Category::orderBy('name')->get();
 
@@ -96,10 +99,7 @@ class JobController extends Controller
 
     public function update(JobStoreRequest $request, JobList $job)
     {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-        abort_if($job->company_id !== $company->id, 403);
+        $this->authorize('update', $job);
 
         $data = [
             'category_id' => $request->category_id,
@@ -130,11 +130,7 @@ class JobController extends Controller
 
     public function destroy(JobList $job)
     {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-
-        abort_if($job->company_id !== $company->id, 403);
+        $this->authorize('delete', $job);
 
         $job->delete();
 

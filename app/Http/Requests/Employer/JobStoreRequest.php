@@ -3,13 +3,24 @@
 namespace App\Http\Requests\Employer;
 
 use App\Enums\Role;
+use App\Models\JobList;
 use Illuminate\Foundation\Http\FormRequest;
 
 class JobStoreRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->role === Role::Employer->value;
+        if (! auth()->check() || auth()->user()->role !== Role::Employer->value) {
+            return false;
+        }
+
+        $job = $this->route('job');
+
+        if ($job instanceof JobList) {
+            return $this->user()->can('update', $job);
+        }
+
+        return true;
     }
 
     public function rules(): array
