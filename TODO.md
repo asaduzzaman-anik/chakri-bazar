@@ -5,11 +5,14 @@ Track progress here. **Complete one task at a time** unless explicitly told othe
 Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 
 **Process**
-- New branch from `main` before coding each feature
-- Agent never commits — suggests a Conventional Commit message when the task is commit-worthy
-- User reviews, commits, opens PR, merges to `main`
+- One branch per **feature** (e.g. all of Phase 1), not per small TODO task
+- Stay on that branch for related migrations, models, views, tests, etc.
+- Still implement **one atomic task at a time** on that branch
+- Agent never commits — suggests a Conventional Commit message when a chunk is commit-worthy
+- User reviews, commits, opens **one PR** for the feature, merges to `main`
 
-**Next task:** `P1-T02`
+**Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
+**Next task:** `P1-T04`
 
 ---
 
@@ -21,13 +24,13 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Migration clean; duplicates impossible at DB layer
   - Difficulty: S
 
-- [ ] **P1-T02** — Indexes for job listing filters / status queries
-  - Files: `database/migrations/*_add_job_list_indexes_table.php`
+- [x] **P1-T02** — Indexes for job listing filters / status queries
+  - Files: `database/migrations/2026_07_23_225127_add_job_list_and_application_indexes.php`
   - Depends: —
   - AC: Useful indexes on `job_lists` (and applications if needed)
   - Difficulty: S
 
-- [ ] **P1-T03** — Complete `User` relations + fillable consistency
+- [x] **P1-T03** — Complete `User` relations + fillable consistency
   - Files: `app/Models/User.php`
   - Depends: —
   - AC: `company`, `jobApplications`, `savedJobs`; fillable styles aligned
@@ -273,3 +276,5 @@ None.
 - [x] **P2-T01** — Product decision: new jobs `pending` (2026-07-24)
 - [x] **P9-T00** — Public API deferred / not this iteration (2026-07-24)
 - [x] **P1-T01** — Unique constraint on job applications (2026-07-24)
+- [x] **P1-T02** — Job list / application indexes (2026-07-24)
+- [x] **P1-T03** — User relations + fillable consistency (2026-07-24)

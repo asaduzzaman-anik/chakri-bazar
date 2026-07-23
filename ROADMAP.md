@@ -697,10 +697,18 @@ None — product decisions for this iteration are complete.
 
 ## Working agreement
 
-1. **Branch per feature:** Before any coding, create/checkout a dedicated branch from `main`. Open a PR and merge to `main` when the feature/task set is ready. Do not code on `main`.
-2. **No agent commits:** The agent never runs `git commit` (or `git push` unless asked). After a commit-worthy task, suggest a Conventional Commit message for the user to review and commit.
-3. Implement **only the next unchecked task** in `TODO.md` unless explicitly asked for more.
+1. **Branch per feature (not per atomic task):** Before coding a feature, create/checkout one branch from `main`. Keep related work on that branch — migrations, models, policies, views, tests, etc. — until the feature is ready. Open one PR and merge to `main`. Do not open a new branch for every small TODO item (e.g. a single migration).
+2. **Atomic tasks still apply inside a feature:** Complete **one** `TODO.md` task at a time on the feature branch unless explicitly asked for more. Tasks are implementation units; the branch is the delivery unit.
+3. **No agent commits:** The agent never runs `git commit` (or `git push` unless asked). After a commit-worthy task (or logical chunk), suggest a Conventional Commit message for the user to review and commit. Multiple commits on the same feature branch are fine.
 4. Follow existing coding style, architecture, naming, and folder structure.
 5. If requirements are unclear, **ask** before coding.
 6. Prefer tests with each behavioral change (especially from Phase 1 onward).
 7. Locked product decisions live in **Product decisions** above — do not reopen without asking.
+
+**Suggested feature → branch mapping (Phase 1)**
+
+| Feature branch (example) | Tasks |
+|--------------------------|--------|
+| `feat/phase-1-stabilize-core` | P1-T01 … P1-T11 (DB integrity, enums, policies, form requests, throttling, password hashing, tests) |
+
+Later phases get their own feature branches (e.g. `feat/job-lifecycle`, `feat/auth-completeness`).
