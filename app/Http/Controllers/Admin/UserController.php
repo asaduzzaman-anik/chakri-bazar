@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\UpdateUserRoleRequest;
 use App\Models\User;
-use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
@@ -27,19 +27,13 @@ class UserController extends Controller
         return view('backend.admin.users.index', compact('users'));
     }
 
-    public function updateRole(Request $request, User $user)
+    public function updateRole(UpdateUserRoleRequest $request, User $user)
     {
-        $request->validate([
-            'role' => ['required', 'in:admin,employer,applicant'],
-        ]);
-
         if ($user->id === auth()->id()) {
             return back()->with('error', 'You cannot change your own role.');
         }
 
-        $user->update([
-            'role' => $request->role,
-        ]);
+        $user->update($request->validated());
 
         return back()->with('success', 'User role updated successfully.');
     }
