@@ -12,7 +12,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** `P1-T09`
+**Next task:** `P1-T10`
 
 ---
 
@@ -66,7 +66,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Same behavior; admin-only authorize
   - Difficulty: S
 
-- [ ] **P1-T09** — Throttle login/register POST routes
+- [x] **P1-T09** — Throttle login/register POST routes
   - Files: `routes/web.php` / rate limiter config
   - Depends: —
   - AC: Excess attempts → 429; normal login works
@@ -283,3 +283,4 @@ None.
 - [x] **P1-T06** — JobApplicationPolicy (2026-07-24)
 - [x] **P1-T07** — UpdateApplicationStatusRequest (2026-07-24)
 - [x] **P1-T08** — UpdateUserRoleRequest (2026-07-24)
+- [x] **P1-T09** — Throttle login/register POSTs (2026-07-24)
