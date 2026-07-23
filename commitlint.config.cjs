@@ -16,6 +16,7 @@ module.exports = {
                 'ci',
                 'perf',
                 'revert',
+                'security',
             ],
         ],
         'type-case': [2, 'always', 'lower-case'],

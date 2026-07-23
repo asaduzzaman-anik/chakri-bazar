@@ -12,7 +12,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** `P1-T10`
+**Next task:** `P1-T11`
 
 ---
 
@@ -72,7 +72,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Excess attempts → 429; normal login works
   - Difficulty: S
 
-- [ ] **P1-T10** — Normalize password hashing (register / seeder / factory)
+- [x] **P1-T10** — Normalize password hashing (register / seeder / factory)
   - Files: `AuthController.php`, `AdminUserSeeder.php`, `UserFactory.php`
   - Depends: —
   - AC: Documented passwords still log in; single hashing approach
@@ -284,3 +284,4 @@ None.
 - [x] **P1-T07** — UpdateApplicationStatusRequest (2026-07-24)
 - [x] **P1-T08** — UpdateUserRoleRequest (2026-07-24)
 - [x] **P1-T09** — Throttle login/register POSTs (2026-07-24)
+- [x] **P1-T10** — Normalize password hashing via model cast (2026-07-24)
