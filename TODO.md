@@ -1,0 +1,275 @@
+# ChakriBazar — Implementation TODO
+
+Track progress here. **Complete one task at a time** unless explicitly told otherwise.
+
+Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
+
+**Process**
+- New branch from `main` before coding each feature
+- Agent never commits — suggests a Conventional Commit message when the task is commit-worthy
+- User reviews, commits, opens PR, merges to `main`
+
+**Next task:** `P1-T02`
+
+---
+
+## Phase 1 — Stabilize core
+
+- [x] **P1-T01** — Unique constraint on `job_applications (user_id, job_list_id)`
+  - Files: `database/migrations/2026_07_23_224318_add_unique_user_job_to_job_applications_table.php`
+  - Depends: —
+  - AC: Migration clean; duplicates impossible at DB layer
+  - Difficulty: S
+
+- [ ] **P1-T02** — Indexes for job listing filters / status queries
+  - Files: `database/migrations/*_add_job_list_indexes_table.php`
+  - Depends: —
+  - AC: Useful indexes on `job_lists` (and applications if needed)
+  - Difficulty: S
+
+- [ ] **P1-T03** — Complete `User` relations + fillable consistency
+  - Files: `app/Models/User.php`
+  - Depends: —
+  - AC: `company`, `jobApplications`, `savedJobs`; fillable styles aligned
+  - Difficulty: S
+
+- [ ] **P1-T04** — Add `Role`, `JobStatus`, `ApplicationStatus` enums
+  - Files: `app/Enums/*.php` (+ wire into at least one request/controller)
+  - Depends: —
+  - AC: Enums match DB values; usable in validation
+  - Difficulty: M
+
+- [ ] **P1-T05** — `JobListPolicy` + employer ownership via authorize
+  - Files: `app/Policies/JobListPolicy.php`, `Employer/JobController.php`
+  - Depends: P1-T03
+  - AC: Cross-company edit/delete → 403
+  - Difficulty: M
+
+- [ ] **P1-T06** — `JobApplicationPolicy`
+  - Files: `app/Policies/JobApplicationPolicy.php`, related controllers
+  - Depends: P1-T03, P1-T05
+  - AC: Cross-company status update → 403
+  - Difficulty: M
+
+- [ ] **P1-T07** — Form Request for application status update
+  - Files: `app/Http/Requests/Employer/UpdateApplicationStatusRequest.php`, `Employer/JobController.php`
+  - Depends: P1-T04 (preferred)
+  - AC: Inline validate removed; uses validated data
+  - Difficulty: S
+
+- [ ] **P1-T08** — Form Request for admin user role update
+  - Files: `app/Http/Requests/Admin/UpdateUserRoleRequest.php`, `Admin/UserController.php`
+  - Depends: P1-T04 (preferred)
+  - AC: Same behavior; admin-only authorize
+  - Difficulty: S
+
+- [ ] **P1-T09** — Throttle login/register POST routes
+  - Files: `routes/web.php` / rate limiter config
+  - Depends: —
+  - AC: Excess attempts → 429; normal login works
+  - Difficulty: S
+
+- [ ] **P1-T10** — Normalize password hashing (register / seeder / factory)
+  - Files: `AuthController.php`, `AdminUserSeeder.php`, `UserFactory.php`
+  - Depends: —
+  - AC: Documented passwords still log in; single hashing approach
+  - Difficulty: S
+
+- [ ] **P1-T11** — Phase 1 Pest feature tests
+  - Files: `tests/Feature/*.php`
+  - Depends: P1-T01, P1-T05, P1-T06, P1-T09
+  - AC: `php artisan test` green with new coverage
+  - Difficulty: M
+
+---
+
+
+
+## Phase 2 — Job lifecycle
+
+- [x] **P2-T01** — Decide: new jobs `pending` (moderation) vs `active` (immediate)
+  - **DECIDED:** new jobs → `pending`; admin approve → `active`
+  - Files: `ROADMAP.md` Product decisions
+  - AC: Decision recorded ✓
+  - Difficulty: S
+
+- [ ] **P2-T02** — Employer close-job action + UI
+  - Files: `routes/web.php`, `Employer/JobController.php`, employer job views
+  - Depends: P1-T05
+  - AC: Owner closes job; leaves public board
+  - Difficulty: M
+
+- [ ] **P2-T03** — Employer reopen-job action + UI
+  - Files: same as P2-T02
+  - Depends: P2-T01, P2-T02
+  - AC: Reopen respects moderation decision
+  - Difficulty: S
+
+- [ ] **P2-T04** — Admin job moderation queue (list / approve / reject)
+  - Files: Admin moderation controller + `backend/admin/jobs/moderation/*`, routes, sidebar
+  - Depends: P2-T01
+  - AC: Admin moderates pending; employer cannot access
+  - Difficulty: L
+
+- [ ] **P2-T05** — Align `JobController@store` status + flash with P2-T01
+  - Files: `Employer/JobController.php`
+  - Depends: P2-T01
+  - AC: Create status matches decision
+  - Difficulty: S
+
+- [ ] **P2-T06** — Restrict public `jobs.show` to active (owner/admin preview OK)
+  - Files: `Frontend/JobController.php`
+  - Depends: P1-T05
+  - AC: Non-active slugs 404 for public
+  - Difficulty: M
+
+- [ ] **P2-T07** — Harden apply (active + deadline + resume required)
+  - Files: `Applicant/JobApplicationController.php`, job show view
+  - Depends: P2-T06
+  - AC: Clear errors when blocked
+  - Difficulty: M
+
+- [ ] **P2-T08** — Cover letter on apply
+  - Files: Form Request, `JobApplicationController`, job show view
+  - Depends: P2-T07
+  - AC: Optional cover letter stored + validated
+  - Difficulty: M
+
+- [ ] **P2-T09** — Phase 2 Pest tests
+  - Files: `tests/Feature/*`
+  - Depends: P2-T02–P2-T08
+  - AC: Suite green
+  - Difficulty: M
+
+---
+
+
+
+## Phase 3 — Account & auth
+
+- [ ] **P3-T01** — Password reset (forgot / email / reset form)
+  - Difficulty: M
+
+- [ ] **P3-T02** — Authenticated change-password
+  - Difficulty: M
+
+- [ ] **P3-T03** — Email verification (**required** before apply / post job)
+  - Depends: mail setup
+  - AC: Unverified users blocked from apply and job post
+  - Difficulty: M
+
+- [ ] **P3-T04** — Phase 3 tests + README auth docs
+  - Difficulty: M
+
+---
+
+
+
+## Phase 4 — Notifications & async
+
+- [ ] **P4-T01** — Notify employer on new application
+  - Difficulty: M
+
+- [ ] **P4-T02** — Notify applicant on status change
+  - Difficulty: M
+
+- [ ] **P4-T03** — Queue notifications + Events/Listeners
+  - Difficulty: M
+
+- [ ] **P4-T04** — Pest notification fakes
+  - Difficulty: S
+
+---
+
+
+
+## Phase 5 — Tests & seed data
+
+- [ ] **P5-T01** — Factories for Company, Category, JobList, JobApplication, ApplicantProfile, SavedJob
+  - Difficulty: M
+
+- [ ] **P5-T02** — Fix seeders (employer-owned companies + demo applicants)
+  - Difficulty: M
+
+- [ ] **P5-T03** — Broad feature test suite
+  - Depends: P5-T01
+  - Difficulty: L
+
+- [ ] **P5-T04** — `Model::preventLazyLoading()` in local/testing
+  - Difficulty: S
+
+- [ ] **P5-T05** — Remove Pest stub; fix `composer.json` package identity
+  - Difficulty: S
+
+---
+
+
+
+## Phase 6 — Discovery & UX
+
+- [ ] **P6-T01** — Featured jobs flag + homepage curation
+  - Difficulty: M
+
+- [ ] **P6-T02** — Deadline / expired UX
+  - Difficulty: M
+
+- [ ] **P6-T03** — Applicant status timeline UI
+  - Difficulty: M
+
+- [ ] **P6-T04** — Employer post-register company profile nudge/wizard
+  - Difficulty: S
+
+---
+
+
+
+## Phase 7 — Messaging (epic)
+
+- [ ] **P7-T00** — Break messaging into atomic tasks when Phase 7 starts
+  - Depends: Phase 4 (notifications) complete first — **confirmed order**
+
+---
+
+
+
+## Phase 8 — Promotions (manual boost epic)
+
+- [ ] **P8-T00** — Break manual-boost promotions into atomic tasks when Phase 8 starts
+  - **DECIDED:** manual boost only — no Stripe/billing
+  - Align with Phase 6 featured-job work to avoid duplicate schema
+
+---
+
+
+
+## Phase 9 — Public API — DEFERRED
+
+- [x] **P9-T00** — Public API **not in this iteration** (2026-07-24)
+  - Do not break into Sanctum/API tasks unless scope is reopened
+
+---
+
+
+
+## Open questions (remaining)
+
+None.
+
+### Decided
+
+- [x] New jobs: `pending` (admin approve) → **P2-T01**
+- [x] Email verification: **required** before apply/post → **P3-T03**
+- [x] Authz: **Policies +** `users.role` **only** (no Spatie)
+- [x] Promotions: **manual boost** (no billing)
+- [x] Order: **notifications (Phase 4) → messaging (Phase 7)**
+- [x] Public API: **out of scope** this iteration → **P9 deferred**
+
+---
+
+
+
+## Completed
+
+- [x] **P2-T01** — Product decision: new jobs `pending` (2026-07-24)
+- [x] **P9-T00** — Public API deferred / not this iteration (2026-07-24)
+- [x] **P1-T01** — Unique constraint on job applications (2026-07-24)
