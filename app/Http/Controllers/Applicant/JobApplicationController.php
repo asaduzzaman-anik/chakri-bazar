@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Applicant;
 
+use App\Enums\ApplicationStatus;
 use App\Http\Controllers\Controller;
 use App\Models\JobApplication;
 use App\Models\JobList;
@@ -32,7 +33,7 @@ class JobApplicationController extends Controller
             'user_id' => auth()->id(),
             'job_list_id' => $job->id,
             'resume_path' => auth()->user()->applicantProfile?->resume_path,
-            'status' => 'applied',
+            'status' => ApplicationStatus::Applied->value,
         ]);
 
         return back()->with('success', 'Application submitted successfully.');

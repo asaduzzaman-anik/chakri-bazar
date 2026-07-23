@@ -12,7 +12,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** `P1-T04`
+**Next task:** `P1-T05`
 
 ---
 
@@ -36,7 +36,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: `company`, `jobApplications`, `savedJobs`; fillable styles aligned
   - Difficulty: S
 
-- [ ] **P1-T04** — Add `Role`, `JobStatus`, `ApplicationStatus` enums
+- [x] **P1-T04** — Add `Role`, `JobStatus`, `ApplicationStatus` enums
   - Files: `app/Enums/*.php` (+ wire into at least one request/controller)
   - Depends: —
   - AC: Enums match DB values; usable in validation
@@ -278,3 +278,4 @@ None.
 - [x] **P1-T01** — Unique constraint on job applications (2026-07-24)
 - [x] **P1-T02** — Job list / application indexes (2026-07-24)
 - [x] **P1-T03** — User relations + fillable consistency (2026-07-24)
+- [x] **P1-T04** — Role / JobStatus / ApplicationStatus enums (2026-07-24)

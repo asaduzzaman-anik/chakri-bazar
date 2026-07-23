@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Employer;
 
+use App\Enums\ApplicationStatus;
+use App\Enums\JobStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Employer\JobStoreRequest;
 use App\Models\Category;
@@ -10,6 +12,7 @@ use App\Models\JobApplication;
 use App\Models\JobList;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class JobController extends Controller
 {
@@ -71,7 +74,7 @@ class JobController extends Controller
             'salary_range' => $request->salary_range,
             'experience' => $request->experience,
             'deadline' => $request->deadline,
-            'status' => 'active',
+            'status' => JobStatus::Active->value,
         ]);
 
         return redirect()
@@ -111,8 +114,11 @@ class JobController extends Controller
             'deadline' => $request->deadline,
         ];
 
-        if (in_array($job->status, ['pending', 'rejected'], true)) {
-            $data['status'] = 'active';
+        if (in_array($job->status, [
+            JobStatus::Pending->value,
+            JobStatus::Rejected->value,
+        ], true)) {
+            $data['status'] = JobStatus::Active->value;
         }
 
         $job->update($data);
@@ -175,7 +181,7 @@ class JobController extends Controller
         $request->validate([
             'status' => [
                 'required',
-                'in:applied,shortlisted,rejected,hired',
+                Rule::enum(ApplicationStatus::class),
             ],
         ]);
 

@@ -2,13 +2,14 @@
 
 namespace App\Http\Requests\Employer;
 
+use App\Enums\Role;
 use Illuminate\Foundation\Http\FormRequest;
 
 class JobStoreRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->role === 'employer';
+        return auth()->check() && auth()->user()->role === Role::Employer->value;
     }
 
     public function rules(): array
