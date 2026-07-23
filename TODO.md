@@ -12,7 +12,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** `P1-T07`
+**Next task:** `P1-T08`
 
 ---
 
@@ -54,7 +54,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Cross-company status update → 403
   - Difficulty: M
 
-- [ ] **P1-T07** — Form Request for application status update
+- [x] **P1-T07** — Form Request for application status update
   - Files: `app/Http/Requests/Employer/UpdateApplicationStatusRequest.php`, `Employer/JobController.php`
   - Depends: P1-T04 (preferred)
   - AC: Inline validate removed; uses validated data
@@ -281,3 +281,4 @@ None.
 - [x] **P1-T04** — Role / JobStatus / ApplicationStatus enums (2026-07-24)
 - [x] **P1-T05** — JobListPolicy + employer ownership (2026-07-24)
 - [x] **P1-T06** — JobApplicationPolicy (2026-07-24)
+- [x] **P1-T07** — UpdateApplicationStatusRequest (2026-07-24)

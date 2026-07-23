@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers\Employer;
 
-use App\Enums\ApplicationStatus;
 use App\Enums\JobStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Employer\JobStoreRequest;
+use App\Http\Requests\Employer\UpdateApplicationStatusRequest;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\JobApplication;
 use App\Models\JobList;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class JobController extends Controller
 {
@@ -162,19 +160,10 @@ class JobController extends Controller
     }
 
     public function updateApplicationStatus(
-        Request $request,
+        UpdateApplicationStatusRequest $request,
         JobApplication $application
     ) {
-        $this->authorize('update', $application);
-
-        $request->validate([
-            'status' => [
-                'required',
-                Rule::enum(ApplicationStatus::class),
-            ],
-        ]);
-
-        $application->update(['status' => $request->status]);
+        $application->update($request->validated());
 
         return back()->with(
             'success',
