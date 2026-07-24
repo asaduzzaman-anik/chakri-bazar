@@ -152,8 +152,22 @@
                                     Upload Resume to Apply
                                 </a>
                             @else
-                                <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}">
+                                <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}"
+                                    class="space-y-3">
                                     @csrf
+
+                                    <div>
+                                        <label for="cover_letter" class="form-label">
+                                            Cover Letter <span class="font-normal text-slate-500">(optional)</span>
+                                        </label>
+                                        <textarea id="cover_letter" name="cover_letter" rows="5"
+                                            class="form-input"
+                                            placeholder="Introduce yourself and explain why you're a strong fit for this role.">{{ old('cover_letter') }}</textarea>
+
+                                        @error('cover_letter')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
+                                    </div>
 
                                     <button type="submit" class="btn-primary w-full">
                                         Apply Now

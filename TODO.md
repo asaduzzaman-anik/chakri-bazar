@@ -13,7 +13,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
-**Next task:** `P2-T08`
+**Next task:** `P2-T09`
 
 ---
 
@@ -135,7 +135,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
   - AC: Clear errors when blocked
   - Difficulty: M
 
-- [ ] **P2-T08** — Cover letter on apply
+- [x] **P2-T08** — Cover letter on apply
   - Files: Form Request, `JobApplicationController`, job show view
   - Depends: P2-T07
   - AC: Optional cover letter stored + validated
@@ -295,3 +295,4 @@ None.
 - [x] **P2-T06** — Public job show restricted to active (2026-07-24)
 - [x] **P2-T04** — Admin job moderation queue (2026-07-24)
 - [x] **P2-T07** — Harden apply rules (2026-07-24)
+- [x] **P2-T08** — Optional cover letter on apply (2026-07-24)
