@@ -13,7 +13,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
-**Next task:** `P2-T07`
+**Next task:** `P2-T08`
 
 ---
 
@@ -129,7 +129,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
   - AC: Non-active slugs 404 for public
   - Difficulty: M
 
-- [ ] **P2-T07** — Harden apply (active + deadline + resume required)
+- [x] **P2-T07** — Harden apply (active + deadline + resume required)
   - Files: `Applicant/JobApplicationController.php`, job show view
   - Depends: P2-T06
   - AC: Clear errors when blocked
@@ -294,3 +294,4 @@ None.
 - [x] **P2-T05** — New jobs start as pending (2026-07-24)
 - [x] **P2-T06** — Public job show restricted to active (2026-07-24)
 - [x] **P2-T04** — Admin job moderation queue (2026-07-24)
+- [x] **P2-T07** — Harden apply rules (2026-07-24)

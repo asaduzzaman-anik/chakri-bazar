@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Applicant;
 
 use App\Enums\ApplicationStatus;
+use App\Enums\JobStatus;
 use App\Http\Controllers\Controller;
 use App\Models\JobApplication;
 use App\Models\JobList;
@@ -25,6 +26,22 @@ class JobApplicationController extends Controller
     {
         $this->authorize('create', JobApplication::class);
 
+        if ($job->status !== JobStatus::Active->value) {
+            return back()->with('error', 'This job is not open for applications.');
+        }
+
+        if ($job->deadline && $job->deadline->copy()->endOfDay()->isPast()) {
+            return back()->with('error', 'The application deadline for this job has passed.');
+        }
+
+        $resumePath = auth()->user()->applicantProfile?->resume_path;
+
+        if (! $resumePath) {
+            return redirect()
+                ->route('applicant.profile.edit')
+                ->with('error', 'Please upload your resume before applying.');
+        }
+
         $alreadyApplied = JobApplication::where('user_id', auth()->id())
             ->where('job_list_id', $job->id)
             ->exists();
@@ -36,7 +53,7 @@ class JobApplicationController extends Controller
         JobApplication::create([
             'user_id' => auth()->id(),
             'job_list_id' => $job->id,
-            'resume_path' => auth()->user()->applicantProfile?->resume_path,
+            'resume_path' => $resumePath,
             'status' => ApplicationStatus::Applied->value,
         ]);
 

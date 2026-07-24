@@ -3,6 +3,7 @@
 use App\Enums\ApplicationStatus;
 use App\Enums\JobStatus;
 use App\Enums\Role;
+use App\Models\ApplicantProfile;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\JobApplication;
@@ -17,6 +18,11 @@ uses(RefreshDatabase::class);
 it('rejects a second application to the same job via the controller', function () {
     $employer = User::factory()->create(['role' => Role::Employer->value]);
     $applicant = User::factory()->create(['role' => Role::Applicant->value]);
+
+    ApplicantProfile::create([
+        'user_id' => $applicant->id,
+        'resume_path' => 'resumes/anik-cv.pdf',
+    ]);
 
     $company = Company::create([
         'user_id' => $employer->id,

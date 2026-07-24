@@ -129,13 +129,37 @@
                 <div class="mt-6 space-y-3">
                     @auth
                         @if (auth()->user()->role === 'applicant')
-                            <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}">
-                                @csrf
+                            @php
+                                $hasResume = filled(auth()->user()->applicantProfile?->resume_path);
+                                $isExpired = $job->deadline && $job->deadline->copy()->endOfDay()->isPast();
+                                $alreadyApplied = auth()
+                                    ->user()
+                                    ->jobApplications()
+                                    ->where('job_list_id', $job->id)
+                                    ->exists();
+                            @endphp
 
-                                <button type="submit" class="btn-primary w-full">
-                                    Apply Now
+                            @if ($alreadyApplied)
+                                <button type="button" class="btn-secondary w-full" disabled>
+                                    Already Applied
                                 </button>
-                            </form>
+                            @elseif ($isExpired)
+                                <button type="button" class="btn-secondary w-full" disabled>
+                                    Application Deadline Passed
+                                </button>
+                            @elseif (! $hasResume)
+                                <a href="{{ route('applicant.profile.edit') }}" class="btn-primary w-full text-center">
+                                    Upload Resume to Apply
+                                </a>
+                            @else
+                                <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}">
+                                    @csrf
+
+                                    <button type="submit" class="btn-primary w-full">
+                                        Apply Now
+                                    </button>
+                                </form>
+                            @endif
                         @else
                             <button class="btn-secondary w-full" disabled>
                                 Only applicants can apply
