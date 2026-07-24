@@ -187,11 +187,21 @@
 
                     @auth
                         @if (auth()->user()->role === 'applicant')
-                            <form method="POST" action="{{ route('applicant.jobs.save', $job->slug) }}">
+                            <form method="POST"
+                                action="{{ $isSaved ? route('applicant.jobs.unsave', $job->slug) : route('applicant.jobs.save', $job->slug) }}"
+                                data-save-job
+                                data-save-url="{{ route('applicant.jobs.save', $job->slug) }}"
+                                data-unsave-url="{{ route('applicant.jobs.unsave', $job->slug) }}"
+                                data-save-label="Save Job"
+                                data-unsave-label="Unsave Job"
+                                data-saved="{{ $isSaved ? '1' : '0' }}">
                                 @csrf
+                                @if ($isSaved)
+                                    @method('DELETE')
+                                @endif
 
-                                <button type="submit" class="btn-secondary w-full">
-                                    Save Job
+                                <button type="submit" class="btn-secondary w-full disabled:cursor-wait disabled:opacity-70">
+                                    {{ $isSaved ? 'Unsave' : 'Save' }}
                                 </button>
                             </form>
                         @endif

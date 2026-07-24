@@ -57,7 +57,12 @@ class JobController extends Controller
 
         $job->load(['company', 'category']);
 
-        return view('frontend.jobs.show', compact('job'));
+        $isSaved = SavedJob::idsForApplicant(
+            auth()->user()?->role === Role::Applicant->value ? auth()->id() : null,
+            [$job->id]
+        )->contains($job->id);
+
+        return view('frontend.jobs.show', compact('job', 'isSaved'));
     }
 
     private function canPreviewInactiveJob(JobList $job): bool
