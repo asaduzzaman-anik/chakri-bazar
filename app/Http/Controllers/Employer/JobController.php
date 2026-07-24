@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Employer;
 
+use App\Enums\JobStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Employer\JobStoreRequest;
+use App\Http\Requests\Employer\UpdateApplicationStatusRequest;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\JobApplication;
 use App\Models\JobList;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class JobController extends Controller
@@ -27,6 +28,8 @@ class JobController extends Controller
                 ->with('warning', 'Please complete your company profile first.');
         }
 
+        $this->authorize('viewAny', JobList::class);
+
         $jobs = JobList::with('category')
             ->where('company_id', $company->id)
             ->latest()
@@ -44,6 +47,8 @@ class JobController extends Controller
                 ->with('warning', 'Please complete your company profile first.');
         }
 
+        $this->authorize('create', JobList::class);
+
         $categories = Category::orderBy('name', 'asc')->get();
 
         return view('backend.employer.jobs.create', compact('categories'));
@@ -58,6 +63,8 @@ class JobController extends Controller
                 ->with('warning', 'Please complete your company profile first.');
         }
 
+        $this->authorize('create', JobList::class);
+
         JobList::create([
             'company_id' => $company->id,
             'category_id' => $request->category_id,
@@ -71,7 +78,7 @@ class JobController extends Controller
             'salary_range' => $request->salary_range,
             'experience' => $request->experience,
             'deadline' => $request->deadline,
-            'status' => 'active',
+            'status' => JobStatus::Active->value,
         ]);
 
         return redirect()
@@ -81,10 +88,7 @@ class JobController extends Controller
 
     public function edit(JobList $job)
     {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-        abort_if($job->company_id !== $company->id, 403);
+        $this->authorize('update', $job);
 
         $categories = Category::orderBy('name')->get();
 
@@ -93,10 +97,7 @@ class JobController extends Controller
 
     public function update(JobStoreRequest $request, JobList $job)
     {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-        abort_if($job->company_id !== $company->id, 403);
+        $this->authorize('update', $job);
 
         $data = [
             'category_id' => $request->category_id,
@@ -111,8 +112,11 @@ class JobController extends Controller
             'deadline' => $request->deadline,
         ];
 
-        if (in_array($job->status, ['pending', 'rejected'], true)) {
-            $data['status'] = 'active';
+        if (in_array($job->status, [
+            JobStatus::Pending->value,
+            JobStatus::Rejected->value,
+        ], true)) {
+            $data['status'] = JobStatus::Active->value;
         }
 
         $job->update($data);
@@ -124,11 +128,7 @@ class JobController extends Controller
 
     public function destroy(JobList $job)
     {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-
-        abort_if($job->company_id !== $company->id, 403);
+        $this->authorize('delete', $job);
 
         $job->delete();
 
@@ -147,6 +147,8 @@ class JobController extends Controller
                 ->with('warning', 'Please create your company profile first.');
         }
 
+        $this->authorize('viewAny', JobApplication::class);
+
         $applications = JobApplication::with(['jobList', 'user.applicantProfile'])
             ->whereHas('jobList', function ($query) use ($company) {
                 $query->where('company_id', $company->id);
@@ -158,28 +160,10 @@ class JobController extends Controller
     }
 
     public function updateApplicationStatus(
-        Request $request,
+        UpdateApplicationStatusRequest $request,
         JobApplication $application
     ) {
-        $company = $this->getEmployerCompany();
-
-        abort_if(! $company, 403);
-
-        $ownsApplication =
-            JobList::where('company_id', $company->id)
-                ->where('id', $application->job_list_id)
-                ->exists();
-
-        abort_if(! $ownsApplication, 403);
-
-        $request->validate([
-            'status' => [
-                'required',
-                'in:applied,shortlisted,rejected,hired',
-            ],
-        ]);
-
-        $application->update(['status' => $request->status]);
+        $application->update($request->validated());
 
         return back()->with(
             'success',

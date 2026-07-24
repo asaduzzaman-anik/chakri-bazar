@@ -5,11 +5,14 @@ Track progress here. **Complete one task at a time** unless explicitly told othe
 Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 
 **Process**
-- New branch from `main` before coding each feature
-- Agent never commits — suggests a Conventional Commit message when the task is commit-worthy
-- User reviews, commits, opens PR, merges to `main`
+- One branch per **feature** (e.g. all of Phase 1), not per small TODO task
+- Stay on that branch for related migrations, models, views, tests, etc.
+- Still implement **one atomic task at a time** on that branch
+- Agent never commits — suggests a Conventional Commit message when a chunk is commit-worthy
+- User reviews, commits, opens **one PR** for the feature, merges to `main`
 
-**Next task:** `P1-T02`
+**Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
+**Next task:** Phase 1 complete — open PR, then Phase 2 (`P2-T02`)
 
 ---
 
@@ -21,61 +24,61 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Migration clean; duplicates impossible at DB layer
   - Difficulty: S
 
-- [ ] **P1-T02** — Indexes for job listing filters / status queries
-  - Files: `database/migrations/*_add_job_list_indexes_table.php`
+- [x] **P1-T02** — Indexes for job listing filters / status queries
+  - Files: `database/migrations/2026_07_23_225127_add_job_list_and_application_indexes.php`
   - Depends: —
   - AC: Useful indexes on `job_lists` (and applications if needed)
   - Difficulty: S
 
-- [ ] **P1-T03** — Complete `User` relations + fillable consistency
+- [x] **P1-T03** — Complete `User` relations + fillable consistency
   - Files: `app/Models/User.php`
   - Depends: —
   - AC: `company`, `jobApplications`, `savedJobs`; fillable styles aligned
   - Difficulty: S
 
-- [ ] **P1-T04** — Add `Role`, `JobStatus`, `ApplicationStatus` enums
+- [x] **P1-T04** — Add `Role`, `JobStatus`, `ApplicationStatus` enums
   - Files: `app/Enums/*.php` (+ wire into at least one request/controller)
   - Depends: —
   - AC: Enums match DB values; usable in validation
   - Difficulty: M
 
-- [ ] **P1-T05** — `JobListPolicy` + employer ownership via authorize
+- [x] **P1-T05** — `JobListPolicy` + employer ownership via authorize
   - Files: `app/Policies/JobListPolicy.php`, `Employer/JobController.php`
   - Depends: P1-T03
   - AC: Cross-company edit/delete → 403
   - Difficulty: M
 
-- [ ] **P1-T06** — `JobApplicationPolicy`
+- [x] **P1-T06** — `JobApplicationPolicy`
   - Files: `app/Policies/JobApplicationPolicy.php`, related controllers
   - Depends: P1-T03, P1-T05
   - AC: Cross-company status update → 403
   - Difficulty: M
 
-- [ ] **P1-T07** — Form Request for application status update
+- [x] **P1-T07** — Form Request for application status update
   - Files: `app/Http/Requests/Employer/UpdateApplicationStatusRequest.php`, `Employer/JobController.php`
   - Depends: P1-T04 (preferred)
   - AC: Inline validate removed; uses validated data
   - Difficulty: S
 
-- [ ] **P1-T08** — Form Request for admin user role update
+- [x] **P1-T08** — Form Request for admin user role update
   - Files: `app/Http/Requests/Admin/UpdateUserRoleRequest.php`, `Admin/UserController.php`
   - Depends: P1-T04 (preferred)
   - AC: Same behavior; admin-only authorize
   - Difficulty: S
 
-- [ ] **P1-T09** — Throttle login/register POST routes
+- [x] **P1-T09** — Throttle login/register POST routes
   - Files: `routes/web.php` / rate limiter config
   - Depends: —
   - AC: Excess attempts → 429; normal login works
   - Difficulty: S
 
-- [ ] **P1-T10** — Normalize password hashing (register / seeder / factory)
+- [x] **P1-T10** — Normalize password hashing (register / seeder / factory)
   - Files: `AuthController.php`, `AdminUserSeeder.php`, `UserFactory.php`
   - Depends: —
   - AC: Documented passwords still log in; single hashing approach
   - Difficulty: S
 
-- [ ] **P1-T11** — Phase 1 Pest feature tests
+- [x] **P1-T11** — Phase 1 Pest feature tests
   - Files: `tests/Feature/*.php`
   - Depends: P1-T01, P1-T05, P1-T06, P1-T09
   - AC: `php artisan test` green with new coverage
@@ -273,3 +276,13 @@ None.
 - [x] **P2-T01** — Product decision: new jobs `pending` (2026-07-24)
 - [x] **P9-T00** — Public API deferred / not this iteration (2026-07-24)
 - [x] **P1-T01** — Unique constraint on job applications (2026-07-24)
+- [x] **P1-T02** — Job list / application indexes (2026-07-24)
+- [x] **P1-T03** — User relations + fillable consistency (2026-07-24)
+- [x] **P1-T04** — Role / JobStatus / ApplicationStatus enums (2026-07-24)
+- [x] **P1-T05** — JobListPolicy + employer ownership (2026-07-24)
+- [x] **P1-T06** — JobApplicationPolicy (2026-07-24)
+- [x] **P1-T07** — UpdateApplicationStatusRequest (2026-07-24)
+- [x] **P1-T08** — UpdateUserRoleRequest (2026-07-24)
+- [x] **P1-T09** — Throttle login/register POSTs (2026-07-24)
+- [x] **P1-T10** — Normalize password hashing via model cast (2026-07-24)
+- [x] **P1-T11** — Phase 1 Pest feature tests (2026-07-24)

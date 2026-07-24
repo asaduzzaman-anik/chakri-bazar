@@ -29,12 +29,14 @@ Route::middleware('guest')->group(function () {
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:login')
         ->name('login.store');
 
     Route::get('/register', [AuthController::class, 'showRegisterForm'])
         ->name('register');
 
     Route::post('/register', [AuthController::class, 'register'])
+        ->middleware('throttle:register')
         ->name('register.store');
 });
 

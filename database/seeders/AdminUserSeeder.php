@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class AdminUserSeeder extends Seeder
 {
@@ -16,8 +16,8 @@ class AdminUserSeeder extends Seeder
             ],
             [
                 'name' => 'Super Admin',
-                'password' => Hash::make('password123'),
-                'role' => 'admin',
+                'password' => 'password123',
+                'role' => Role::Admin->value,
             ]
         );
     }

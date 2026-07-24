@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Policies;
+
+use App\Enums\Role;
+use App\Models\JobList;
+use App\Models\User;
+
+class JobListPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $this->isEmployerWithCompany($user);
+    }
+
+    public function view(User $user, JobList $jobList): bool
+    {
+        return $this->ownsJob($user, $jobList);
+    }
+
+    public function create(User $user): bool
+    {
+        return $this->isEmployerWithCompany($user);
+    }
+
+    public function update(User $user, JobList $jobList): bool
+    {
+        return $this->ownsJob($user, $jobList);
+    }
+
+    public function delete(User $user, JobList $jobList): bool
+    {
+        return $this->ownsJob($user, $jobList);
+    }
+
+    private function isEmployerWithCompany(User $user): bool
+    {
+        return $user->role === Role::Employer->value
+            && $user->company !== null;
+    }
+
+    private function ownsJob(User $user, JobList $jobList): bool
+    {
+        return $this->isEmployerWithCompany($user)
+            && $user->company->id === $jobList->company_id;
+    }
+}
