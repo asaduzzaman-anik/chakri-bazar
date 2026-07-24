@@ -13,7 +13,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
-**Next task:** `P2-T09`
+**Next task:** Phase 2 complete — open PR, then Phase 3 (`P3-T01`)
 
 ---
 
@@ -141,7 +141,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
   - AC: Optional cover letter stored + validated
   - Difficulty: M
 
-- [ ] **P2-T09** — Phase 2 Pest tests
+- [x] **P2-T09** — Phase 2 Pest tests
   - Files: `tests/Feature/*`
   - Depends: P2-T02–P2-T08
   - AC: Suite green
@@ -296,3 +296,4 @@ None.
 - [x] **P2-T04** — Admin job moderation queue (2026-07-24)
 - [x] **P2-T07** — Harden apply rules (2026-07-24)
 - [x] **P2-T08** — Optional cover letter on apply (2026-07-24)
+- [x] **P2-T09** — Phase 2 Pest feature tests (2026-07-24)
