@@ -22,12 +22,6 @@
                     </p>
                 </div>
 
-                @if (session('success'))
-                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
                 <div class="space-y-5">
                     @forelse ($savedJobs as $savedJob)
                         <div class="card">

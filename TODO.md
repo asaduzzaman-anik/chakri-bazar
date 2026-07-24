@@ -2,19 +2,22 @@
 
 Track progress here. **Complete one task at a time** unless explicitly told otherwise.
 
-Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
+Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 
 **Process**
+
 - One branch per **feature** (e.g. all of Phase 1), not per small TODO task
 - Stay on that branch for related migrations, models, views, tests, etc.
 - Still implement **one atomic task at a time** on that branch
 - Agent never commits — suggests a Conventional Commit message when a chunk is commit-worthy
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
-**Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** Phase 1 complete — open PR, then Phase 2 (`P2-T02`)
+**Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
+**Next task:** `P2-T03`
 
 ---
+
+
 
 ## Phase 1 — Stabilize core
 
@@ -96,7 +99,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Decision recorded ✓
   - Difficulty: S
 
-- [ ] **P2-T02** — Employer close-job action + UI
+- [x] **P2-T02** — Employer close-job action + UI
   - Files: `routes/web.php`, `Employer/JobController.php`, employer job views
   - Depends: P1-T05
   - AC: Owner closes job; leaves public board
@@ -286,3 +289,4 @@ None.
 - [x] **P1-T09** — Throttle login/register POSTs (2026-07-24)
 - [x] **P1-T10** — Normalize password hashing via model cast (2026-07-24)
 - [x] **P1-T11** — Phase 1 Pest feature tests (2026-07-24)
+- [x] **P2-T02** — Employer close-job action + UI (2026-07-24)

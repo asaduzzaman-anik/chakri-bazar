@@ -15,6 +15,8 @@
 
 <body class="bg-slate-100 text-slate-900 antialiased">
 
+    @include('frontend.partials.flash-toast')
+
     {{-- Main Backend Wrapper --}}
     <div class="min-h-screen">
 

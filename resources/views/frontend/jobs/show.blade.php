@@ -127,18 +127,6 @@
                 </div>
 
                 <div class="mt-6 space-y-3">
-                    @if (session('success'))
-                        <div class="mb-4 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                            {{ session('success') }}
-                        </div>
-                    @endif
-
-                    @if (session('error'))
-                        <div class="mb-4 rounded-xl bg-red-100 px-4 py-3 text-sm font-medium text-red-700">
-                            {{ session('error') }}
-                        </div>
-                    @endif
-
                     @auth
                         @if (auth()->user()->role === 'applicant')
                             <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}">

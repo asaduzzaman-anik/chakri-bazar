@@ -137,6 +137,19 @@ class JobController extends Controller
             ->with('success', 'Job deleted successfully.');
     }
 
+    public function close(JobList $job)
+    {
+        $this->authorize('close', $job);
+
+        $job->update([
+            'status' => JobStatus::Closed->value,
+        ]);
+
+        return redirect()
+            ->route('employer.jobs.index')
+            ->with('success', 'Job closed successfully.');
+    }
+
     public function applicants()
     {
         $company = $this->getEmployerCompany();

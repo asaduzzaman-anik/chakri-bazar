@@ -47,18 +47,6 @@
                     </div>
                 </form>
 
-                @if (session('success'))
-                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
-                @if (session('error'))
-                    <div class="mb-5 rounded-xl bg-red-100 px-4 py-3 text-sm font-medium text-red-700">
-                        {{ session('error') }}
-                    </div>
-                @endif
-
                 <div class="card">
                     <div class="mb-5 flex items-center justify-between">
                         <p class="text-sm text-slate-600">

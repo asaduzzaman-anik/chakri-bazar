@@ -29,12 +29,6 @@
                     </a> --}}
                 </div>
 
-                @if (session('success'))
-                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
                 <div class="card">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
@@ -72,6 +66,11 @@
                                                 <span class="badge-warning">Pending</span>
                                             @elseif ($job->status === 'rejected')
                                                 <span class="badge-danger">Rejected</span>
+                                            @elseif ($job->status === 'closed')
+                                                <span
+                                                    class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                                                    Closed
+                                                </span>
                                             @else
                                                 <span
                                                     class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
@@ -100,6 +99,22 @@
                                                     class="font-semibold text-emerald-600">
                                                     Edit
                                                 </a>
+
+                                                @if ($job->status === 'active')
+                                                    <form method="POST" action="{{ route('employer.jobs.close', $job) }}">
+                                                        @csrf
+                                                        @method('PATCH')
+
+                                                        <button type="button"
+                                                            class="font-semibold text-amber-600"
+                                                            data-delete-trigger
+                                                            data-delete-title="Close Job Post"
+                                                            data-delete-message="Close {{ $job->title }}? It will no longer appear on the public job board."
+                                                            data-delete-confirm="Close Job">
+                                                            Close
+                                                        </button>
+                                                    </form>
+                                                @endif
 
                                                 <form method="POST" action="{{ route('employer.jobs.destroy', $job) }}">
                                                     @csrf

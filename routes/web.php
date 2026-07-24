@@ -105,6 +105,9 @@ Route::middleware(['auth', 'role:employer'])
         Route::delete('/jobs/{job}', [EmployerJobController::class, 'destroy'])
             ->name('jobs.destroy');
 
+        Route::patch('/jobs/{job}/close', [EmployerJobController::class, 'close'])
+            ->name('jobs.close');
+
         Route::get('/company-profile', [CompanyProfileController::class, 'show'])
             ->name('company-profile.show');
 
