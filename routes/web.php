@@ -108,6 +108,9 @@ Route::middleware(['auth', 'role:employer'])
         Route::patch('/jobs/{job}/close', [EmployerJobController::class, 'close'])
             ->name('jobs.close');
 
+        Route::patch('/jobs/{job}/reopen', [EmployerJobController::class, 'reopen'])
+            ->name('jobs.reopen');
+
         Route::get('/company-profile', [CompanyProfileController::class, 'show'])
             ->name('company-profile.show');
 

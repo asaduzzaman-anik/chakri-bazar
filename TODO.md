@@ -13,7 +13,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
-**Next task:** `P2-T03`
+**Next task:** `P2-T04`
 
 ---
 
@@ -105,7 +105,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
   - AC: Owner closes job; leaves public board
   - Difficulty: M
 
-- [ ] **P2-T03** — Employer reopen-job action + UI
+- [x] **P2-T03** — Employer reopen-job action + UI
   - Files: same as P2-T02
   - Depends: P2-T01, P2-T02
   - AC: Reopen respects moderation decision
@@ -290,3 +290,4 @@ None.
 - [x] **P1-T10** — Normalize password hashing via model cast (2026-07-24)
 - [x] **P1-T11** — Phase 1 Pest feature tests (2026-07-24)
 - [x] **P2-T02** — Employer close-job action + UI (2026-07-24)
+- [x] **P2-T03** — Employer reopen-job action + UI (2026-07-24)

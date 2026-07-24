@@ -150,6 +150,19 @@ class JobController extends Controller
             ->with('success', 'Job closed successfully.');
     }
 
+    public function reopen(JobList $job)
+    {
+        $this->authorize('reopen', $job);
+
+        $job->update([
+            'status' => JobStatus::Pending->value,
+        ]);
+
+        return redirect()
+            ->route('employer.jobs.index')
+            ->with('success', 'Job reopened and submitted for admin approval.');
+    }
+
     public function applicants()
     {
         $company = $this->getEmployerCompany();

@@ -40,6 +40,12 @@ class JobListPolicy
             && $jobList->status === JobStatus::Active->value;
     }
 
+    public function reopen(User $user, JobList $jobList): bool
+    {
+        return $this->ownsJob($user, $jobList)
+            && $jobList->status === JobStatus::Closed->value;
+    }
+
     private function isEmployerWithCompany(User $user): bool
     {
         return $user->role === Role::Employer->value

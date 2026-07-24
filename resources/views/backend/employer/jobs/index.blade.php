@@ -116,6 +116,22 @@
                                                     </form>
                                                 @endif
 
+                                                @if ($job->status === 'closed')
+                                                    <form method="POST" action="{{ route('employer.jobs.reopen', $job) }}">
+                                                        @csrf
+                                                        @method('PATCH')
+
+                                                        <button type="button"
+                                                            class="font-semibold text-indigo-600"
+                                                            data-delete-trigger
+                                                            data-delete-title="Reopen Job Post"
+                                                            data-delete-message="Reopen {{ $job->title }}? It will be submitted for admin approval before going live again."
+                                                            data-delete-confirm="Reopen Job">
+                                                            Reopen
+                                                        </button>
+                                                    </form>
+                                                @endif
+
                                                 <form method="POST" action="{{ route('employer.jobs.destroy', $job) }}">
                                                     @csrf
                                                     @method('DELETE')
