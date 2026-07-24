@@ -78,12 +78,12 @@ class JobController extends Controller
             'salary_range' => $request->salary_range,
             'experience' => $request->experience,
             'deadline' => $request->deadline,
-            'status' => JobStatus::Active->value,
+            'status' => JobStatus::Pending->value,
         ]);
 
         return redirect()
             ->route('employer.jobs.index')
-            ->with('success', 'Job posted successfully and is now live.');
+            ->with('success', 'Job submitted successfully and is awaiting admin approval.');
     }
 
     public function edit(JobList $job)
@@ -112,18 +112,22 @@ class JobController extends Controller
             'deadline' => $request->deadline,
         ];
 
-        if (in_array($job->status, [
-            JobStatus::Pending->value,
-            JobStatus::Rejected->value,
-        ], true)) {
-            $data['status'] = JobStatus::Active->value;
+        $resubmittedForApproval = $job->status === JobStatus::Rejected->value;
+
+        if ($resubmittedForApproval) {
+            $data['status'] = JobStatus::Pending->value;
         }
 
         $job->update($data);
 
         return redirect()
             ->route('employer.jobs.index')
-            ->with('success', 'Job updated successfully.');
+            ->with(
+                'success',
+                $resubmittedForApproval || $job->status === JobStatus::Pending->value
+                    ? 'Job updated and is awaiting admin approval.'
+                    : 'Job updated successfully.'
+            );
     }
 
     public function destroy(JobList $job)

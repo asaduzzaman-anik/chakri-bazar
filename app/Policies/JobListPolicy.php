@@ -46,6 +46,23 @@ class JobListPolicy
             && $jobList->status === JobStatus::Closed->value;
     }
 
+    public function moderateAny(User $user): bool
+    {
+        return $user->role === Role::Admin->value;
+    }
+
+    public function approve(User $user, JobList $jobList): bool
+    {
+        return $user->role === Role::Admin->value
+            && $jobList->status === JobStatus::Pending->value;
+    }
+
+    public function reject(User $user, JobList $jobList): bool
+    {
+        return $user->role === Role::Admin->value
+            && $jobList->status === JobStatus::Pending->value;
+    }
+
     private function isEmployerWithCompany(User $user): bool
     {
         return $user->role === Role::Employer->value

@@ -13,7 +13,7 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
 **Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
-**Next task:** `P2-T04`
+**Next task:** `P2-T07`
 
 ---
 
@@ -111,19 +111,19 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
   - AC: Reopen respects moderation decision
   - Difficulty: S
 
-- [ ] **P2-T04** — Admin job moderation queue (list / approve / reject)
+- [x] **P2-T04** — Admin job moderation queue (list / approve / reject)
   - Files: Admin moderation controller + `backend/admin/jobs/moderation/*`, routes, sidebar
   - Depends: P2-T01
   - AC: Admin moderates pending; employer cannot access
   - Difficulty: L
 
-- [ ] **P2-T05** — Align `JobController@store` status + flash with P2-T01
+- [x] **P2-T05** — Align `JobController@store` status + flash with P2-T01
   - Files: `Employer/JobController.php`
   - Depends: P2-T01
   - AC: Create status matches decision
   - Difficulty: S
 
-- [ ] **P2-T06** — Restrict public `jobs.show` to active (owner/admin preview OK)
+- [x] **P2-T06** — Restrict public `jobs.show` to active (owner/admin preview OK)
   - Files: `Frontend/JobController.php`
   - Depends: P1-T05
   - AC: Non-active slugs 404 for public
@@ -291,3 +291,6 @@ None.
 - [x] **P1-T11** — Phase 1 Pest feature tests (2026-07-24)
 - [x] **P2-T02** — Employer close-job action + UI (2026-07-24)
 - [x] **P2-T03** — Employer reopen-job action + UI (2026-07-24)
+- [x] **P2-T05** — New jobs start as pending (2026-07-24)
+- [x] **P2-T06** — Public job show restricted to active (2026-07-24)
+- [x] **P2-T04** — Admin job moderation queue (2026-07-24)
