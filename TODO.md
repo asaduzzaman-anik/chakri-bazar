@@ -2,18 +2,16 @@
 
 Track progress here. **Complete one task at a time** unless explicitly told otherwise.
 
-Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
+Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 
 **Process**
-
-- One branch per **feature** (e.g. all of Phase 1), not per small TODO task
-- Stay on that branch for related migrations, models, views, tests, etc.
-- Still implement **one atomic task at a time** on that branch
+- Work **only on `main`** — do not create feature/phase branches
+- Implement **one atomic task at a time** on `main`
 - Agent never commits — suggests a Conventional Commit message when a chunk is commit-worthy
-- User reviews, commits, opens **one PR** for the feature, merges to `main`
+- User reviews and commits on `main`
 
-**Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
-**Next task:** Phase 2 complete — open PR, then Phase 3 (`P3-T01`)
+**Branch:** `main`  
+**Next task:** `P3-T02` — Authenticated change-password
 
 ---
 
@@ -153,14 +151,20 @@ Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 
 ## Phase 3 — Account & auth
 
-- [ ] **P3-T01** — Password reset (forgot / email / reset form)
+- [x] **P3-T01** — Password reset (forgot / email / reset form)
+  - Files: auth views, routes, `PasswordResetLinkController` / `NewPasswordController`
+  - Depends: mail configured (local: `log` / `array` driver OK)
+  - AC: Forgot → email → reset → login works
   - Difficulty: M
 
 - [ ] **P3-T02** — Authenticated change-password
+  - Files: profile/settings controllers + requests + views per role or shared
+  - Depends: —
+  - AC: Current password required; session stays valid
   - Difficulty: M
 
 - [ ] **P3-T03** — Email verification (**required** before apply / post job)
-  - Depends: mail setup
+  - Depends: mail setup (with P3-T01)
   - AC: Unverified users blocked from apply and job post
   - Difficulty: M
 
@@ -269,6 +273,7 @@ None.
 - [x] Promotions: **manual boost** (no billing)
 - [x] Order: **notifications (Phase 4) → messaging (Phase 7)**
 - [x] Public API: **out of scope** this iteration → **P9 deferred**
+- [x] Git workflow: **work only on `main`** (no feature branches)
 
 ---
 
@@ -297,3 +302,4 @@ None.
 - [x] **P2-T07** — Harden apply rules (2026-07-24)
 - [x] **P2-T08** — Optional cover letter on apply (2026-07-24)
 - [x] **P2-T09** — Phase 2 Pest feature tests (2026-07-24)
+- [x] **P3-T01** — Password reset flow (2026-08-07)

@@ -21,7 +21,13 @@
                     </div>
 
                     <div>
-                        <label class="form-label">Password</label>
+                        <div class="flex items-center justify-between gap-3">
+                            <label class="form-label">Password</label>
+                            <a href="{{ route('password.request') }}"
+                                class="text-sm font-medium text-blue-600 hover:text-blue-700">
+                                Forgot password?
+                            </a>
+                        </div>
                         <input type="password" name="password" class="form-input">
                         @error('password')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
