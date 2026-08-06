@@ -25,7 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (button) {
-            button.textContent = isSaved ? 'Unsave' : 'Save';
+            button.textContent = isSaved
+                ? (form.dataset.unsaveLabel ?? 'Unsave')
+                : (form.dataset.saveLabel ?? 'Save');
             button.disabled = false;
         }
     };

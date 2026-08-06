@@ -18,12 +18,6 @@
                     </p>
                 </div>
 
-                @if (session('success'))
-                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
                 <div class="card">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
@@ -33,6 +27,7 @@
                                     <th class="py-3">Job</th>
                                     <th class="py-3">Status</th>
                                     <th class="py-3">Resume</th>
+                                    <th class="py-3">Cover Letter</th>
                                     <th class="py-3">Applied</th>
                                 </tr>
                             </thead>
@@ -96,13 +91,23 @@
                                             @endif
                                         </td>
 
+                                        <td class="max-w-xs py-4 text-slate-600">
+                                            @if ($application->cover_letter)
+                                                <p class="line-clamp-3 text-sm">
+                                                    {{ $application->cover_letter }}
+                                                </p>
+                                            @else
+                                                <span class="text-slate-400">—</span>
+                                            @endif
+                                        </td>
+
                                         <td class="py-4 text-slate-600">
                                             {{ $application->created_at->format('d M Y') }}
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="py-6 text-center text-slate-500">
+                                        <td colspan="6" class="py-6 text-center text-slate-500">
                                             No applicants yet.
                                         </td>
                                     </tr>

@@ -15,10 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let pendingForm = null;
     let isClosing = false;
 
-    const openModal = (form, title, message) => {
+    const openModal = (form, title, message, confirmLabel) => {
         pendingForm = form;
         titleEl.textContent = title;
         messageEl.textContent = message;
+        confirmBtn.textContent = confirmLabel;
 
         modal.classList.remove('hidden');
         modal.setAttribute('aria-hidden', 'false');
@@ -66,7 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
             openModal(
                 form,
                 trigger.dataset.deleteTitle ?? 'Confirm Deletion',
-                trigger.dataset.deleteMessage ?? 'Are you sure you want to delete this item? This action cannot be undone.'
+                trigger.dataset.deleteMessage ?? 'Are you sure you want to delete this item? This action cannot be undone.',
+                trigger.dataset.deleteConfirm ?? 'Delete'
             );
         });
     });

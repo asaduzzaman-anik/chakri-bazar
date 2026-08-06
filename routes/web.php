@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\JobModerationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Applicant\DashboardController;
@@ -105,6 +106,12 @@ Route::middleware(['auth', 'role:employer'])
         Route::delete('/jobs/{job}', [EmployerJobController::class, 'destroy'])
             ->name('jobs.destroy');
 
+        Route::patch('/jobs/{job}/close', [EmployerJobController::class, 'close'])
+            ->name('jobs.close');
+
+        Route::patch('/jobs/{job}/reopen', [EmployerJobController::class, 'reopen'])
+            ->name('jobs.reopen');
+
         Route::get('/company-profile', [CompanyProfileController::class, 'show'])
             ->name('company-profile.show');
 
@@ -141,6 +148,15 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::get('/reports', [ReportController::class, 'index'])
             ->name('reports.index');
+
+        Route::get('/jobs/moderation', [JobModerationController::class, 'index'])
+            ->name('jobs.moderation.index');
+
+        Route::patch('/jobs/{job}/approve', [JobModerationController::class, 'approve'])
+            ->name('jobs.approve');
+
+        Route::patch('/jobs/{job}/reject', [JobModerationController::class, 'reject'])
+            ->name('jobs.reject');
 
         Route::resource('categories', CategoryController::class)->except(['show', 'create', 'edit']);
     });

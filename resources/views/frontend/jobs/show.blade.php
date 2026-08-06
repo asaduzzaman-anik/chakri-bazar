@@ -127,27 +127,53 @@
                 </div>
 
                 <div class="mt-6 space-y-3">
-                    @if (session('success'))
-                        <div class="mb-4 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                            {{ session('success') }}
-                        </div>
-                    @endif
-
-                    @if (session('error'))
-                        <div class="mb-4 rounded-xl bg-red-100 px-4 py-3 text-sm font-medium text-red-700">
-                            {{ session('error') }}
-                        </div>
-                    @endif
-
                     @auth
                         @if (auth()->user()->role === 'applicant')
-                            <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}">
-                                @csrf
+                            @php
+                                $hasResume = filled(auth()->user()->applicantProfile?->resume_path);
+                                $isExpired = $job->deadline && $job->deadline->copy()->endOfDay()->isPast();
+                                $alreadyApplied = auth()
+                                    ->user()
+                                    ->jobApplications()
+                                    ->where('job_list_id', $job->id)
+                                    ->exists();
+                            @endphp
 
-                                <button type="submit" class="btn-primary w-full">
-                                    Apply Now
+                            @if ($alreadyApplied)
+                                <button type="button" class="btn-secondary w-full" disabled>
+                                    Already Applied
                                 </button>
-                            </form>
+                            @elseif ($isExpired)
+                                <button type="button" class="btn-secondary w-full" disabled>
+                                    Application Deadline Passed
+                                </button>
+                            @elseif (! $hasResume)
+                                <a href="{{ route('applicant.profile.edit') }}" class="btn-primary w-full text-center">
+                                    Upload Resume to Apply
+                                </a>
+                            @else
+                                <form method="POST" action="{{ route('applicant.jobs.apply', $job->slug) }}"
+                                    class="space-y-3">
+                                    @csrf
+
+                                    <div>
+                                        <label for="cover_letter" class="form-label">
+                                            Cover Letter <span class="font-normal text-slate-500">(optional)</span>
+                                        </label>
+                                        <textarea id="cover_letter" name="cover_letter" rows="5"
+                                            class="form-input"
+                                            placeholder="Introduce yourself and explain why you're a strong fit for this role.">{{ old('cover_letter') }}</textarea>
+
+                                        @error('cover_letter')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
+                                    <button type="submit" class="btn-primary w-full">
+                                        Apply Now
+                                    </button>
+                                </form>
+                            @endif
                         @else
                             <button class="btn-secondary w-full" disabled>
                                 Only applicants can apply
@@ -161,11 +187,21 @@
 
                     @auth
                         @if (auth()->user()->role === 'applicant')
-                            <form method="POST" action="{{ route('applicant.jobs.save', $job->slug) }}">
+                            <form method="POST"
+                                action="{{ $isSaved ? route('applicant.jobs.unsave', $job->slug) : route('applicant.jobs.save', $job->slug) }}"
+                                data-save-job
+                                data-save-url="{{ route('applicant.jobs.save', $job->slug) }}"
+                                data-unsave-url="{{ route('applicant.jobs.unsave', $job->slug) }}"
+                                data-save-label="Save Job"
+                                data-unsave-label="Unsave Job"
+                                data-saved="{{ $isSaved ? '1' : '0' }}">
                                 @csrf
+                                @if ($isSaved)
+                                    @method('DELETE')
+                                @endif
 
-                                <button type="submit" class="btn-secondary w-full">
-                                    Save Job
+                                <button type="submit" class="btn-secondary w-full disabled:cursor-wait disabled:opacity-70">
+                                    {{ $isSaved ? 'Unsave' : 'Save' }}
                                 </button>
                             </form>
                         @endif

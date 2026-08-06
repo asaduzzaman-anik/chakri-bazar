@@ -20,6 +20,11 @@
             Categories
         </a>
 
+        <a href="{{ route('admin.jobs.moderation.index') }}"
+            class="{{ request()->routeIs('admin.jobs.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
+            Job Moderation
+        </a>
+
         <a href="{{ route('admin.reports.index') }}"
             class="{{ request()->routeIs('admin.reports.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Reports

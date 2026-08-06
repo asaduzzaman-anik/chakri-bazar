@@ -1,4 +1,4 @@
-const autoHideMs = 5000;
+const autoHideMs = 3000;
 
 const bindToast = (toast) => {
     const dismissBtn = toast.querySelector('[data-flash-toast-dismiss]');
@@ -18,7 +18,12 @@ const bindToast = (toast) => {
 export function showFlashToast(message, type = 'success') {
     document.getElementById('flash-toast')?.remove();
 
-    const isSuccess = type === 'success';
+    const styles = {
+        success: 'bg-green-100 text-green-700',
+        error: 'bg-red-100 text-red-700',
+        warning: 'bg-amber-100 text-amber-800',
+    };
+
     const toast = document.createElement('div');
 
     toast.id = 'flash-toast';
@@ -27,7 +32,7 @@ export function showFlashToast(message, type = 'success') {
     toast.setAttribute('aria-live', 'polite');
     toast.innerHTML = `
         <div class="pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl px-4 py-3 text-sm font-medium shadow-lg ${
-            isSuccess ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+            styles[type] ?? styles.success
         }">
             <p class="flex-1"></p>
             <button type="button" data-flash-toast-dismiss

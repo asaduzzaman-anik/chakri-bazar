@@ -22,12 +22,6 @@
                     </p>
                 </div>
 
-                @if (session('success'))
-                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
                 <form method="POST" action="{{ route('applicant.profile.update') }}" enctype="multipart/form-data"
                     class="card space-y-6">
                     @csrf
@@ -91,9 +85,16 @@
                         @enderror
                     </div>
 
-                    <div>
-                        <label class="form-label">Resume</label>
-                        <input type="file" name="resume" class="form-input">
+                    <div id="resume">
+                        <label class="form-label">
+                            {{ $profile->resume_path ? 'Replace Resume' : 'Upload Resume' }}
+                        </label>
+                        <input type="file" name="resume"
+                            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            class="form-input">
+                        <p class="mt-1 text-xs text-slate-500">
+                            PDF, DOC, or DOCX. Max 2MB.
+                        </p>
 
                         @if ($profile->resume_path)
                             <p class="mt-2 text-sm text-slate-600">

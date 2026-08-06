@@ -1,11 +1,7 @@
 @extends('backend.layouts.app')
 
 @section('title', 'Company Profile - ChakriBazar')
-@if (session('warning'))
-    <div class="mb-5 rounded-xl bg-yellow-100 px-4 py-3 text-sm font-medium text-yellow-800">
-        {{ session('warning') }}
-    </div>
-@endif
+
 @section('content')
 
     <div class="min-h-screen bg-slate-100">
@@ -26,12 +22,6 @@
                         Manage your company information shown to applicants.
                     </p>
                 </div>
-
-                @if (session('success'))
-                    <div class="mb-5 rounded-xl bg-green-100 px-4 py-3 text-sm font-medium text-green-700">
-                        {{ session('success') }}
-                    </div>
-                @endif
 
                 <form method="POST" action="{{ route('employer.company-profile.update') }}" enctype="multipart/form-data"
                     class="card space-y-6">

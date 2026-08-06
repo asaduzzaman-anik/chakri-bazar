@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Enums\JobStatus;
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\JobList;
@@ -12,7 +14,7 @@ class JobController extends Controller
     public function index()
     {
         $jobs = JobList::with(['company', 'category'])
-            ->where('status', 'active')
+            ->where('status', JobStatus::Active->value)
             ->when(request('keyword'), function ($query) {
                 $query->where(function ($q) {
                     $q->where('title', 'like', '%'.request('keyword').'%')
@@ -49,8 +51,33 @@ class JobController extends Controller
 
     public function show(JobList $job)
     {
+        if ($job->status !== JobStatus::Active->value && ! $this->canPreviewInactiveJob($job)) {
+            abort(404);
+        }
+
         $job->load(['company', 'category']);
 
-        return view('frontend.jobs.show', compact('job'));
+        $isSaved = SavedJob::idsForApplicant(
+            auth()->user()?->role === Role::Applicant->value ? auth()->id() : null,
+            [$job->id]
+        )->contains($job->id);
+
+        return view('frontend.jobs.show', compact('job', 'isSaved'));
+    }
+
+    private function canPreviewInactiveJob(JobList $job): bool
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            return false;
+        }
+
+        if ($user->role === Role::Admin->value) {
+            return true;
+        }
+
+        return $user->role === Role::Employer->value
+            && $user->company?->id === $job->company_id;
     }
 }

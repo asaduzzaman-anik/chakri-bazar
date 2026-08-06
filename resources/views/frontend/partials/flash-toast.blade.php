@@ -1,11 +1,28 @@
-@if (session('success') || session('error'))
+@php
+    $flashType = match (true) {
+        session()->has('success') => 'success',
+        session()->has('error') => 'error',
+        session()->has('warning') => 'warning',
+        default => null,
+    };
+
+    $flashMessage = session('success') ?? session('error') ?? session('warning');
+
+    $flashStyles = match ($flashType) {
+        'success' => 'bg-green-100 text-green-700',
+        'error' => 'bg-red-100 text-red-700',
+        'warning' => 'bg-amber-100 text-amber-800',
+        default => '',
+    };
+@endphp
+
+@if ($flashType && $flashMessage)
     <div id="flash-toast" class="fixed inset-x-0 top-4 z-[60] flex justify-center px-4 pointer-events-none"
         role="status" aria-live="polite">
         <div
-            class="pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl px-4 py-3 text-sm font-medium shadow-lg
-                {{ session('success') ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+            class="pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl px-4 py-3 text-sm font-medium shadow-lg {{ $flashStyles }}">
             <p class="flex-1">
-                {{ session('success') ?? session('error') }}
+                {{ $flashMessage }}
             </p>
 
             <button type="button" data-flash-toast-dismiss

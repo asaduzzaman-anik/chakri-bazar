@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\JobStatus;
 use App\Enums\Role;
 use App\Models\JobList;
 use App\Models\User;
@@ -31,6 +32,35 @@ class JobListPolicy
     public function delete(User $user, JobList $jobList): bool
     {
         return $this->ownsJob($user, $jobList);
+    }
+
+    public function close(User $user, JobList $jobList): bool
+    {
+        return $this->ownsJob($user, $jobList)
+            && $jobList->status === JobStatus::Active->value;
+    }
+
+    public function reopen(User $user, JobList $jobList): bool
+    {
+        return $this->ownsJob($user, $jobList)
+            && $jobList->status === JobStatus::Closed->value;
+    }
+
+    public function moderateAny(User $user): bool
+    {
+        return $user->role === Role::Admin->value;
+    }
+
+    public function approve(User $user, JobList $jobList): bool
+    {
+        return $user->role === Role::Admin->value
+            && $jobList->status === JobStatus::Pending->value;
+    }
+
+    public function reject(User $user, JobList $jobList): bool
+    {
+        return $user->role === Role::Admin->value
+            && $jobList->status === JobStatus::Pending->value;
     }
 
     private function isEmployerWithCompany(User $user): bool

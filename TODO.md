@@ -2,19 +2,22 @@
 
 Track progress here. **Complete one task at a time** unless explicitly told otherwise.
 
-Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
+Full analysis and phase specs: `[ROADMAP.md](./ROADMAP.md)`
 
 **Process**
+
 - One branch per **feature** (e.g. all of Phase 1), not per small TODO task
 - Stay on that branch for related migrations, models, views, tests, etc.
 - Still implement **one atomic task at a time** on that branch
 - Agent never commits — suggests a Conventional Commit message when a chunk is commit-worthy
 - User reviews, commits, opens **one PR** for the feature, merges to `main`
 
-**Active feature branch:** `feat/phase-1-stabilize-core` (P1-T01 … P1-T11)  
-**Next task:** Phase 1 complete — open PR, then Phase 2 (`P2-T02`)
+**Active feature branch:** `feat/job-lifecycle` (P2-T01 … P2-T09)  
+**Next task:** Phase 2 complete — open PR, then Phase 3 (`P3-T01`)
 
 ---
+
+
 
 ## Phase 1 — Stabilize core
 
@@ -96,49 +99,49 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Decision recorded ✓
   - Difficulty: S
 
-- [ ] **P2-T02** — Employer close-job action + UI
+- [x] **P2-T02** — Employer close-job action + UI
   - Files: `routes/web.php`, `Employer/JobController.php`, employer job views
   - Depends: P1-T05
   - AC: Owner closes job; leaves public board
   - Difficulty: M
 
-- [ ] **P2-T03** — Employer reopen-job action + UI
+- [x] **P2-T03** — Employer reopen-job action + UI
   - Files: same as P2-T02
   - Depends: P2-T01, P2-T02
   - AC: Reopen respects moderation decision
   - Difficulty: S
 
-- [ ] **P2-T04** — Admin job moderation queue (list / approve / reject)
+- [x] **P2-T04** — Admin job moderation queue (list / approve / reject)
   - Files: Admin moderation controller + `backend/admin/jobs/moderation/*`, routes, sidebar
   - Depends: P2-T01
   - AC: Admin moderates pending; employer cannot access
   - Difficulty: L
 
-- [ ] **P2-T05** — Align `JobController@store` status + flash with P2-T01
+- [x] **P2-T05** — Align `JobController@store` status + flash with P2-T01
   - Files: `Employer/JobController.php`
   - Depends: P2-T01
   - AC: Create status matches decision
   - Difficulty: S
 
-- [ ] **P2-T06** — Restrict public `jobs.show` to active (owner/admin preview OK)
+- [x] **P2-T06** — Restrict public `jobs.show` to active (owner/admin preview OK)
   - Files: `Frontend/JobController.php`
   - Depends: P1-T05
   - AC: Non-active slugs 404 for public
   - Difficulty: M
 
-- [ ] **P2-T07** — Harden apply (active + deadline + resume required)
+- [x] **P2-T07** — Harden apply (active + deadline + resume required)
   - Files: `Applicant/JobApplicationController.php`, job show view
   - Depends: P2-T06
   - AC: Clear errors when blocked
   - Difficulty: M
 
-- [ ] **P2-T08** — Cover letter on apply
+- [x] **P2-T08** — Cover letter on apply
   - Files: Form Request, `JobApplicationController`, job show view
   - Depends: P2-T07
   - AC: Optional cover letter stored + validated
   - Difficulty: M
 
-- [ ] **P2-T09** — Phase 2 Pest tests
+- [x] **P2-T09** — Phase 2 Pest tests
   - Files: `tests/Feature/*`
   - Depends: P2-T02–P2-T08
   - AC: Suite green
@@ -286,3 +289,11 @@ None.
 - [x] **P1-T09** — Throttle login/register POSTs (2026-07-24)
 - [x] **P1-T10** — Normalize password hashing via model cast (2026-07-24)
 - [x] **P1-T11** — Phase 1 Pest feature tests (2026-07-24)
+- [x] **P2-T02** — Employer close-job action + UI (2026-07-24)
+- [x] **P2-T03** — Employer reopen-job action + UI (2026-07-24)
+- [x] **P2-T05** — New jobs start as pending (2026-07-24)
+- [x] **P2-T06** — Public job show restricted to active (2026-07-24)
+- [x] **P2-T04** — Admin job moderation queue (2026-07-24)
+- [x] **P2-T07** — Harden apply rules (2026-07-24)
+- [x] **P2-T08** — Optional cover letter on apply (2026-07-24)
+- [x] **P2-T09** — Phase 2 Pest feature tests (2026-07-24)

@@ -79,12 +79,38 @@
 
                             @if ($profile->resume_path)
                                 <a href="{{ asset('storage/' . $profile->resume_path) }}" target="_blank"
-                                    class="btn-primary w-full">
-                                    View Resume
+                                    class="btn-secondary w-full">
+                                    View Current Resume
                                 </a>
                             @else
-                                <p class="text-sm text-slate-600">No resume uploaded.</p>
+                                <p class="mb-4 text-sm text-slate-600">No resume uploaded yet.</p>
                             @endif
+
+                            <form method="POST" action="{{ route('applicant.profile.update') }}"
+                                enctype="multipart/form-data" class="mt-4 space-y-3">
+                                @csrf
+                                @method('PUT')
+
+                                <div>
+                                    <label for="resume" class="form-label">
+                                        {{ $profile->resume_path ? 'Replace Resume' : 'Upload Resume' }}
+                                    </label>
+                                    <input id="resume" type="file" name="resume" required
+                                        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                        class="form-input">
+                                    <p class="mt-1 text-xs text-slate-500">
+                                        PDF, DOC, or DOCX. Max 2MB.
+                                    </p>
+
+                                    @error('resume')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <button type="submit" class="btn-primary w-full">
+                                    {{ $profile->resume_path ? 'Update Resume' : 'Upload Resume' }}
+                                </button>
+                            </form>
                         </div>
                     </div>
                 @endif
