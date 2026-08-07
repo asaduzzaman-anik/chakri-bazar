@@ -29,6 +29,11 @@
             class="{{ request()->routeIs('applicant.saved-jobs.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Saved Jobs
         </a>
+
+        <a href="{{ route('password.edit') }}"
+            class="{{ request()->routeIs('password.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
+            Change Password
+        </a>
     </nav>
 
     <form method="POST" action="{{ route('logout') }}" class="absolute bottom-6 left-6 right-6">

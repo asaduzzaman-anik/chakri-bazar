@@ -11,7 +11,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews and commits on `main`
 
 **Branch:** `main`  
-**Next task:** `P3-T02` — Authenticated change-password
+**Next task:** `P3-T03` — Email verification (required before apply / post job)
 
 ---
 
@@ -157,8 +157,8 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Forgot → email → reset → login works
   - Difficulty: M
 
-- [ ] **P3-T02** — Authenticated change-password
-  - Files: profile/settings controllers + requests + views per role or shared
+- [x] **P3-T02** — Authenticated change-password
+  - Files: `Auth/PasswordController`, `ChangePasswordRequest`, `backend/account/password`, portal sidebars
   - Depends: —
   - AC: Current password required; session stays valid
   - Difficulty: M
@@ -303,3 +303,4 @@ None.
 - [x] **P2-T08** — Optional cover letter on apply (2026-07-24)
 - [x] **P2-T09** — Phase 2 Pest feature tests (2026-07-24)
 - [x] **P3-T01** — Password reset flow (2026-08-07)
+- [x] **P3-T02** — Authenticated change-password (2026-08-08)

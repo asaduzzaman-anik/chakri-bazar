@@ -29,6 +29,11 @@
             class="{{ request()->routeIs('admin.reports.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Reports
         </a>
+
+        <a href="{{ route('password.edit') }}"
+            class="{{ request()->routeIs('password.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
+            Change Password
+        </a>
     </nav>
 
     <form method="POST" action="{{ route('logout') }}" class="absolute bottom-6 left-6 right-6">

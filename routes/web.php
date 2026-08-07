@@ -11,6 +11,7 @@ use App\Http\Controllers\Applicant\ProfileController;
 use App\Http\Controllers\Applicant\SavedJobController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Employer\CompanyProfileController;
 use App\Http\Controllers\Employer\DashboardController as EmployerDashboardController;
@@ -60,6 +61,14 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/account/password', [PasswordController::class, 'edit'])
+        ->name('password.edit');
+
+    Route::put('/account/password', [PasswordController::class, 'update'])
+        ->name('password.update');
+});
 
 // Applicant Routes
 Route::middleware(['auth', 'role:applicant'])
