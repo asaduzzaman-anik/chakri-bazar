@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Applicant\ApplyJobRequest;
 use App\Models\JobApplication;
 use App\Models\JobList;
+use App\Notifications\ApplicationSubmitted;
 
 class JobApplicationController extends Controller
 {
@@ -49,13 +50,17 @@ class JobApplicationController extends Controller
             return back()->with('error', 'You have already applied for this job.');
         }
 
-        JobApplication::create([
+        $application = JobApplication::create([
             'user_id' => auth()->id(),
             'job_list_id' => $job->id,
             'resume_path' => $resumePath,
             'cover_letter' => $request->validated('cover_letter'),
             'status' => ApplicationStatus::Applied->value,
         ]);
+
+        $job->loadMissing('company.user');
+
+        $job->company?->user?->notify(new ApplicationSubmitted($application));
 
         return back()->with('success', 'Application submitted successfully.');
     }
