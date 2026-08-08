@@ -147,6 +147,10 @@
                                 <button type="button" class="btn-secondary w-full" disabled>
                                     Application Deadline Passed
                                 </button>
+                            @elseif (! auth()->user()->hasVerifiedEmail())
+                                <a href="{{ route('verification.notice') }}" class="btn-primary w-full text-center">
+                                    Verify Email to Apply
+                                </a>
                             @elseif (! $hasResume)
                                 <a href="{{ route('applicant.profile.edit') }}" class="btn-primary w-full text-center">
                                     Upload Resume to Apply

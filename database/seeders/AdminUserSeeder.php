@@ -18,6 +18,7 @@ class AdminUserSeeder extends Seeder
                 'name' => 'Super Admin',
                 'password' => 'password123',
                 'role' => Role::Admin->value,
+                'email_verified_at' => now(),
             ]
         );
     }

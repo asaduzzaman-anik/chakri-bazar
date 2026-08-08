@@ -216,6 +216,50 @@ Seed data includes sample categories, companies (e.g. Dhaka / Chattogram / Remot
 
 ---
 
+## Auth & email delivery
+
+ChakriBazar uses session auth with:
+
+- Login / register / logout
+- Password reset (forgot → email link → new password)
+- Authenticated change-password
+- **Required email verification** before applicants can apply or employers can post jobs
+
+### Configure real email (required for verification & password reset)
+
+By default local apps often use `MAIL_MAILER=log`, which only writes messages to `storage/logs/laravel.log`. For real inbox delivery, set SMTP in `.env`:
+
+```env
+MAIL_MAILER=smtp
+MAIL_SCHEME=tls
+MAIL_HOST=smtp-relay.brevo.com
+MAIL_PORT=587
+MAIL_USERNAME=your-smtp-login
+MAIL_PASSWORD=your-smtp-key
+MAIL_FROM_ADDRESS="noreply@yourdomain.com"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+
+Common providers:
+
+| Provider | Host | Notes |
+|----------|------|--------|
+| **Brevo** (free tier) | `smtp-relay.brevo.com` | SMTP key from Brevo → SMTP & API |
+| **Gmail** | `smtp.gmail.com` | Use a [Google App Password](https://myaccount.google.com/apppasswords); port `587` |
+| **Resend** | set `MAIL_MAILER=resend` + `RESEND_API_KEY` | Requires `composer require resend/resend-php` |
+
+Then clear config cache if needed:
+
+```bash
+php artisan config:clear
+```
+
+Register a user with a real address you control — the verification email should arrive in that inbox. Links use `APP_URL` (e.g. `http://chakri_bazar.test`), so that host must resolve on the machine where you open the link.
+
+Automated tests use `MAIL_MAILER=array` (see `phpunit.xml`) and never hit a real SMTP server.
+
+---
+
 ## Project structure
 
 ```text

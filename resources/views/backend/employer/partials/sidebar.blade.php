@@ -34,6 +34,13 @@
             class="{{ request()->routeIs('password.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
             Change Password
         </a>
+
+        @unless (auth()->user()->hasVerifiedEmail())
+            <a href="{{ route('verification.notice') }}"
+                class="{{ request()->routeIs('verification.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
+                Verify Email
+            </a>
+        @endunless
     </nav>
 
     <form method="POST" action="{{ route('logout') }}" class="absolute bottom-6 left-6 right-6">

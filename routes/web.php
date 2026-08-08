@@ -10,6 +10,7 @@ use App\Http\Controllers\Applicant\JobApplicationController;
 use App\Http\Controllers\Applicant\ProfileController;
 use App\Http\Controllers\Applicant\SavedJobController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -68,6 +69,17 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/account/password', [PasswordController::class, 'update'])
         ->name('password.update');
+
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])
+        ->name('verification.notice');
+
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
 });
 
 // Applicant Routes
@@ -88,6 +100,7 @@ Route::middleware(['auth', 'role:applicant'])
             ->name('profile.update');
 
         Route::post('/jobs/{job:slug}/apply', [JobApplicationController::class, 'store'])
+            ->middleware('verified')
             ->name('jobs.apply');
 
         Route::get('/applications', [JobApplicationController::class, 'index'])
@@ -118,9 +131,11 @@ Route::middleware(['auth', 'role:employer'])
             ->name('jobs.index');
 
         Route::get('/jobs/create', [EmployerJobController::class, 'create'])
+            ->middleware('verified')
             ->name('jobs.create');
 
         Route::post('/jobs', [EmployerJobController::class, 'store'])
+            ->middleware('verified')
             ->name('jobs.store');
         Route::get('/jobs/{job}/edit', [EmployerJobController::class, 'edit'])
             ->name('jobs.edit');

@@ -11,7 +11,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews and commits on `main`
 
 **Branch:** `main`  
-**Next task:** `P3-T03` — Email verification (required before apply / post job)
+**Next task:** `P3-T04` — Phase 3 tests + README auth docs
 
 ---
 
@@ -163,7 +163,8 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Current password required; session stays valid
   - Difficulty: M
 
-- [ ] **P3-T03** — Email verification (**required** before apply / post job)
+- [x] **P3-T03** — Email verification (**required** before apply / post job)
+  - Files: `User` (`MustVerifyEmail`), verification routes/UI, `verified` on apply + job create/store
   - Depends: mail setup (with P3-T01)
   - AC: Unverified users blocked from apply and job post
   - Difficulty: M
@@ -304,3 +305,4 @@ None.
 - [x] **P2-T09** — Phase 2 Pest feature tests (2026-07-24)
 - [x] **P3-T01** — Password reset flow (2026-08-07)
 - [x] **P3-T02** — Authenticated change-password (2026-08-08)
+- [x] **P3-T03** — Email verification before apply/post (2026-08-08)
