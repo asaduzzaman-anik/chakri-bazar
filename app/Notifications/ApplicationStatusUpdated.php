@@ -3,11 +3,15 @@
 namespace App\Notifications;
 
 use App\Models\JobApplication;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class ApplicationStatusUpdated extends Notification
+class ApplicationStatusUpdated extends Notification implements ShouldQueue
 {
+    use Queueable;
+
     public function __construct(
         public JobApplication $application,
         public string $previousStatus,

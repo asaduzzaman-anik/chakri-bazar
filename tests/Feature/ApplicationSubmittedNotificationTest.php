@@ -2,18 +2,38 @@
 
 use App\Enums\JobStatus;
 use App\Enums\Role;
+use App\Events\JobApplicationSubmitted;
 use App\Models\ApplicantProfile;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\JobList;
 use App\Models\User;
 use App\Notifications\ApplicationSubmitted;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 
 uses(RefreshDatabase::class);
 
 it('notifies the employer when an applicant applies', function () {
+    Notification::fake();
+    Event::fake([JobApplicationSubmitted::class]);
+
+    [$employer, $applicant, $job] = createEmployerApplicantAndActiveJob();
+
+    $this->actingAs($applicant)
+        ->post(route('applicant.jobs.apply', $job))
+        ->assertRedirect()
+        ->assertSessionHas('success');
+
+    Event::assertDispatched(JobApplicationSubmitted::class, function (JobApplicationSubmitted $event) use ($applicant, $job) {
+        return $event->application->user_id === $applicant->id
+            && $event->application->job_list_id === $job->id;
+    });
+});
+
+it('sends the employer notification from the queued listener path', function () {
     Notification::fake();
 
     [$employer, $applicant, $job] = createEmployerApplicantAndActiveJob();
@@ -24,7 +44,8 @@ it('notifies the employer when an applicant applies', function () {
         ->assertSessionHas('success');
 
     Notification::assertSentTo($employer, ApplicationSubmitted::class, function (ApplicationSubmitted $notification) use ($applicant, $job, $employer) {
-        expect($notification->application->user_id)->toBe($applicant->id)
+        expect($notification)->toBeInstanceOf(ShouldQueue::class)
+            ->and($notification->application->user_id)->toBe($applicant->id)
             ->and($notification->application->job_list_id)->toBe($job->id);
 
         $mail = $notification->toMail($employer);

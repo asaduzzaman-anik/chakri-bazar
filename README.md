@@ -271,6 +271,22 @@ php artisan config:clear
 
 Register a user with a real address you control — the verification email should arrive in that inbox. Links use `APP_URL` (e.g. `http://chakri_bazar.test`), so that host must resolve on the machine where you open the link.
 
+### Queue worker (application emails)
+
+Application notifications (`ApplicationSubmitted`, `ApplicationStatusUpdated`) are queued. With `QUEUE_CONNECTION=database` in `.env`, run a worker so mail actually leaves the queue:
+
+```bash
+php artisan queue:work
+```
+
+Or use the project dev script (includes `queue:listen`):
+
+```bash
+composer dev
+```
+
+Tests use `QUEUE_CONNECTION=sync` and `MAIL_MAILER=array` (see `phpunit.xml`).
+
 ### Auth feature tests
 
 ```bash

@@ -3,13 +3,16 @@
 use App\Enums\ApplicationStatus;
 use App\Enums\JobStatus;
 use App\Enums\Role;
+use App\Events\JobApplicationStatusChanged;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\JobApplication;
 use App\Models\JobList;
 use App\Models\User;
 use App\Notifications\ApplicationStatusUpdated;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 
 uses(RefreshDatabase::class);
@@ -31,7 +34,8 @@ it('notifies the applicant when application status changes', function () {
         $applicant,
         ApplicationStatusUpdated::class,
         function (ApplicationStatusUpdated $notification) use ($applicant, $application) {
-            expect($notification->previousStatus)->toBe(ApplicationStatus::Applied->value)
+            expect($notification)->toBeInstanceOf(ShouldQueue::class)
+                ->and($notification->previousStatus)->toBe(ApplicationStatus::Applied->value)
                 ->and($notification->application->fresh()->status)->toBe(ApplicationStatus::Shortlisted->value);
 
             $mail = $notification->toMail($applicant);
@@ -42,6 +46,23 @@ it('notifies the applicant when application status changes', function () {
             return $notification->application->is($application);
         }
     );
+});
+
+it('dispatches a status-changed event when status updates', function () {
+    Event::fake([JobApplicationStatusChanged::class]);
+
+    [$employer, , $application] = createEmployerApplication();
+
+    $this->actingAs($employer)
+        ->patch(route('employer.applications.status', $application), [
+            'status' => ApplicationStatus::Hired->value,
+        ])
+        ->assertRedirect();
+
+    Event::assertDispatched(JobApplicationStatusChanged::class, function (JobApplicationStatusChanged $event) use ($application) {
+        return $event->application->is($application)
+            && $event->previousStatus === ApplicationStatus::Applied->value;
+    });
 });
 
 it('does not notify the applicant when status is unchanged', function () {

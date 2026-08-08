@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Employer;
 
 use App\Enums\JobStatus;
+use App\Events\JobApplicationStatusChanged;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Employer\JobStoreRequest;
 use App\Http\Requests\Employer\UpdateApplicationStatusRequest;
@@ -10,7 +11,6 @@ use App\Models\Category;
 use App\Models\Company;
 use App\Models\JobApplication;
 use App\Models\JobList;
-use App\Notifications\ApplicationStatusUpdated;
 use Illuminate\Support\Str;
 
 class JobController extends Controller
@@ -200,16 +200,12 @@ class JobController extends Controller
         $application->update($validated);
 
         if ($previousStatus !== $application->status) {
-            $application->loadMissing('user');
-
-            $application->user?->notify(
-                new ApplicationStatusUpdated($application, $previousStatus)
-            );
+            JobApplicationStatusChanged::dispatch($application, $previousStatus);
         }
 
         return back()->with(
             'success',
-            'Application status updated.'
+            'Application status updated. The applicant will be notified.'
         );
     }
 }

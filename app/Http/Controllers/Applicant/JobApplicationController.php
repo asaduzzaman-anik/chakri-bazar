@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Applicant;
 
 use App\Enums\ApplicationStatus;
 use App\Enums\JobStatus;
+use App\Events\JobApplicationSubmitted;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Applicant\ApplyJobRequest;
 use App\Models\JobApplication;
 use App\Models\JobList;
-use App\Notifications\ApplicationSubmitted;
 
 class JobApplicationController extends Controller
 {
@@ -58,10 +58,11 @@ class JobApplicationController extends Controller
             'status' => ApplicationStatus::Applied->value,
         ]);
 
-        $job->loadMissing('company.user');
+        JobApplicationSubmitted::dispatch($application);
 
-        $job->company?->user?->notify(new ApplicationSubmitted($application));
-
-        return back()->with('success', 'Application submitted successfully.');
+        return back()->with(
+            'success',
+            'Application submitted successfully. The employer will be notified.'
+        );
     }
 }
