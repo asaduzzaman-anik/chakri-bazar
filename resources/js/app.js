@@ -6,6 +6,7 @@ import './flash-toast';
 import './save-job';
 import './form-select';
 import './change-password';
+import './sidebar';
 
 import tinymce from 'tinymce/tinymce';
 

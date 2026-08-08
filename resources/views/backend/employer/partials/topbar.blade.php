@@ -7,16 +7,20 @@
 @endphp
 
 <header class="border-b border-slate-200 bg-white">
-    <div class="flex h-[76px] items-center justify-between px-6 sm:px-8 lg:px-10">
-        <div>
-            <p class="text-xs font-medium text-slate-500">Employer Panel</p>
-            <p class="mt-0.5 text-[15px] font-semibold text-slate-900">
-                {{ auth()->user()->name }}
-            </p>
+    <div class="flex h-[76px] items-center justify-between gap-3 px-6 sm:px-8 lg:px-10">
+        <div class="flex min-w-0 items-center gap-3">
+            @include('backend.partials.mobile-nav-toggle')
+
+            <div class="min-w-0">
+                <p class="text-xs font-medium text-slate-500">Employer Panel</p>
+                <p class="mt-0.5 truncate text-[15px] font-semibold text-slate-900">
+                    {{ auth()->user()->name }}
+                </p>
+            </div>
         </div>
 
-        <div class="flex items-center gap-3">
-            <a href="{{ route('employer.jobs.create') }}" class="btn-primary">
+        <div class="flex shrink-0 items-center gap-3">
+            <a href="{{ route('employer.jobs.create') }}" class="btn-primary hidden sm:inline-flex">
                 Post New Job
             </a>
             <div

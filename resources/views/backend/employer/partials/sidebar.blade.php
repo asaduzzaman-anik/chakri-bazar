@@ -1,11 +1,22 @@
-<aside class="fixed inset-y-0 left-0 hidden w-72 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-    <div class="px-7 py-7">
+<div data-sidebar-backdrop class="sidebar-backdrop" aria-hidden="true"></div>
+
+<aside id="backend-sidebar" data-sidebar class="sidebar-panel">
+    <div class="flex items-center justify-between px-7 py-7">
         <a href="{{ route('home') }}" class="text-[22px] font-bold tracking-tight text-blue-600">
             ChakriBazar
         </a>
+
+        <button type="button" data-sidebar-toggle
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 lg:hidden"
+            aria-controls="backend-sidebar" aria-expanded="false" aria-label="Close menu">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+        </button>
     </div>
 
-    <nav class="flex-1 px-4">
+    <nav class="flex-1 overflow-y-auto px-4">
         <a href="{{ route('employer.dashboard') }}"
             class="{{ request()->routeIs('employer.dashboard') ? 'dashboard-link-active' : 'dashboard-link' }}">
             <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
