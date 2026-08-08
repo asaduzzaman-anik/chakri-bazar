@@ -11,7 +11,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews and commits on `main`
 
 **Branch:** `main`  
-**Next task:** `P4-T04` — Pest notification fakes
+**Next task:** `P5-T01` — Factories for Company, Category, JobList, JobApplication, ApplicantProfile, SavedJob
 
 ---
 
@@ -194,7 +194,9 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Controllers dispatch events; mail notifications implement `ShouldQueue`
   - Difficulty: M
 
-- [ ] **P4-T04** — Pest notification fakes
+- [x] **P4-T04** — Pest notification fakes
+  - Files: `ApplicationSubmittedNotificationTest`, `ApplicationStatusUpdatedNotificationTest`, README
+  - AC: `Notification::fake()` / `Event::fake()` cover apply + status flows
   - Difficulty: S
 
 ---
@@ -317,3 +319,4 @@ None.
 - [x] **P4-T01** — Notify employer on new application (2026-08-09)
 - [x] **P4-T02** — Notify applicant on status change (2026-08-09)
 - [x] **P4-T03** — Queue notifications + Events/Listeners (2026-08-09)
+- [x] **P4-T04** — Pest notification fakes (2026-08-09)

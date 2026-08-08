@@ -17,6 +17,42 @@ use Illuminate\Support\Facades\Notification;
 
 uses(RefreshDatabase::class);
 
+it('notifies the applicant for each hiring status update', function (string $status) {
+    Notification::fake();
+
+    [$employer, $applicant, $application] = createEmployerApplication();
+
+    $this->actingAs($employer)
+        ->patch(route('employer.applications.status', $application), [
+            'status' => $status,
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('success');
+
+    Notification::assertSentTo(
+        $applicant,
+        ApplicationStatusUpdated::class,
+        function (ApplicationStatusUpdated $notification) use ($applicant, $status) {
+            expect($notification->previousStatus)->toBe(ApplicationStatus::Applied->value)
+                ->and($notification->application->status)->toBe($status)
+                ->and($notification->toArray($applicant)['status'])->toBe($status);
+
+            $mail = $notification->toMail($applicant);
+
+            expect($mail->subject)->toContain('Backend Engineer')
+                ->and(implode(' ', $mail->introLines))->toContain(ucfirst($status));
+
+            return true;
+        }
+    );
+
+    Notification::assertCount(1);
+})->with([
+    'shortlisted' => ApplicationStatus::Shortlisted->value,
+    'rejected' => ApplicationStatus::Rejected->value,
+    'hired' => ApplicationStatus::Hired->value,
+]);
+
 it('notifies the applicant when application status changes', function () {
     Notification::fake();
 

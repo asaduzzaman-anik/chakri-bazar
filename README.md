@@ -38,6 +38,7 @@ Most portfolio apps stop at CRUD. ChakriBazar goes further:
 - Apply in one step using the saved resume (duplicate applications blocked)
 - Track application history and save jobs for later
 - Reset or change password; verify email before applying
+- Email alert when application status changes
 
 ### For employers
 - Create and manage a company profile with logo branding
@@ -45,6 +46,7 @@ Most portfolio apps stop at CRUD. ChakriBazar goes further:
 - Review applicants and update hiring status in a clear pipeline
 - Dashboard overview of listings, active jobs, and applicant volume
 - Reset or change password; verify email before posting jobs
+- Email alert when someone applies to a listing
 
 ### For administrators
 - Platform-wide stats: users, companies, jobs, and applications
@@ -287,6 +289,14 @@ composer dev
 
 Tests use `QUEUE_CONNECTION=sync` and `MAIL_MAILER=array` (see `phpunit.xml`).
 
+### Notification feature tests
+
+```bash
+php artisan test --compact tests/Feature/ApplicationSubmittedNotificationTest.php tests/Feature/ApplicationStatusUpdatedNotificationTest.php
+```
+
+These suites use `Notification::fake()` / `Event::fake()` to assert employer apply alerts and applicant status updates without hitting SMTP or the database queue.
+
 ### Auth feature tests
 
 ```bash
@@ -327,7 +337,7 @@ database/
 
 Ideas for the next iteration:
 
-- [ ] Email notifications on new applications and status changes
+- [x] Email notifications on new applications and status changes
 - [ ] Dynamic featured jobs on the homepage (fully DB-driven)
 - [ ] Deeper feature-test coverage for auth, jobs, and hiring flows
 - [ ] Application messaging between employers and candidates

@@ -46,7 +46,8 @@ it('sends the employer notification from the queued listener path', function () 
     Notification::assertSentTo($employer, ApplicationSubmitted::class, function (ApplicationSubmitted $notification) use ($applicant, $job, $employer) {
         expect($notification)->toBeInstanceOf(ShouldQueue::class)
             ->and($notification->application->user_id)->toBe($applicant->id)
-            ->and($notification->application->job_list_id)->toBe($job->id);
+            ->and($notification->application->job_list_id)->toBe($job->id)
+            ->and($notification->toArray($employer)['applicant_id'])->toBe($applicant->id);
 
         $mail = $notification->toMail($employer);
 
@@ -55,6 +56,8 @@ it('sends the employer notification from the queued listener path', function () 
 
         return true;
     });
+
+    Notification::assertCount(1);
 });
 
 it('does not notify the employer when apply is blocked', function () {
@@ -67,6 +70,7 @@ it('does not notify the employer when apply is blocked', function () {
         ->assertRedirect(route('applicant.profile.edit'));
 
     Notification::assertNotSentTo($employer, ApplicationSubmitted::class);
+    Notification::assertNothingSent();
 });
 
 /**
