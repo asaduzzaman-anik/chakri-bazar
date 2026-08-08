@@ -23,7 +23,7 @@ Most portfolio apps stop at CRUD. ChakriBazar goes further:
 |------------|----------------------|
 | **Three distinct portals** | Applicants, employers, and admins — each with role-gated routes and tailored dashboards |
 | **Hiring pipeline** | Employers move candidates through Applied → Shortlisted → Rejected → Hired |
-| **Production-minded auth** | Custom session auth + middleware roles (not a generic starter kit alone) |
+| **Production-minded auth** | Session auth, roles, password reset, change-password, required email verification |
 | **Real uploads** | Resume files and company logos with storage linking |
 | **Search & discovery** | Filterable public job board with SEO-friendly slugs |
 | **Modern frontend craft** | Blade + Tailwind v4 + Vite 8 + TinyMCE for rich job posts |
@@ -37,23 +37,27 @@ Most portfolio apps stop at CRUD. ChakriBazar goes further:
 - Build a profile with skills, education, experience, and resume upload
 - Apply in one step using the saved resume (duplicate applications blocked)
 - Track application history and save jobs for later
+- Reset or change password; verify email before applying
 
 ### For employers
 - Create and manage a company profile with logo branding
-- Post, edit, and close job listings with rich-text descriptions
+- Post, edit, and close job listings with rich-text descriptions (new posts start as `pending` for admin approval)
 - Review applicants and update hiring status in a clear pipeline
 - Dashboard overview of listings, active jobs, and applicant volume
+- Reset or change password; verify email before posting jobs
 
 ### For administrators
 - Platform-wide stats: users, companies, jobs, and applications
 - User management with role filtering and role updates
 - Dynamic job category CRUD
+- Job moderation queue (approve / reject pending listings)
 - Reports: jobs by status, users by role, top companies and jobs
 
 ### Public experience
 - Marketing landing page tailored for Bangladesh careers
 - Job listing and detail pages with slug-based URLs
 - Role-aware registration (applicant or employer)
+- Forgot-password recovery via email
 
 ---
 
@@ -218,12 +222,23 @@ Seed data includes sample categories, companies (e.g. Dhaka / Chattogram / Remot
 
 ## Auth & email delivery
 
-ChakriBazar uses session auth with:
+ChakriBazar uses custom session auth (not a Breeze/Jetstream starter alone) with role middleware and policies.
 
-- Login / register / logout
-- Password reset (forgot → email link → new password)
-- Authenticated change-password
-- **Required email verification** before applicants can apply or employers can post jobs
+### Account flows
+
+| Flow | Who | How |
+|------|-----|-----|
+| Register / login / logout | Guest / any role | `/register`, `/login`, `POST /logout` |
+| Forgot password | Guest | `/forgot-password` → email link → `/reset-password/{token}` |
+| Change password | Authenticated | `/account/password` (sidebar in every portal) |
+| Verify email | Authenticated | Link in email, or `/email/verify` + resend |
+
+**Email verification is required** before:
+
+- Applicants can apply (`POST /applicant/jobs/{job}/apply`)
+- Employers can open or submit the post-job form (`/employer/jobs/create`, `POST /employer/jobs`)
+
+Unverified users are redirected to the verification notice page. Dashboards and browsing still work without verification.
 
 ### Configure real email (required for verification & password reset)
 
@@ -256,6 +271,12 @@ php artisan config:clear
 
 Register a user with a real address you control — the verification email should arrive in that inbox. Links use `APP_URL` (e.g. `http://chakri_bazar.test`), so that host must resolve on the machine where you open the link.
 
+### Auth feature tests
+
+```bash
+php artisan test --compact tests/Feature/PasswordResetTest.php tests/Feature/ChangePasswordTest.php tests/Feature/EmailVerificationTest.php
+```
+
 Automated tests use `MAIL_MAILER=array` (see `phpunit.xml`) and never hit a real SMTP server.
 
 ---
@@ -270,7 +291,7 @@ app/
 │   │   ├── Applicant/      # Profile, applications, saved jobs
 │   │   ├── Employer/       # Company profile, job CRUD, pipeline
 │   │   ├── Frontend/       # Public home & job board
-│   │   └── Auth/           # Login, register, logout
+│   │   └── Auth/           # Login, register, password reset/change, email verify
 │   ├── Middleware/         # RoleMiddleware
 │   └── Requests/           # Form validation
 ├── Models/                 # Domain Eloquent models

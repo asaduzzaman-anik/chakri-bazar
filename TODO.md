@@ -11,7 +11,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews and commits on `main`
 
 **Branch:** `main`  
-**Next task:** `P3-T04` — Phase 3 tests + README auth docs
+**Next task:** `P4-T01` — Notify employer on new application
 
 ---
 
@@ -169,7 +169,8 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Unverified users blocked from apply and job post
   - Difficulty: M
 
-- [ ] **P3-T04** — Phase 3 tests + README auth docs
+- [x] **P3-T04** — Phase 3 tests + README auth docs
+  - Files: `PasswordResetTest`, `ChangePasswordTest`, `EmailVerificationTest`, `README.md`
   - Difficulty: M
 
 ---
@@ -306,3 +307,4 @@ None.
 - [x] **P3-T01** — Password reset flow (2026-08-07)
 - [x] **P3-T02** — Authenticated change-password (2026-08-08)
 - [x] **P3-T03** — Email verification before apply/post (2026-08-08)
+- [x] **P3-T04** — Phase 3 tests + README auth docs (2026-08-08)

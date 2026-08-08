@@ -89,6 +89,38 @@ it('resets the password with a valid token and allows login', function () {
     $this->assertAuthenticatedAs($user);
 });
 
+it('requires password confirmation when resetting', function () {
+    Notification::fake();
+
+    $user = User::factory()->create([
+        'role' => Role::Applicant->value,
+        'password' => 'old-password',
+    ]);
+
+    $this->post(route('password.email'), [
+        'email' => $user->email,
+    ]);
+
+    $token = null;
+
+    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use (&$token) {
+        $token = $notification->token;
+
+        return true;
+    });
+
+    $this->post(route('password.store'), [
+        'token' => $token,
+        'email' => $user->email,
+        'password' => 'new-password',
+        'password_confirmation' => 'different-password',
+    ])
+        ->assertRedirect()
+        ->assertSessionHasErrors('password');
+
+    expect(Hash::check('old-password', $user->fresh()->password))->toBeTrue();
+});
+
 it('rejects an invalid reset token', function () {
     $user = User::factory()->create([
         'role' => Role::Applicant->value,

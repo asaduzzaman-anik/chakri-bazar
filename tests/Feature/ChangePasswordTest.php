@@ -55,6 +55,25 @@ it('requires the current password', function () {
     expect(Hash::check('old-password', $user->fresh()->password))->toBeTrue();
 });
 
+it('requires password confirmation when changing password', function () {
+    $user = User::factory()->create([
+        'role' => Role::Applicant->value,
+        'password' => 'old-password',
+    ]);
+
+    $this->actingAs($user)
+        ->from(route('password.edit'))
+        ->put(route('password.update'), [
+            'current_password' => 'old-password',
+            'password' => 'new-password',
+            'password_confirmation' => 'different-password',
+        ])
+        ->assertRedirect(route('password.edit'))
+        ->assertSessionHasErrors('password');
+
+    expect(Hash::check('old-password', $user->fresh()->password))->toBeTrue();
+});
+
 it('requires guests to log in before changing password', function () {
     $this->get(route('password.edit'))->assertRedirect(route('login'));
     $this->put(route('password.update'))->assertRedirect(route('login'));

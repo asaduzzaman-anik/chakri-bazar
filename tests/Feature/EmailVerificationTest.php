@@ -140,6 +140,62 @@ it('allows verified applicants to apply', function () {
     expect(JobApplication::query()->where('user_id', $applicant->id)->exists())->toBeTrue();
 });
 
+it('rejects an invalid verification hash', function () {
+    $user = User::factory()->unverified()->create([
+        'role' => Role::Applicant->value,
+    ]);
+
+    $verificationUrl = URL::temporarySignedRoute(
+        'verification.verify',
+        now()->addMinutes(60),
+        [
+            'id' => $user->id,
+            'hash' => sha1('wrong-email@example.com'),
+        ]
+    );
+
+    $this->actingAs($user)
+        ->get($verificationUrl)
+        ->assertForbidden();
+
+    expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
+});
+
+it('allows verified employers to post jobs', function () {
+    $employer = User::factory()->create([
+        'role' => Role::Employer->value,
+    ]);
+
+    Company::create([
+        'user_id' => $employer->id,
+        'name' => 'TechSoft BD',
+        'slug' => 'techsoft-bd-verified',
+    ]);
+
+    $category = Category::create([
+        'name' => 'Software',
+        'slug' => 'software-verified',
+    ]);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.create'))
+        ->assertSuccessful();
+
+    $this->actingAs($employer)
+        ->post(route('employer.jobs.store'), [
+            'category_id' => $category->id,
+            'title' => 'Senior Laravel Developer',
+            'description' => 'Build APIs',
+            'location' => 'Dhaka',
+            'job_type' => 'full-time',
+        ])
+        ->assertRedirect(route('employer.jobs.index'))
+        ->assertSessionHas('success');
+
+    expect(JobList::query()->where('title', 'Senior Laravel Developer')->value('status'))
+        ->toBe(JobStatus::Pending->value);
+});
+
 it('resends the verification email', function () {
     Notification::fake();
 
