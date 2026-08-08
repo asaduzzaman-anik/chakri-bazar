@@ -16,7 +16,7 @@ it('allows an authenticated user to change their password and stay logged in', f
     $this->actingAs($user)
         ->get(route('password.edit'))
         ->assertSuccessful()
-        ->assertSee('Change Password');
+        ->assertSee('Change your password');
 
     $this->actingAs($user)
         ->put(route('password.update'), [

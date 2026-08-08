@@ -126,11 +126,20 @@
     }
 
     .dashboard-link {
-        @apply flex rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-blue-600;
+        @apply mb-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50;
     }
 
     .dashboard-link-active {
-        @apply flex rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700;
+        @apply mb-1 flex items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700;
+    }
+
+    .dashboard-link svg,
+    .dashboard-link-active svg {
+        @apply h-5 w-5 shrink-0;
+    }
+
+    .sidebar-logout {
+        @apply flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50;
     }
 
     .rich-text-editor {
