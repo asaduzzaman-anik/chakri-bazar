@@ -19,7 +19,7 @@ class ApplicationSubmitted extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['mail', 'database'];
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -43,7 +43,16 @@ class ApplicationSubmitted extends Notification implements ShouldQueue
      */
     public function toArray(object $notifiable): array
     {
+        $this->application->loadMissing(['user', 'jobList']);
+
+        $applicantName = $this->application->user?->name ?? 'An applicant';
+        $jobTitle = $this->application->jobList?->title ?? 'your job listing';
+
         return [
+            'type' => 'application_submitted',
+            'title' => 'New application received',
+            'body' => "{$applicantName} applied for {$jobTitle}.",
+            'url' => route('employer.applicants.index'),
             'application_id' => $this->application->id,
             'job_list_id' => $this->application->job_list_id,
             'applicant_id' => $this->application->user_id,

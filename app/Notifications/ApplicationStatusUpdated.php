@@ -22,7 +22,7 @@ class ApplicationStatusUpdated extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['mail', 'database'];
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -46,7 +46,16 @@ class ApplicationStatusUpdated extends Notification implements ShouldQueue
      */
     public function toArray(object $notifiable): array
     {
+        $this->application->loadMissing('jobList');
+
+        $jobTitle = $this->application->jobList?->title ?? 'a job';
+        $statusLabel = ucfirst($this->application->status);
+
         return [
+            'type' => 'application_status_updated',
+            'title' => 'Application status updated',
+            'body' => "Your application for {$jobTitle} is now {$statusLabel}.",
+            'url' => route('applicant.applications.index'),
             'application_id' => $this->application->id,
             'job_list_id' => $this->application->job_list_id,
             'previous_status' => $this->previousStatus,

@@ -7,6 +7,7 @@ import './save-job';
 import './form-select';
 import './change-password';
 import './sidebar';
+import './notification-drawer';
 
 import tinymce from 'tinymce/tinymce';
 

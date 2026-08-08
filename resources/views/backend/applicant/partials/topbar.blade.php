@@ -21,8 +21,11 @@
             </div>
         </div>
 
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
-            {{ $initials }}
+        <div class="flex shrink-0 items-center gap-3">
+            @include('backend.partials.notification-bell')
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
+                {{ $initials }}
+            </div>
         </div>
     </div>
 </header>

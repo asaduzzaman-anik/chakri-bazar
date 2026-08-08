@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\JobStatus;
+use App\Events\JobListRejected;
 use App\Http\Controllers\Controller;
 use App\Models\JobList;
 
@@ -48,6 +49,8 @@ class JobModerationController extends Controller
         $job->update([
             'status' => JobStatus::Rejected->value,
         ]);
+
+        JobListRejected::dispatch($job);
 
         return back()->with('success', 'Job rejected.');
     }

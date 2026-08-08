@@ -23,6 +23,7 @@
             <a href="{{ route('employer.jobs.create') }}" class="btn-primary hidden sm:inline-flex">
                 Post New Job
             </a>
+            @include('backend.partials.notification-bell')
             <div
                 class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
                 {{ $initials }}

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Employer;
 
 use App\Enums\JobStatus;
 use App\Events\JobApplicationStatusChanged;
+use App\Events\JobListSubmitted;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Employer\JobStoreRequest;
 use App\Http\Requests\Employer\UpdateApplicationStatusRequest;
@@ -66,7 +67,7 @@ class JobController extends Controller
 
         $this->authorize('create', JobList::class);
 
-        JobList::create([
+        $job = JobList::create([
             'company_id' => $company->id,
             'category_id' => $request->category_id,
             'title' => $request->title,
@@ -81,6 +82,8 @@ class JobController extends Controller
             'deadline' => $request->deadline,
             'status' => JobStatus::Pending->value,
         ]);
+
+        JobListSubmitted::dispatch($job);
 
         return redirect()
             ->route('employer.jobs.index')
