@@ -11,7 +11,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews and commits on `main`
 
 **Branch:** `main`  
-**Next task:** `P4-T02` — Notify applicant on status change
+**Next task:** `P4-T03` — Queue notifications + Events/Listeners
 
 ---
 
@@ -184,7 +184,9 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
   - AC: Employer receives mail when someone applies
   - Difficulty: M
 
-- [ ] **P4-T02** — Notify applicant on status change
+- [x] **P4-T02** — Notify applicant on status change
+  - Files: `ApplicationStatusUpdated` notification, `Employer/JobController`
+  - AC: Applicant receives mail when status changes
   - Difficulty: M
 
 - [ ] **P4-T03** — Queue notifications + Events/Listeners
@@ -311,3 +313,4 @@ None.
 - [x] **P3-T03** — Email verification before apply/post (2026-08-08)
 - [x] **P3-T04** — Phase 3 tests + README auth docs (2026-08-08)
 - [x] **P4-T01** — Notify employer on new application (2026-08-09)
+- [x] **P4-T02** — Notify applicant on status change (2026-08-09)

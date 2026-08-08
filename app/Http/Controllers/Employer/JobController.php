@@ -10,6 +10,7 @@ use App\Models\Category;
 use App\Models\Company;
 use App\Models\JobApplication;
 use App\Models\JobList;
+use App\Notifications\ApplicationStatusUpdated;
 use Illuminate\Support\Str;
 
 class JobController extends Controller
@@ -193,7 +194,18 @@ class JobController extends Controller
         UpdateApplicationStatusRequest $request,
         JobApplication $application
     ) {
-        $application->update($request->validated());
+        $previousStatus = $application->status;
+        $validated = $request->validated();
+
+        $application->update($validated);
+
+        if ($previousStatus !== $application->status) {
+            $application->loadMissing('user');
+
+            $application->user?->notify(
+                new ApplicationStatusUpdated($application, $previousStatus)
+            );
+        }
 
         return back()->with(
             'success',
