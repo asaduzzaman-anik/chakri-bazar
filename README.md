@@ -215,10 +215,13 @@ After seeding:
 | Role | Email | Password |
 |------|-------|----------|
 | Admin | `admin@chakribazar.com` | `password123` |
+| Employer | `employer@chakribazar.com` | `password123` |
+| Applicant | `applicant@chakribazar.com` | `password123` |
 
-Register additional **applicant** or **employer** accounts from `/register`.
+Additional demo employers: `employer2@chakribazar.com`, `employer3@chakribazar.com`.  
+Additional demo applicants: `applicant2@chakribazar.com`, `applicant3@chakribazar.com` (same password).
 
-Seed data includes sample categories, companies (e.g. Dhaka / Chattogram / Remote), and job posts with BDT salary ranges.
+Seed data includes sample categories, one company per employer (Dhaka / Chattogram / Remote), applicant profiles with resumes, and job posts (active + pending for moderation) with BDT salary ranges.
 
 ---
 

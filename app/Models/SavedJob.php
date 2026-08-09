@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\SavedJobFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
 class SavedJob extends Model
 {
+    /** @use HasFactory<SavedJobFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'job_list_id',
         'user_id',

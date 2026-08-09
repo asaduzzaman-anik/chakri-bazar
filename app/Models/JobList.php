@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use Database\Factories\JobListFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class JobList extends Model
 {
+    /** @use HasFactory<JobListFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'company_id',
         'category_id',

@@ -11,7 +11,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews and commits on `main`
 
 **Branch:** `main`  
-**Next task:** `P5-T01` — Factories for Company, Category, JobList, JobApplication, ApplicantProfile, SavedJob
+**Next task:** `P6-T01` — Featured jobs flag + homepage curation
 
 ---
 
@@ -205,20 +205,20 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 
 ## Phase 5 — Tests & seed data
 
-- [ ] **P5-T01** — Factories for Company, Category, JobList, JobApplication, ApplicantProfile, SavedJob
+- [x] **P5-T01** — Factories for Company, Category, JobList, JobApplication, ApplicantProfile, SavedJob
   - Difficulty: M
 
-- [ ] **P5-T02** — Fix seeders (employer-owned companies + demo applicants)
+- [x] **P5-T02** — Fix seeders (employer-owned companies + demo applicants)
   - Difficulty: M
 
-- [ ] **P5-T03** — Broad feature test suite
+- [x] **P5-T03** — Broad feature test suite
   - Depends: P5-T01
   - Difficulty: L
 
-- [ ] **P5-T04** — `Model::preventLazyLoading()` in local/testing
+- [x] **P5-T04** — `Model::preventLazyLoading()` in local/testing
   - Difficulty: S
 
-- [ ] **P5-T05** — Remove Pest stub; fix `composer.json` package identity
+- [x] **P5-T05** — Remove Pest stub; fix `composer.json` package identity
   - Difficulty: S
 
 ---
@@ -320,3 +320,8 @@ None.
 - [x] **P4-T02** — Notify applicant on status change (2026-08-09)
 - [x] **P4-T03** — Queue notifications + Events/Listeners (2026-08-09)
 - [x] **P4-T04** — Pest notification fakes (2026-08-09)
+- [x] **P5-T01** — Domain factories (2026-08-10)
+- [x] **P5-T02** — Fix seeders for employers + applicants (2026-08-10)
+- [x] **P5-T03** — Broad feature test suite (2026-08-10)
+- [x] **P5-T04** — preventLazyLoading in non-production (2026-08-10)
+- [x] **P5-T05** — Remove Pest stub; fix composer.json identity (2026-08-10)
