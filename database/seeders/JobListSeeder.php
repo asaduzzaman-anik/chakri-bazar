@@ -30,6 +30,7 @@ class JobListSeeder extends Seeder
                 'salary_range' => '৳35k - ৳60k',
                 'experience' => '1-3 Years',
                 'status' => JobStatus::Active->value,
+                'is_featured' => true,
             ],
             [
                 'title' => 'Frontend Developer',
@@ -40,6 +41,7 @@ class JobListSeeder extends Seeder
                 'salary_range' => '৳25k - ৳50k',
                 'experience' => 'Entry Level',
                 'status' => JobStatus::Active->value,
+                'is_featured' => true,
             ],
             [
                 'title' => 'Digital Marketing Executive',
@@ -50,6 +52,7 @@ class JobListSeeder extends Seeder
                 'salary_range' => '৳20k - ৳35k',
                 'experience' => '1-3 Years',
                 'status' => JobStatus::Active->value,
+                'is_featured' => false,
             ],
             [
                 'title' => 'Customer Support Associate',
@@ -60,6 +63,7 @@ class JobListSeeder extends Seeder
                 'salary_range' => '৳18k - ৳28k',
                 'experience' => 'Entry Level',
                 'status' => JobStatus::Pending->value,
+                'is_featured' => false,
             ],
             [
                 'title' => 'HR Officer',
@@ -70,6 +74,7 @@ class JobListSeeder extends Seeder
                 'salary_range' => '৳15k - ৳25k',
                 'experience' => '1-3 Years',
                 'status' => JobStatus::Pending->value,
+                'is_featured' => false,
             ],
         ];
 
@@ -92,6 +97,8 @@ class JobListSeeder extends Seeder
                     'experience' => $job['experience'],
                     'deadline' => now()->addDays(30),
                     'status' => $job['status'],
+                    'is_featured' => $job['is_featured'],
+                    'featured_until' => null,
                 ]
             );
         }

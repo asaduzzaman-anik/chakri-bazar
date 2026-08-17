@@ -35,6 +35,8 @@ class JobListFactory extends Factory
             'experience' => fake()->optional()->randomElement(['Entry Level', '1-3 Years', '3-5 Years', '5+ Years']),
             'deadline' => fake()->optional()->dateTimeBetween('+1 week', '+60 days'),
             'status' => JobStatus::Active->value,
+            'is_featured' => false,
+            'featured_until' => null,
         ];
     }
 
@@ -42,6 +44,8 @@ class JobListFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'status' => JobStatus::Pending->value,
+            'is_featured' => false,
+            'featured_until' => null,
         ]);
     }
 
@@ -52,10 +56,21 @@ class JobListFactory extends Factory
         ]);
     }
 
+    public function featured(?\DateTimeInterface $until = null): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => JobStatus::Active->value,
+            'is_featured' => true,
+            'featured_until' => $until,
+        ]);
+    }
+
     public function rejected(): static
     {
         return $this->state(fn (array $attributes) => [
             'status' => JobStatus::Rejected->value,
+            'is_featured' => false,
+            'featured_until' => null,
         ]);
     }
 
@@ -63,6 +78,8 @@ class JobListFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'status' => JobStatus::Closed->value,
+            'is_featured' => false,
+            'featured_until' => null,
         ]);
     }
 }

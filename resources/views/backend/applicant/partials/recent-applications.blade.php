@@ -4,59 +4,46 @@
             Recent Applications
         </h2>
 
-        <a href="#" class="text-sm font-semibold text-blue-600">
+        <a href="{{ route('applicant.applications.index') }}" class="text-sm font-semibold text-blue-600">
             View All
         </a>
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-            <thead>
-                <tr class="border-b border-slate-200 text-slate-500">
-                    <th class="py-3">Job</th>
-                    <th class="py-3">Company</th>
-                    <th class="py-3">Status</th>
-                    <th class="py-3">Applied</th>
-                </tr>
-            </thead>
+    <div class="space-y-4">
+        @forelse ($recentApplications ?? [] as $application)
+            @php
+                $statusEnum = \App\Enums\ApplicationStatus::tryFrom($application->status);
+            @endphp
 
-            <tbody>
-                @forelse ($recentApplications ?? [] as $application)
-                    <tr class="border-b border-slate-100">
-                        <td class="py-4 font-medium text-slate-900">
+            <div class="rounded-xl border border-slate-100 px-4 py-3">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <p class="font-semibold text-slate-900">
                             {{ $application->jobList->title ?? 'N/A' }}
-                        </td>
-
-                        <td class="py-4 text-slate-600">
+                        </p>
+                        <p class="mt-1 text-sm text-slate-500">
                             {{ $application->jobList->company->name ?? 'N/A' }}
-                        </td>
+                            · {{ $application->created_at->format('d M Y') }}
+                        </p>
+                    </div>
 
-                        <td class="py-4">
-                            @if ($application->status === 'shortlisted')
-                                <span class="badge-success">
-                                @elseif ($application->status === 'rejected')
-                                    <span class="badge-danger">
-                                    @elseif ($application->status === 'hired')
-                                        <span class="badge-success">
-                                        @else
-                                            <span class="badge-warning">
-                            @endif
-                            {{ ucfirst($application->status) }}
-                            </span>
-                        </td>
+                    @if ($statusEnum)
+                        <span class="{{ $statusEnum->badgeClass() }}">
+                            {{ $statusEnum->label() }}
+                        </span>
+                    @endif
+                </div>
 
-                        <td class="py-4 text-slate-600">
-                            {{ $application->created_at->format('d M Y') }}
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="4" class="py-6 text-center text-slate-500">
-                            No applications yet.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                <div class="mt-4">
+                    @include('backend.applicant.partials.application-status-timeline', [
+                        'status' => $application->status,
+                    ])
+                </div>
+            </div>
+        @empty
+            <p class="py-6 text-center text-sm text-slate-500">
+                No applications yet.
+            </p>
+        @endforelse
     </div>
 </div>

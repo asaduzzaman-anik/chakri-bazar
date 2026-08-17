@@ -23,7 +23,7 @@ it('registers an applicant and redirects to the applicant dashboard', function (
         ->email_verified_at->toBeNull();
 });
 
-it('registers an employer and redirects to the employer dashboard', function () {
+it('registers an employer and sends them to company profile setup', function () {
     $this->post(route('register'), [
         'role' => Role::Employer->value,
         'name' => 'New Employer',
@@ -31,7 +31,8 @@ it('registers an employer and redirects to the employer dashboard', function () 
         'password' => 'password123',
         'password_confirmation' => 'password123',
     ])
-        ->assertRedirect(route('employer.dashboard'));
+        ->assertRedirect(route('employer.company-profile.edit'))
+        ->assertSessionHas('success');
 
     $this->assertAuthenticated();
 });

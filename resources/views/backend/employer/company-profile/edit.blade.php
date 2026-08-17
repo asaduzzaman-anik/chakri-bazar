@@ -23,6 +23,12 @@
                     </p>
                 </div>
 
+                @if (blank($company->location) || blank($company->description))
+                    <div class="mb-6 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+                        Tip: Add a clear company name, location, and short description so your job posts look trustworthy.
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('employer.company-profile.update') }}" enctype="multipart/form-data"
                     class="card space-y-6">
                     @csrf

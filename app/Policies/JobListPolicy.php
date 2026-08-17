@@ -63,6 +63,19 @@ class JobListPolicy
             && $jobList->status === JobStatus::Pending->value;
     }
 
+    public function feature(User $user, JobList $jobList): bool
+    {
+        if ($jobList->status !== JobStatus::Active->value) {
+            return false;
+        }
+
+        if ($user->role === Role::Admin->value) {
+            return true;
+        }
+
+        return $this->ownsJob($user, $jobList);
+    }
+
     private function isEmployerWithCompany(User $user): bool
     {
         return $user->role === Role::Employer->value

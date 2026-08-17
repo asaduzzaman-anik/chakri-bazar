@@ -35,7 +35,7 @@ class JobController extends Controller
                     $q->where('slug', request('category'));
                 });
             })
-            ->latest()
+            ->orderedForDiscovery()
             ->paginate(10)
             ->withQueryString();
 
@@ -57,12 +57,25 @@ class JobController extends Controller
 
         $job->load(['company', 'category']);
 
+        $user = auth()->user();
+        $isApplicant = $user?->role === Role::Applicant->value;
+
+        if ($isApplicant) {
+            $user->loadMissing('applicantProfile');
+        }
+
         $isSaved = SavedJob::idsForApplicant(
-            auth()->user()?->role === Role::Applicant->value ? auth()->id() : null,
+            $isApplicant ? $user?->id : null,
             [$job->id]
         )->contains($job->id);
 
-        return view('frontend.jobs.show', compact('job', 'isSaved'));
+        $alreadyApplied = $isApplicant
+            ? $user->jobApplications()->where('job_list_id', $job->id)->exists()
+            : false;
+
+        $isExpired = $job->hasDeadlinePassed();
+
+        return view('frontend.jobs.show', compact('job', 'isSaved', 'alreadyApplied', 'isExpired'));
     }
 
     private function canPreviewInactiveJob(JobList $job): bool

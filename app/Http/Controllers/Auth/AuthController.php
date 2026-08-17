@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
@@ -35,6 +36,12 @@ class AuthController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
+
+        if ($user->role === Role::Employer->value) {
+            return redirect()
+                ->route('employer.company-profile.edit')
+                ->with('success', 'Welcome to ChakriBazar! Complete your company profile to start posting jobs.');
+        }
 
         return $this->redirectByRole($user);
     }

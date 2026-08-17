@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FeaturedJobController;
 use App\Http\Controllers\Admin\JobModerationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\UserController;
@@ -162,6 +163,9 @@ Route::middleware(['auth', 'role:employer'])
         Route::patch('/jobs/{job}/reopen', [EmployerJobController::class, 'reopen'])
             ->name('jobs.reopen');
 
+        Route::patch('/jobs/{job}/feature', [EmployerJobController::class, 'toggleFeature'])
+            ->name('jobs.feature');
+
         Route::get('/company-profile', [CompanyProfileController::class, 'show'])
             ->name('company-profile.show');
 
@@ -207,6 +211,12 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::patch('/jobs/{job}/reject', [JobModerationController::class, 'reject'])
             ->name('jobs.reject');
+
+        Route::get('/jobs/featured', [FeaturedJobController::class, 'index'])
+            ->name('jobs.featured.index');
+
+        Route::patch('/jobs/{job}/feature', [FeaturedJobController::class, 'toggle'])
+            ->name('jobs.feature');
 
         Route::resource('categories', CategoryController::class)->except(['show', 'create', 'edit']);
     });

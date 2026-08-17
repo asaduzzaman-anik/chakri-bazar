@@ -22,9 +22,41 @@
                     </p>
                 </div>
 
-                @if (!$company)
-                    <div class="mb-6 rounded-xl bg-yellow-100 px-4 py-3 text-sm font-medium text-yellow-800">
-                        You need to create a company profile before posting jobs.
+                @if ($needsCompanySetup)
+                    <div class="card mb-6 border border-amber-200 bg-amber-50/70">
+                        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                            <div>
+                                <p class="text-sm font-semibold uppercase tracking-wide text-amber-700">
+                                    Get started
+                                </p>
+                                <h2 class="mt-1 text-xl font-bold text-slate-900">
+                                    {{ $company ? 'Finish your company profile' : 'Set up your company profile' }}
+                                </h2>
+                                <p class="mt-2 max-w-2xl text-sm text-slate-600">
+                                    Employers need a company profile before posting jobs. Add your company name,
+                                    location, and a short description so applicants know who they’re applying to.
+                                </p>
+
+                                <ol class="mt-4 space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <span class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">1</span>
+                                        <span>{{ $company ? 'Add location and company description' : 'Create your company profile' }}</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">2</span>
+                                        <span>Verify your email address</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">3</span>
+                                        <span>Post your first job for admin review</span>
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <a href="{{ route('employer.company-profile.edit') }}" class="btn-primary shrink-0">
+                                {{ $company ? 'Complete Profile' : 'Create Company Profile' }}
+                            </a>
+                        </div>
                     </div>
                 @endif
 
@@ -88,7 +120,7 @@
                                         </td>
 
                                         <td class="py-4 text-slate-600">
-                                            {{ $job->applications()->count() }}
+                                            {{ $job->applications_count }}
                                         </td>
                                     </tr>
                                 @empty

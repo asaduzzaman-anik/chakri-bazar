@@ -47,12 +47,20 @@
         </a>
 
         <a href="{{ route('admin.jobs.moderation.index') }}"
-            class="{{ request()->routeIs('admin.jobs.*') ? 'dashboard-link-active' : 'dashboard-link' }}">
+            class="{{ request()->routeIs('admin.jobs.moderation.*', 'admin.jobs.approve', 'admin.jobs.reject') ? 'dashboard-link-active' : 'dashboard-link' }}">
             <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3l7 3v5c0 4.5-3 7.5-7 10-4-2.5-7-5.5-7-10V6l7-3z" />
                 <path d="M9 12l2 2 4-4" />
             </svg>
             Job Moderation
+        </a>
+
+        <a href="{{ route('admin.jobs.featured.index') }}"
+            class="{{ request()->routeIs('admin.jobs.featured.*', 'admin.jobs.feature') ? 'dashboard-link-active' : 'dashboard-link' }}">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3z" />
+            </svg>
+            Featured Jobs
         </a>
 
         <a href="{{ route('admin.reports.index') }}"

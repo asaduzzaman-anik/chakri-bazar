@@ -38,6 +38,7 @@
                                     <th class="py-3">Category</th>
                                     <th class="py-3">Type</th>
                                     <th class="py-3">Status</th>
+                                    <th class="py-3">Featured</th>
                                     <th class="py-3">Deadline</th>
                                     <th class="py-3">Applications</th>
                                     <th class="py-3">Action</th>
@@ -79,6 +80,14 @@
                                             @endif
                                         </td>
 
+                                        <td class="py-4">
+                                            @if ($job->isCurrentlyFeatured())
+                                                <span class="badge-featured">Featured</span>
+                                            @else
+                                                <span class="text-xs text-slate-400">—</span>
+                                            @endif
+                                        </td>
+
                                         <td class="py-4 text-slate-600">
                                             {{ $job->deadline ? $job->deadline->format('d M Y') : 'N/A' }}
                                         </td>
@@ -88,7 +97,7 @@
                                         </td>
 
                                         <td class="py-4">
-                                            <div class="flex justify-start gap-3">
+                                            <div class="flex flex-wrap justify-start gap-3">
 
                                                 <a href="{{ route('jobs.show', $job->slug) }}" target="_blank"
                                                     class="font-semibold text-blue-600">
@@ -101,6 +110,16 @@
                                                 </a>
 
                                                 @if ($job->status === 'active')
+                                                    <form method="POST" action="{{ route('employer.jobs.feature', $job) }}">
+                                                        @csrf
+                                                        @method('PATCH')
+
+                                                        <button type="submit"
+                                                            class="font-semibold {{ $job->isCurrentlyFeatured() ? 'text-amber-600' : 'text-indigo-600' }}">
+                                                            {{ $job->isCurrentlyFeatured() ? 'Unfeature' : 'Feature' }}
+                                                        </button>
+                                                    </form>
+
                                                     <form method="POST" action="{{ route('employer.jobs.close', $job) }}">
                                                         @csrf
                                                         @method('PATCH')
@@ -149,7 +168,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="py-8 text-center text-slate-500">
+                                        <td colspan="8" class="py-8 text-center text-slate-500">
                                             No jobs posted yet.
                                         </td>
                                     </tr>

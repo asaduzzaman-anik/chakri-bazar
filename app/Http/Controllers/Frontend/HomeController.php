@@ -20,8 +20,9 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
-        $featuredJobs = JobList::with(['company', 'category'])
-            ->where('status', 'active')
+        $featuredJobs = JobList::query()
+            ->with(['company', 'category'])
+            ->currentlyFeatured()
             ->latest()
             ->take(6)
             ->get();

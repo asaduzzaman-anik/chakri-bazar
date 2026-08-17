@@ -7,9 +7,21 @@
     <section class="bg-slate-100">
         <div class="mx-auto max-w-7xl px-6 py-10">
 
-            <span class="badge-success">
-                {{ ucfirst($job->job_type) }}
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+                @if ($job->isCurrentlyFeatured())
+                    <span class="badge-featured">Featured</span>
+                @endif
+
+                @if ($isExpired)
+                    <span class="badge-danger">Deadline passed</span>
+                @elseif ($job->isDeadlineApproaching())
+                    <span class="badge-warning">Closing soon</span>
+                @endif
+
+                <span class="badge-success">
+                    {{ ucfirst($job->job_type) }}
+                </span>
+            </div>
 
             <h1 class="mt-4 text-3xl font-bold text-slate-900">
                 {{ $job->title }}
@@ -120,8 +132,18 @@
 
                     <div>
                         <p class="text-slate-500">Deadline</p>
-                        <p class="font-semibold text-slate-900">
+                        <p @class([
+                            'font-semibold',
+                            'text-red-600' => $isExpired,
+                            'text-amber-700' => ! $isExpired && $job->isDeadlineApproaching(),
+                            'text-slate-900' => ! $isExpired && ! $job->isDeadlineApproaching(),
+                        ])>
                             {{ $job->deadline ? $job->deadline->format('d M Y') : 'Not specified' }}
+                            @if ($isExpired)
+                                <span class="ml-1 text-xs font-semibold uppercase tracking-wide">(Expired)</span>
+                            @elseif ($job->isDeadlineApproaching())
+                                <span class="ml-1 text-xs font-semibold uppercase tracking-wide">(Soon)</span>
+                            @endif
                         </p>
                     </div>
                 </div>
@@ -131,12 +153,6 @@
                         @if (auth()->user()->role === 'applicant')
                             @php
                                 $hasResume = filled(auth()->user()->applicantProfile?->resume_path);
-                                $isExpired = $job->deadline && $job->deadline->copy()->endOfDay()->isPast();
-                                $alreadyApplied = auth()
-                                    ->user()
-                                    ->jobApplications()
-                                    ->where('job_list_id', $job->id)
-                                    ->exists();
                             @endphp
 
                             @if ($alreadyApplied)
@@ -184,9 +200,15 @@
                             </button>
                         @endif
                     @else
-                        <a href="{{ route('login') }}" class="btn-primary w-full">
-                            Login to Apply
-                        </a>
+                        @if ($isExpired)
+                            <button type="button" class="btn-secondary w-full" disabled>
+                                Application Deadline Passed
+                            </button>
+                        @else
+                            <a href="{{ route('login') }}" class="btn-primary w-full">
+                                Login to Apply
+                            </a>
+                        @endif
                     @endauth
 
                     @auth

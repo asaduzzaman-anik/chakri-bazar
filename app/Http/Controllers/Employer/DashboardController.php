@@ -30,17 +30,23 @@ class DashboardController extends Controller
             })->count();
 
             $recentJobs = JobList::where('company_id', $company->id)
+                ->withCount('applications')
                 ->latest()
                 ->limit(5)
                 ->get();
         }
+
+        $needsCompanySetup = $company === null
+            || blank($company->location)
+            || blank($company->description);
 
         return view('backend.employer.dashboard', compact(
             'company',
             'totalJobs',
             'activeJobs',
             'totalApplicants',
-            'recentJobs'
+            'recentJobs',
+            'needsCompanySetup'
         ));
     }
 }

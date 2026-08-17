@@ -48,6 +48,8 @@ class JobModerationController extends Controller
 
         $job->update([
             'status' => JobStatus::Rejected->value,
+            'is_featured' => false,
+            'featured_until' => null,
         ]);
 
         JobListRejected::dispatch($job);

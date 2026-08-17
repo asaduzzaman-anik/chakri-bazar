@@ -18,67 +18,60 @@
                     </h1>
 
                     <p class="mt-1 text-sm text-slate-600">
-                        View all jobs you have applied for.
+                        Track where each application sits in the hiring pipeline.
                     </p>
                 </div>
 
-                <div class="card">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm">
-                            <thead>
-                                <tr class="border-b border-slate-200 text-slate-500">
-                                    <th class="py-3">Job</th>
-                                    <th class="py-3">Company</th>
-                                    <th class="py-3">Status</th>
-                                    <th class="py-3">Applied Date</th>
-                                    <th class="py-3 text-right">Action</th>
-                                </tr>
-                            </thead>
+                <div class="space-y-4">
+                    @forelse ($applications as $application)
+                        @php
+                            $statusEnum = \App\Enums\ApplicationStatus::tryFrom($application->status);
+                        @endphp
 
-                            <tbody>
-                                @forelse ($applications as $application)
-                                    <tr class="border-b border-slate-100">
-                                        <td class="py-4 font-medium text-slate-900">
-                                            {{ $application->jobList->title ?? 'N/A' }}
-                                        </td>
-
-                                        <td class="py-4 text-slate-600">
-                                            {{ $application->jobList->company->name ?? 'N/A' }}
-                                        </td>
-
-                                        <td class="py-4">
-                                            <span class="badge-warning">
-                                                {{ ucfirst($application->status) }}
+                        <article class="card">
+                            <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                                <div class="min-w-0 flex-1">
+                                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                                        @if ($statusEnum)
+                                            <span class="{{ $statusEnum->badgeClass() }}">
+                                                {{ $statusEnum->label() }}
                                             </span>
-                                        </td>
+                                        @endif
+                                    </div>
 
-                                        <td class="py-4 text-slate-600">
-                                            {{ $application->created_at->format('d M Y') }}
-                                        </td>
+                                    <h2 class="text-lg font-bold text-slate-900">
+                                        {{ $application->jobList->title ?? 'Job unavailable' }}
+                                    </h2>
 
-                                        <td class="py-4 text-right">
-                                            @if ($application->jobList)
-                                                <a href="{{ route('jobs.show', $application->jobList->slug) }}"
-                                                    class="font-semibold text-blue-600">
-                                                    View Job
-                                                </a>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" class="py-6 text-center text-slate-500">
-                                            You have not applied for any jobs yet.
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+                                    <p class="mt-1 text-sm text-slate-600">
+                                        {{ $application->jobList->company->name ?? 'Company unavailable' }}
+                                        · Applied {{ $application->created_at->format('d M Y') }}
+                                    </p>
 
-                    <div class="mt-6">
-                        {{ $applications->links() }}
-                    </div>
+                                    <div class="mt-5">
+                                        @include('backend.applicant.partials.application-status-timeline', [
+                                            'status' => $application->status,
+                                        ])
+                                    </div>
+                                </div>
+
+                                @if ($application->jobList)
+                                    <a href="{{ route('jobs.show', $application->jobList->slug) }}"
+                                        class="btn-secondary shrink-0">
+                                        View Job
+                                    </a>
+                                @endif
+                            </div>
+                        </article>
+                    @empty
+                        <div class="card py-12 text-center text-slate-500">
+                            You have not applied for any jobs yet.
+                        </div>
+                    @endforelse
+                </div>
+
+                <div class="mt-6">
+                    {{ $applications->links() }}
                 </div>
             </section>
         </main>

@@ -125,6 +125,61 @@
         @apply inline-flex rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700;
     }
 
+    .badge-featured {
+        @apply inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800;
+    }
+
+    .application-timeline {
+        @apply flex flex-wrap items-start gap-y-3;
+    }
+
+    .application-timeline-step {
+        @apply relative flex min-w-[5.5rem] flex-1 flex-col items-center text-center;
+    }
+
+    .application-timeline-dot {
+        @apply relative z-10 h-3 w-3 rounded-full border-2 border-slate-300 bg-white;
+    }
+
+    .application-timeline-label {
+        @apply mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400;
+    }
+
+    .application-timeline-connector {
+        @apply absolute top-1.5 left-[calc(50%+0.55rem)] h-0.5 w-[calc(100%-1.1rem)] bg-slate-200;
+    }
+
+    .application-timeline-step.is-complete .application-timeline-dot,
+    .application-timeline-step.is-current .application-timeline-dot {
+        @apply border-blue-600 bg-blue-600;
+    }
+
+    .application-timeline-step.is-complete .application-timeline-label,
+    .application-timeline-step.is-current .application-timeline-label {
+        @apply text-blue-700;
+    }
+
+    .application-timeline-step.is-current .application-timeline-label {
+        @apply font-bold;
+    }
+
+    .application-timeline-step.is-complete .application-timeline-connector {
+        @apply bg-blue-500;
+    }
+
+    .application-timeline-step.is-rejected .application-timeline-dot {
+        @apply border-red-500 bg-red-500;
+    }
+
+    .application-timeline-step.is-rejected .application-timeline-label {
+        @apply text-red-600;
+    }
+
+    .application-timeline-step.is-complete + .application-timeline-step.is-rejected .application-timeline-connector,
+    .application-timeline-step.is-complete:has(+ .application-timeline-step.is-rejected) .application-timeline-connector {
+        @apply bg-red-300;
+    }
+
     .dashboard-link {
         @apply mb-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50;
     }

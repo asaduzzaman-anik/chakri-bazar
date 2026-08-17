@@ -11,7 +11,7 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 - User reviews and commits on `main`
 
 **Branch:** `main`  
-**Next task:** `P6-T01` — Featured jobs flag + homepage curation
+**Next task:** `P7-T00` — Break messaging into atomic tasks when Phase 7 starts
 
 ---
 
@@ -227,16 +227,16 @@ Full analysis and phase specs: [`ROADMAP.md`](./ROADMAP.md)
 
 ## Phase 6 — Discovery & UX
 
-- [ ] **P6-T01** — Featured jobs flag + homepage curation
+- [x] **P6-T01** — Featured jobs flag + homepage curation
   - Difficulty: M
 
-- [ ] **P6-T02** — Deadline / expired UX
+- [x] **P6-T02** — Deadline / expired UX
   - Difficulty: M
 
-- [ ] **P6-T03** — Applicant status timeline UI
+- [x] **P6-T03** — Applicant status timeline UI
   - Difficulty: M
 
-- [ ] **P6-T04** — Employer post-register company profile nudge/wizard
+- [x] **P6-T04** — Employer post-register company profile nudge/wizard
   - Difficulty: S
 
 ---
@@ -325,3 +325,7 @@ None.
 - [x] **P5-T03** — Broad feature test suite (2026-08-10)
 - [x] **P5-T04** — preventLazyLoading in non-production (2026-08-10)
 - [x] **P5-T05** — Remove Pest stub; fix composer.json identity (2026-08-10)
+- [x] **P6-T01** — Featured jobs flag + homepage curation (2026-08-17)
+- [x] **P6-T02** — Deadline / expired UX (2026-08-17)
+- [x] **P6-T03** — Applicant status timeline UI (2026-08-17)
+- [x] **P6-T04** — Employer company profile nudge (2026-08-17)

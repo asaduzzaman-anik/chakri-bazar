@@ -3,7 +3,7 @@
         <div class="mb-8 flex items-center justify-between">
             <div>
                 <h2 class="section-title">Featured Jobs</h2>
-                <p class="mt-2 text-slate-600">Latest jobs from top employers.</p>
+                <p class="mt-2 text-slate-600">Hand-picked openings from top employers.</p>
             </div>
 
             <a href="{{ route('jobs.index') }}" class="btn-secondary">View All</a>
@@ -11,7 +11,7 @@
 
         @if ($featuredJobs->isEmpty())
             <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-12 text-center">
-                <p class="text-slate-600">No active jobs available right now. Check back soon.</p>
+                <p class="text-slate-600">No featured jobs right now. Browse the full board instead.</p>
                 <a href="{{ route('jobs.index') }}" class="btn-primary mt-4 inline-flex">Browse Jobs</a>
             </div>
         @else
@@ -20,6 +20,16 @@
                     <div class="card">
                         <div class="mb-4 flex items-start justify-between gap-3">
                             <div>
+                                <div class="mb-2 flex flex-wrap items-center gap-2">
+                                    <span class="badge-featured">Featured</span>
+
+                                    @if ($job->hasDeadlinePassed())
+                                        <span class="badge-danger">Deadline passed</span>
+                                    @elseif ($job->isDeadlineApproaching())
+                                        <span class="badge-warning">Closing soon</span>
+                                    @endif
+                                </div>
+
                                 <h3 class="text-lg font-bold text-slate-900">{{ $job->title }}</h3>
                                 <p class="mt-1 text-sm text-slate-500">
                                     {{ $job->company->name ?? 'Company not available' }}
@@ -77,6 +87,17 @@
                                 <span>•</span>
                                 <span>{{ $job->salary_range }}</span>
                             @endif
+
+                            @if ($job->deadline)
+                                <span>•</span>
+                                <span @class([
+                                    'font-medium',
+                                    'text-red-600' => $job->hasDeadlinePassed(),
+                                    'text-amber-700' => ! $job->hasDeadlinePassed() && $job->isDeadlineApproaching(),
+                                ])>
+                                    Deadline {{ $job->deadline->format('d M Y') }}
+                                </span>
+                            @endif
                         </div>
 
                         <div class="mb-5 flex flex-wrap gap-2">
@@ -88,7 +109,7 @@
                         </div>
 
                         <a href="{{ route('jobs.show', $job->slug) }}" class="btn-primary w-full">
-                            Apply Now
+                            {{ $job->hasDeadlinePassed() ? 'View Details' : 'Apply Now' }}
                         </a>
                     </div>
                 @endforeach

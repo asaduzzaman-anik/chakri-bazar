@@ -4,6 +4,18 @@
 
         <div>
             <div class="mb-3 flex flex-wrap items-center gap-2">
+                @if ($job->isCurrentlyFeatured())
+                    <span class="badge-featured">
+                        Featured
+                    </span>
+                @endif
+
+                @if ($job->hasDeadlinePassed())
+                    <span class="badge-danger">Deadline passed</span>
+                @elseif ($job->isDeadlineApproaching())
+                    <span class="badge-warning">Closing soon</span>
+                @endif
+
                 <span class="badge-success">
                     {{ ucfirst($job->job_type) }}
                 </span>
@@ -34,6 +46,17 @@
                 @if ($job->experience)
                     <span>•</span>
                     <span>{{ $job->experience }}</span>
+                @endif
+
+                @if ($job->deadline)
+                    <span>•</span>
+                    <span @class([
+                        'font-medium',
+                        'text-red-600' => $job->hasDeadlinePassed(),
+                        'text-amber-700' => ! $job->hasDeadlinePassed() && $job->isDeadlineApproaching(),
+                    ])>
+                        Deadline {{ $job->deadline->format('d M Y') }}
+                    </span>
                 @endif
             </div>
 

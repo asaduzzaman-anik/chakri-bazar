@@ -151,6 +151,8 @@ class JobController extends Controller
 
         $job->update([
             'status' => JobStatus::Closed->value,
+            'is_featured' => false,
+            'featured_until' => null,
         ]);
 
         return redirect()
@@ -164,11 +166,34 @@ class JobController extends Controller
 
         $job->update([
             'status' => JobStatus::Pending->value,
+            'is_featured' => false,
+            'featured_until' => null,
         ]);
 
         return redirect()
             ->route('employer.jobs.index')
             ->with('success', 'Job reopened and submitted for admin approval.');
+    }
+
+    public function toggleFeature(JobList $job)
+    {
+        $this->authorize('feature', $job);
+
+        if ($job->isCurrentlyFeatured()) {
+            $job->update([
+                'is_featured' => false,
+                'featured_until' => null,
+            ]);
+
+            return back()->with('success', 'Job removed from featured listings.');
+        }
+
+        $job->update([
+            'is_featured' => true,
+            'featured_until' => null,
+        ]);
+
+        return back()->with('success', 'Job is now featured on the homepage and job board.');
     }
 
     public function applicants()

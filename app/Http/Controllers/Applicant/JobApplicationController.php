@@ -30,7 +30,7 @@ class JobApplicationController extends Controller
             return back()->with('error', 'This job is not open for applications.');
         }
 
-        if ($job->deadline && $job->deadline->copy()->endOfDay()->isPast()) {
+        if ($job->deadline && $job->hasDeadlinePassed()) {
             return back()->with('error', 'The application deadline for this job has passed.');
         }
 
